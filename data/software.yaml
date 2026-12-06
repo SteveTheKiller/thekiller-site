@@ -92,7 +92,7 @@ sections:
         slug: killernotes
         wm_trim: 6
         shots: 4
-        screenshot_files: ["01.jpg", "03.jpg", "04.jpg", "05.jpg"]
+        screenshot_files: ["01.png", "03.png", "04.png", "05.png"]
         tagline: Free encrypted notepad
         version: 1.2.1
         released: 2026-08-10
