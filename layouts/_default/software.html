@@ -14,8 +14,8 @@
   layers come from baseof.html. With JS off, all three families show stacked -
   see the <noscript> block.
 */}}
-{{ $software := .Site.Data.software }}
-{{ with .Site.Data.software_generated }}{{ $software = . }}{{ end }}
+{{ $software := hugo.Data.software }}
+{{ with hugo.Data.software_generated }}{{ $software = . }}{{ end }}
 {{ $apps := index (where $software.sections "id" "apps") 0 }}
 {{ $ps := index (where $software.sections "id" "scripts") 0 }}
 {{ $webSec := index (where $software.sections "id" "web") 0 }}

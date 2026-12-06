@@ -1,5 +1,5 @@
 baseURL = "https://thekiller.net/"
-languageCode = "en-us"
+locale = "en-us"
 title = "Steve the Killer"
 theme = "terminal"
 

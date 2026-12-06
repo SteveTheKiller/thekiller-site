@@ -19,12 +19,12 @@
 
   {{/* Contents rail: jump links, one per section */}}
   <nav class="pf-toc" aria-label="Sections">
-    {{ range .Site.Data.software.sections }}
+    {{ range hugo.Data.software.sections }}
       <a href="#{{ .id }}">{{ .label }}</a>
     {{ end }}
   </nav>
 
-  {{ range .Site.Data.software.sections }}
+  {{ range hugo.Data.software.sections }}
     <section class="pf-section" id="{{ .id }}">
       <h2 class="pf-section-title">{{ .label }}</h2>
       {{ with .blurb }}<p class="pf-section-blurb">{{ . }}</p>{{ end }}
