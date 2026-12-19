@@ -8,10 +8,11 @@
 sections:
 
   - id: apps
-    label: Windows apps
+    label: Apps
     blurb: >-
-      Seven native Windows applications, plus KillerMCP to connect them to AI
-      agents. Each app ships as a single
+      Seven native applications for Windows, plus KillerMCP to connect them to
+      AI agents. KillerScan, The Killendar and KillerShot also run on Linux, and
+      The Killendar runs on Android. On Windows each app ships as a single
       exe, runs portable or installs itself, is code-signed and
       verified in-app, is localized, and is GPLv3. No account, no
       subscription, no telemetry.
