@@ -269,7 +269,7 @@ sections:
         stats:
           - 28 languages
           - 13 themes
-          - installs like an app
+          - 82 tools
         tech:
           - { name: Vue 3, url: "https://vuejs.org" }
           - { name: Vite, url: "https://vitejs.dev" }
