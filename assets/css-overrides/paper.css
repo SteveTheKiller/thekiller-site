@@ -55,6 +55,11 @@ body:not(.photos) .content::after { content: ""; position: absolute; top: -11px;
 /* ---- My name: white paper, black ink ---- */
 .header { padding: 22px 0 34px; }
 .header__inner { display: block; }
+/* Centered over the page. The last word is moved 15 to the left below, so the row gives half of that back */
+.header .header__logo { justify-content: center; }
+.header .header__logo::after { display: none; }
+.header .header__logo > a { flex: 0 1 auto; }
+.header .logo { justify-content: center; position: relative; left: calc(7.5 * var(--u)); }
 .header .logo .smi-scrap { background: var(--bone); min-width: calc(72 * var(--u)); min-height: calc(72 * var(--u)); padding: calc(4 * var(--u)); }
 .header .logo .smi-scrap img { width: calc(64 * var(--u)); height: calc(64 * var(--u)); }
 .header .logo .s1, .header .logo .s2, .header .logo .s3 { background: var(--bone); color: var(--ink); }
@@ -69,8 +74,12 @@ body:not(.photos) .content::after { content: ""; position: absolute; top: -11px;
 .header .logo .taped::before, .taped-nav-item::before { background: var(--tape) !important; border: 0; box-shadow: 0 1px 2px rgba(0, 0, 0, .35); width: calc(36 * var(--u)); height: calc(10 * var(--u)); top: calc(-5 * var(--u)); }
 
 /* ---- Navigation: colored paper under the name, white for the page you are on ---- */
-.header .navigation-menu { display: flex; justify-content: flex-start; margin: 20px 0 0 calc(84 * var(--u)); gap: 24px; padding: 6px 0; }
+.header .navigation-menu { display: flex; justify-content: center; margin: 20px 0 0; gap: 24px; padding: 6px 0; }
 .header .navigation-menu .taped-nav-item + .taped-nav-item { margin-left: 0; }
+/* The tilted papers lean to the left, and the bigger one for the open page reaches out on its own side. This puts them back in the middle */
+.header .navigation-menu { position: relative; left: 4px; }
+.header .navigation-menu:has(.taped-nav-item:first-child a.active) { left: 10px; }
+.header .navigation-menu:has(.taped-nav-item:last-child a.active) { left: 0; }
 .header .navigation-menu a { color: var(--ink) !important; font-size: 19px; padding: 7px 20px; }
 .header .navigation-menu .taped-nav-item:nth-child(1) a { background: var(--red); }
 .header .navigation-menu .taped-nav-item:nth-child(2) a { background: var(--magenta); }
