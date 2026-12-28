@@ -40,8 +40,7 @@
 
   function startCycle() {
     stopCycle();
-    /* With the system's animations off the pictures still take turns. The style sheet
-       drops the fade then, and a picture that changes in place moves nothing. */
+    // The pictures take turns with the system's animations off too
     if (shots.length < 2 || hovering || lightboxOpen) { return; }
     shotTimer = setInterval(advance, SHOT_MS);
   }
@@ -54,27 +53,41 @@
     shot.removeAttribute('data-src');
   }
 
+  /* Two pictures change places: one slides a little and fades out, the other slides in after it
+     the same way. dir 1 is forward, to the left, and -1 is back. Nothing else on the page moves,
+     because only the way they are drawn changes, never their size or place. */
+  var TRADE_MS = 500, TRADE_PX = 44;
+
+  function still(img) {
+    img.getAnimations().forEach(function (a) { a.cancel(); });
+  }
+
+  function trade(from, to, dir) {
+    var how = { duration: TRADE_MS, easing: 'cubic-bezier(.4, 0, .2, 1)' };
+    to.animate([{ opacity: 0, transform: 'translateX(' + dir * TRADE_PX + 'px)' }, { opacity: 1, transform: 'none' }], how);
+    return from.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(' + -dir * TRADE_PX + 'px)' }], how);
+  }
+
   function advance() {
-    var prev = shotIdx;
-    var next = (shotIdx + 1) % shots.length;
-    load(shots[next]);
-    if (!shots[next].complete) { return; }      // still on its way: the one showing stays
-    if (!shots[next].naturalWidth) { shots.splice(next, 1); shotIdx = Math.min(shotIdx, shots.length - 1); return; }
-    shotIdx = next;
-    load(shots[(next + 1) % shots.length]);
-    /* Fade the incoming shot in ON TOP of the outgoing one, which stays fully
-       opaque underneath until the fade lands. Cross-fading both at once put
-       each at ~50% over a black tube, so every transition dipped through
-       black. */
-    var list = shots;
-    var old = shots[prev];
-    shots[shotIdx].style.zIndex = 2;
-    shots[shotIdx].classList.add('is-on');
-    setTimeout(function () {
-      if (list !== shots) { return; }           // another app is up by now
+    var list = shots, timer = shotTimer;
+    var next = shots[(shotIdx + 1) % shots.length];
+    load(next);
+    next.decode().then(function () {            // ready to draw, so nothing flashes
+      if (list !== shots || timer !== shotTimer) { return; }   // another app is up, or the show was stopped
+      var old = shots[shotIdx];
+      if (next === old) { return; }
+      shots.forEach(still);
       old.classList.remove('is-on');
-      old.style.zIndex = 1;
-    }, 760);
+      next.classList.add('is-on');
+      trade(old, next, 1);
+      shotIdx = shots.indexOf(next);
+      load(shots[(shotIdx + 1) % shots.length]);
+    }, function () {                            // it can't be shown: leave it out
+      var at = list.indexOf(next);
+      if (list !== shots || !next.complete || next.naturalWidth || at < 0) { return; }
+      shots.splice(at, 1);
+      if (at < shotIdx) { shotIdx--; }
+    });
   }
 
   function loadShots(slide) {
@@ -82,8 +95,8 @@
     shots = [].slice.call(slide.querySelectorAll('.pf-shot'));
     shotIdx = 0;
     shots.forEach(function (s, i) {
+      still(s);
       s.classList.toggle('is-on', i === 0);
-      s.style.zIndex = i === 0 ? 2 : 1;
     });
     load(shots[1]);
     startCycle();
@@ -259,15 +272,33 @@
 
     var im = el.querySelector('.pf-v-img');
     var ct = el.querySelector('.pf-v-count');
-    function show(n) {
-      i = (n + list.length) % list.length;
-      load(list[i]);
+    var ghost = null;                           // the picture on its way out
+    function put() {
       im.src = list[i].src;
       im.alt = list[i].alt || '';
       ct.textContent = (i + 1) + ' / ' + list.length;
     }
-    el.go = function (d) { show(i + d); };
-    show(i);
+    el.go = function (d) {
+      if (list.length < 2) { return; }
+      i = (i + d + list.length) % list.length;
+      var to = list[i];
+      load(to);
+      load(list[(i + d + list.length) % list.length]);
+      function change() {
+        if (to !== list[i] || viewer !== el) { return; }       // clicked on, or closed, in the meantime
+        if (ghost) { ghost.remove(); }          // in a fast row of clicks the last change ends at once
+        still(im);
+        var gone = ghost = im.cloneNode();
+        gone.className = 'pf-v-img is-gone';
+        gone.alt = '';
+        el.insertBefore(gone, im);
+        put();
+        trade(gone, im, d).onfinish = function () { gone.remove(); };
+      }
+      to.decode().then(change, change);
+    };
+    load(list[i]);
+    put();
 
     el.querySelector('.pf-v-close').addEventListener('click', closeViewer);
     el.querySelector('.pf-v-prev').addEventListener('click', function (ev) { ev.stopPropagation(); el.go(-1); });

@@ -101,17 +101,18 @@
   object-position: center;
   border: 0 !important;      /* see the note on .pf-wm */
   padding: 0 !important;     /* theme adds 8px to images; shrinks the shot */
+  margin: 0 !important;      /* and 25px above and below, which pushed the shot's foot out of its box */
   cursor: zoom-in;
   opacity: 0;
   /* Sits under the page's glass; slightly warmed so a cool app theme still
      reads as though it is being displayed on an amber tube */
   filter: saturate(0.88) contrast(1.04);
-  transition: opacity 0.7s ease;
+  pointer-events: none;      /* they lie on top of each other, and only the one showing takes the click */
   /* Beat the theme's global `img { z-index: 9000 }` so shots stay in the tube */
   z-index: 1 !important;
 }
 
-.pf-shot.is-on { opacity: 1; }
+.pf-shot.is-on { opacity: 1; pointer-events: auto; }   /* software.js slides and fades them */
 
 /* Vignette + scanline bias over the screenshot only, so the app UI reads as
    *displayed* rather than pasted in */
@@ -966,6 +967,9 @@
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
 }
 
+/* The picture on its way out lies in the middle too, whatever its shape, and pushes nothing aside */
+.pf-v-img.is-gone { position: absolute; inset: 0; margin: auto; pointer-events: none; }
+
 .pf-viewer button {
   position: absolute;
   background: transparent;
@@ -1128,8 +1132,7 @@
   .pf-web-tech { padding-right: 0; }
   .pf-web-card { opacity: 1; visibility: visible; margin-bottom: 14px; }
   .pf-web-static, .pf-web-arrow { display: none; }
-  .pf-slide,
-  .pf-shot { transition: none; }
+  .pf-slide { transition: none; }
   .pf.is-switching .pf-glitch,
   .pf.is-switching .pf-screen { animation: none; }
 }
