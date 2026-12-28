@@ -394,17 +394,18 @@ body.blog .content .tags a:hover {
   border-bottom-color: #d9c96f;
 }
 
-/* FOOTER - tucked into the bottom-right corner on every page as a small
-   label. Fixed to the viewport so it stays out of the way
-   during scroll; overrides the theme's centered inline footer. On mobile
-   it sits centered along the bottom edge instead so it doesn't hug a
-   thumb spot. */
+/* FOOTER - a row under the page on every page: Buy me a Coffee on the left,
+   the copyright on the right. Overrides the theme's centered footer. */
 .footer {
   position: static;
   padding: 0;
-  margin: 22px 0 20px auto;
-  width: fit-content;
-  max-width: 100%;
+  margin: 22px 0 20px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   opacity: 1 !important;  /* theme sets 0.65 */
 }
 .footer .footer__inner {
@@ -425,10 +426,6 @@ body.blog .content .tags a:hover {
 .footer .copyright:hover { opacity: 1; }
 .footer__gh svg { width: 18px; height: 18px; }
 
-/* Mobile - center the pill so it doesn't jam the right edge */
-@media (max-width: 640px) {
-  .footer { margin-left: auto; margin-right: auto; }
-}
 
 /* Home: keep the visible photo and icon edges evenly inset. */
 body.home .content > *:last-child,
@@ -516,18 +513,6 @@ body { isolation: isolate; }
 body.home .index-content { position: relative; z-index: 1; color: #e0e0e0; }
 body.home .index-content .social-links a { color: #EDE8DF; }
 
-/* Buy me a Coffee: its own little pane in the footer row, left of the
-   copyright pill (home only). */
-body.home .footer {
-  width: 100%;
-  margin-left: 0;
-  margin-right: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
 .coffee-pill {
   display: inline-flex;
   align-items: center;
