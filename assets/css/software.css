@@ -70,7 +70,7 @@
   position: relative;
   grid-area: 1 / 1;
   display: grid;
-  grid-template-rows: minmax(190px, 1fr) auto;
+  grid-template-rows: minmax(240px, 1fr) auto;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.32s ease, visibility 0s linear 0.32s;

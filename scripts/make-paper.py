@@ -9,6 +9,7 @@ static/img/paper-torn.webp   the ragged edge with its shadow, a frame around not
 static/img/paper-grain.webp  the black of the paper, a tile that fills the frame.
 static/img/paper-scrap.webp  the same edge with a smaller tear, for the labels in the footer.
 static/img/paper-scrap-red.webp  the same scrap in red, for the coffee label under the mouse.
+static/img/paper-scrap-bone.webp the same scrap in white, behind the app on show.
 
 Twice the size it is shown at, for sharp screens. Run by hand after a change here. Needs numpy and Pillow.
 """
@@ -93,6 +94,8 @@ if __name__ == "__main__":
     frame(SCRAP).save(OUT / "paper-scrap.webp", quality=82, alpha_quality=90, method=6)
     random.bit_generator.state = before      # the same tear again
     frame(SCRAP, (232, 80, 95), (250, 205, 205)).save(OUT / "paper-scrap-red.webp", quality=82, alpha_quality=90, method=6)
-    for name in ("paper-torn.webp", "paper-grain.webp", "paper-scrap.webp", "paper-scrap-red.webp"):
+    random.bit_generator.state = before
+    frame(SCRAP, (237, 232, 223), (255, 253, 248)).save(OUT / "paper-scrap-bone.webp", quality=82, alpha_quality=90, method=6)
+    for name in ("paper-torn.webp", "paper-grain.webp", "paper-scrap.webp", "paper-scrap-red.webp", "paper-scrap-bone.webp"):
         with Image.open(OUT / name) as picture:
             print(name, picture.size, f"{(OUT / name).stat().st_size / 1024:.0f} KB")

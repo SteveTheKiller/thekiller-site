@@ -153,21 +153,16 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .pf-lang span { color: var(--ink) !important; opacity: 1 !important; }
 .pf-stage { grid-template-columns: minmax(0, 1fr) calc(212px / var(--shrink)); gap: 20px; }
 .pf-dots { gap: calc(8px / var(--shrink)) !important; --mark: 36px; }   /* --mark: the height the names are drawn for, in real pixels */
-/* Each row is its own piece of paper, from charcoal to black, cut or torn. Only the paper tilts, icon and name stay level and share one left edge */
+/* Each app is a scrap of the footer's paper, a little lighter so it stands off the sheet. The rows turn the same tear four ways */
 .pf-dot { position: relative; isolation: isolate; height: calc(42px / var(--shrink)); padding: 0 0 0 calc(9px / var(--shrink)) !important; border: 0 !important; opacity: 1 !important; display: flex !important; align-items: center; justify-content: flex-start; gap: calc(7px / var(--shrink)); background: none !important; }
-.pf-dot::before, .pf-dot.is-on::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--paper); clip-path: var(--cut); rotate: var(--tilt); }
-.pf-dot:nth-child(4n + 1) { --cut: polygon(0 6%, 100% 0, 98% 100%, 1.5% 95%); }
-.pf-dot:nth-child(4n + 2) { --cut: polygon(1% 0, 98.4% 5%, 99.6% 19%, 98.6% 33%, 100% 52%, 98.8% 68%, 99.7% 83%, 98.4% 100%, 0 96%); }
-.pf-dot:nth-child(4n + 3) { --cut: polygon(1.4% 4%, 99% 0, 100% 94%, 90% 98%, 81% 93%, 70% 99%, 57% 94%, 45% 100%, 33% 95%, 20% 99%, 9% 94%, 0 98%); }
-.pf-dot:nth-child(4n) { --cut: polygon(0 0, 13% 4%, 27% 0, 39% 5%, 54% 1%, 66% 5%, 80% 1%, 91% 5%, 100% 1%, 98.6% 96%, 1% 100%); }
-.pf-dot:nth-child(8n + 1) { --paper: #1c1c1e; --tilt: -.8deg; }
-.pf-dot:nth-child(8n + 2) { --paper: #343438; --tilt: .7deg; }
-.pf-dot:nth-child(8n + 3) { --paper: #0f0f10; --tilt: -.5deg; }
-.pf-dot:nth-child(8n + 4) { --paper: #28282b; --tilt: .9deg; }
-.pf-dot:nth-child(8n + 5) { --paper: #141415; --tilt: -.9deg; }
-.pf-dot:nth-child(8n + 6) { --paper: #3b3b3f; --tilt: .5deg; }
-.pf-dot:nth-child(8n + 7) { --paper: #212124; --tilt: -.6deg; }
-.pf-dot:nth-child(8n) { --paper: #0c0c0d; --tilt: .8deg; }
+.pf-dot::before { filter: brightness(1.45); }
+.pf-dot:nth-child(4n + 2)::before { transform: scaleX(-1); }
+.pf-dot:nth-child(4n + 3)::before { transform: scaleY(-1); }
+.pf-dot:nth-child(4n)::before { transform: scale(-1); }
+/* Everything that can be clicked here lifts like the coffee label in the footer */
+.pf-dot, .pf-lang { transition: transform .15s ease; }
+.pf-dot:hover, .pf-dot:focus-visible, .pf-lang:hover, .pf-lang:focus-visible { transform: translateY(-2px); }
+.pf-dot:active, .pf-lang:active { transform: none; }
 .pf-dot img { display: block; width: auto !important; max-width: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; }
 .pf-ico { flex: none; height: calc(24px / var(--shrink)) !important; }   /* exactly 24 real pixels, the size its picture is cut to, so it stays sharp */
 .pf-mark { position: relative; flex: none; top: calc(2px / var(--shrink)); }
@@ -177,19 +172,20 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .pf-mark picture + picture { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .15s ease; }
 .pf-dot:focus-visible .pf-mark picture + picture, .pf-dot:active .pf-mark picture + picture { opacity: 1; }
 @media (hover: hover) { .pf-dot:hover .pf-mark picture + picture { opacity: 1; } }
-/* The app on show: its dark paper lies on a white piece, like the white tag of the page you are on */
-.pf-dots .pf-dot.is-on::after { inset: -4px -5px; z-index: -2; background: var(--bone); clip-path: polygon(0 3%, 99% 0, 100% 97%, 1% 100%); rotate: calc(-.6 * var(--tilt)); }
+/* The app on show: its dark paper lies on a white scrap, like the white tag of the page you are on */
+.pf-dots .pf-dot.is-on::after { inset: -5px -6px; z-index: -2; border-image-source: url("/img/paper-scrap-bone.webp"); background-color: var(--bone); background-image: none; }
 .pf-plate { background: transparent !important; border-top: 0 !important; padding-left: 0 !important; }
 .pf-web-card, .pf-web-arrow, .pf-flow-mod { background: rgba(255, 255, 255, .06); }
 .pf-ps-term, .pf-flow-install { background: rgba(0, 0, 0, .3); }   /* the terminal and its commands: a shade darker than the paper */
 .pf-shots::after { display: none; }
-.pf-shot { filter: none; }
+/* Part of the picture itself, so it slides and fades with it. The box leaves room for it below */
+.pf-shot { inset: 10px 14px 20px; width: calc(100% - 28px); height: calc(100% - 30px); filter: drop-shadow(0 6px 7px rgba(0, 0, 0, .9)); }
 .pf-colophon a, .pf-links a { color: var(--bone) !important; }
 .pf-tag, .pf-feats, .pf-why, .pf-ver, .pf-stats, .pf-os, .pf-colophon li, .pf-colophon p, .pf-flow-exp, .pf-flow-blurb, .pf-ps-pick, .pf-ps-cap, .pf-web-arrow, .pf-colophon a, .pf-colophon div { opacity: 1; }
 
-/* ---- Footer: scraps torn from the same paper, with a tear that fits their size. The coffee's scrap turns red under the mouse ---- */
+/* ---- Footer, and the app list above: scraps torn from the same paper, with a tear that fits their size. The coffee's scrap turns red under the mouse ---- */
 .footer .footer__inner, .coffee-pill { position: relative; isolation: isolate; background: none; border: 0; border-radius: 0; box-shadow: none; color: var(--bone); padding: 10px 20px; }
-.footer .footer__inner::before, .coffee-pill::before, .coffee-pill::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+.footer .footer__inner::before, .coffee-pill::before, .coffee-pill::after, .pf-dot::before, .pf-dot.is-on::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   zoom: calc(1 / var(--shrink)); border: 1px solid transparent; border-image: url("/img/paper-scrap.webp") 44 / calc(22px * var(--shrink)) / calc(12px * var(--shrink)) round;
   padding: calc(5px * var(--shrink) - 1px); background: #161616 url("/img/paper-grain.webp") 0 0 / calc(256px * var(--shrink)); background-clip: content-box; }
 .footer .footer__inner::before { transform: scaleX(-1); }   /* so the two don't have the same tear */

@@ -44,6 +44,8 @@ sections:
           - Creates and fills forms
           - Signs, and checks signatures
           - Exports to Microsoft Office
+          - Merges and splits PDFs
+          - Compares two versions
         stats:
           - 28 languages
           - 14 themes
@@ -66,11 +68,13 @@ sections:
           scripts and RMM tools.
         features:
           - Names each device and maker
-          - A location for each customer
+          - Separate saved locations
           - Network map you can export
           - Watches up to 16 devices
           - Flags devices that are new
           - Speed test and diagnostics
+          - Scan history
+          - Terminals built in
         stats:
           - 28 languages
           - 14 themes
@@ -98,6 +102,8 @@ sections:
           - Version history and backups
           - Dictation and recordings
           - SketchPad and the Killculator
+          - Tables, images, and code
+          - Graph of linked notes
         stats:
           - 28 languages
           - 14 themes
@@ -125,6 +131,8 @@ sections:
           - Processes and live graphs
           - Event and registry tools
           - Its own taskbar and desktop
+          - Opens ZIP and TAR files
+          - Shows what fills a drive
         stats:
           - 28 languages
           - 14 themes
@@ -152,6 +160,8 @@ sections:
           - Finds open time for you
           - iCalendar and Outlook CSV
           - Daily backups
+          - Several calendars at once
+          - Time zones
         stats:
           - 28 languages
           - 14 themes
@@ -178,6 +188,8 @@ sections:
           - MP4 and GIF recording
           - Scenes and a virtual camera
           - QR code reading
+          - Arrows, callouts, and steps
+          - Links to your own folders
         stats:
           - 28 languages
           - 14 themes
@@ -205,6 +217,8 @@ sections:
           - BitLocker and recovery keys
           - Privacy settings you can undo
           - Reports and a command line
+          - Cleanup with a preview
+          - Crash and hardware checks
         stats:
           - 28 languages
           - 14 themes
@@ -236,6 +250,8 @@ sections:
           - Screenshots and recordings
           - Files and event logs
           - Agenda and appointments
+          - PC checks and repairs
+          - Image edits and QR codes
         stats:
           - 28 languages
           - 17.4 MB exe
