@@ -7,8 +7,5 @@ The source code for thekiller.net, my personal site, with my software, my blog, 
 Built with [Hugo](https://gohugo.io) and the [Terminal theme](https://github.com/panr/hugo-theme-terminal).  
 Deployed via GitHub Actions to GitHub Pages.
 
-The software page is synchronized before every deployment. `scripts/sync-software.py`
-reads the latest GitHub release for each app, counts its languages and themes, records
-the size of the Windows EXE, and downloads the selected screenshots from the app's
-website or repository. The workflow also runs hourly as a backup, and most of my app
-release scripts request an immediate refresh after publishing a release.
+The software page updates itself. Before each deployment it reads the latest release of
+every app from GitHub, with its version, languages, themes, download sizes, and screenshots.
