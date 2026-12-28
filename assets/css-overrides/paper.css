@@ -159,8 +159,11 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .pf-dot:nth-child(4n + 2)::before { transform: scaleX(-1); }
 .pf-dot:nth-child(4n + 3)::before { transform: scaleY(-1); }
 .pf-dot:nth-child(4n)::before { transform: scale(-1); }
-/* Everything that can be clicked here lifts like the coffee label in the footer */
+/* Everything that can be clicked here lifts like the coffee label in the footer, and its paper goes lighter */
 .pf-dot, .pf-lang { transition: transform .15s ease; }
+.pf-dot::before, .pf-lang::before { transition: filter .15s ease; }
+.pf-dot:hover::before, .pf-dot:focus-visible::before { filter: brightness(2.6); }
+.pf-lang:hover::before, .pf-lang:focus-visible::before { filter: brightness(1.14); }
 .pf-dot:hover, .pf-dot:focus-visible, .pf-lang:hover, .pf-lang:focus-visible { transform: translateY(-2px); }
 .pf-dot:active, .pf-lang:active { transform: none; }
 .pf-dot img { display: block; width: auto !important; max-width: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; }
@@ -168,7 +171,7 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .pf-mark { position: relative; flex: none; top: calc(2px / var(--shrink)); }
 .pf-mark picture { display: block; }
 .pf-mark img { height: calc(var(--mark) / var(--shrink)) !important; }
-/* Pointed at, or reached with the keyboard: the color gets lighter and a line in it runs under the name. The second picture has both */
+/* Pointed at, or reached with the keyboard: the name's color gets lighter, which is the second picture */
 .pf-mark picture + picture { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .15s ease; }
 .pf-dot:focus-visible .pf-mark picture + picture, .pf-dot:active .pf-mark picture + picture { opacity: 1; }
 @media (hover: hover) { .pf-dot:hover .pf-mark picture + picture { opacity: 1; } }

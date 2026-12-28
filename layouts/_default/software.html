@@ -139,7 +139,7 @@
             {{/* Two sizes, for the list beside the tube and for the phone's two columns, each drawn for its own size.
                  The widths and --mark in paper.css belong together */}}
             {{ $wide := dict "slug" $app.slug "unit" 54 "base" 24 "rows" 36 "edge" 1 }}
-            {{ $phone := dict "slug" $app.slug "unit" 78 "base" 17 "rows" 26 "edge" .7 "line" 1.5 }}
+            {{ $phone := dict "slug" $app.slug "unit" 78 "base" 17 "rows" 26 "edge" .7 }}
             <span class="pf-mark">
               {{- range slice false true -}}
                 <picture><source media="(max-width: 640px)" srcset="{{ partial "wordmark.html" (merge $phone (dict "lit" .)) }}"><img src="{{ partial "wordmark.html" (merge $wide (dict "lit" .)) }}" alt=""></picture>
