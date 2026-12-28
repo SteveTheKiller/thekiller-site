@@ -1,0 +1,43 @@
+{{- /* An app's name, drawn for one size on the page, so it is as sharp there as it can be. Made from the wordmark file,
+       whose own edges are too thin to see below 150 pixels of height.
+         slug  the app
+         unit  how many of the wordmark's units one real pixel holds. A larger number is a smaller name
+         base  the row of pixels the letters stand on, counted from the top
+         rows  the height in real pixels. The page must show it at exactly this height, divided by --shrink
+         edge  width of the light and the dark edge in real pixels
+         lit   true for the version under the pointer: only the colored half, lighter, with a line under the whole name
+               that fades at both ends. Same letters, same place, same edges
+       The colored half has a light edge at the top left and a dark one at the bottom right, and no blur anywhere. The
+       lighter colors are the ones on my subreddit's app list. In the wordmark files the baseline is at y 1240, the
+       first group with a scale is the white half, and the last one is the colored half. */ -}}
+{{- $lighter := dict "killerpdf" "#4eec84" "killerscan" "#fbba67" "killernotes" "#dc94ff" "killershell" "#84cdfb"
+      "killendar" "#f87571" "killershot" "#a2fff6" "killerbench" "#fff78c" "killermcp" "#ff95de" -}}
+{{- $svg := readFile (printf "static/img/wordmarks/%s-brand-dark.svg" .slug) -}}
+{{- $groups := findRESubmatch `(?s)<g fill="(#[0-9a-fA-F]{6})"[^>]*(transform="[^"]*scale[^"]*")>(.*?)</g>` $svg -}}
+{{- $white := index $groups 0 -}}
+{{- $half := index (last 1 $groups) 0 -}}
+{{- $color := index $half 1 -}}
+{{- if .lit }}{{ $color = index $lighter .slug }}{{ end -}}
+{{- if not $color }}{{ errorf "wordmark.html: no color for %q" .slug }}{{ end -}}
+{{- $light := "#" -}}
+{{- $dark := "#" -}}
+{{- range slice 1 3 5 -}}
+  {{- $v := int (printf "0x%s" (substr $color . 2)) -}}
+  {{- $light = printf "%s%02x" $light (int (add $v (mul (sub 255 $v) .85))) -}}
+  {{- $dark = printf "%s%02x" $dark (int (mul $v .25)) -}}
+{{- end -}}
+{{- $unit := float .unit -}}
+{{- $ink := sub (int (index (index (findRESubmatch `viewBox="0 0 (\d+)` $svg 1) 0) 1)) 93 -}}
+{{- $cols := add (int (math.Ceil (div $ink $unit))) 3 -}}
+{{- $e := mul .edge $unit -}}
+{{- $line := "" -}}
+{{- $bone := printf `<g fill="#fff" %s>%s</g>` (index $white 2) (index $white 3) -}}
+{{- if .lit -}}
+  {{- $bar := printf `x="0" y="%g" width="%g" height="%g"` (add 1240 (mul 6 $unit)) (float $ink) (mul (.line | default 2) $unit) -}}
+  {{- $line = printf `<linearGradient id="f"><stop offset="0" stop-color="#000"/><stop offset=".3" stop-color="#fff"/><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="%g" height="2100"><rect %s fill="url(#f)"/><use href="#w" transform="translate(0,1240) scale(1,-1)" stroke="#000" stroke-width="%g"/></mask><rect %s fill="%s" mask="url(#m)"/>` (float $ink) $bar (mul 1.8 $unit) $bar $color -}}
+  {{- $bone = "" -}}
+{{- end -}}
+{{- $out := printf `<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="%g %g %g %g"><defs><g id="w" %s>%s</g></defs>%s<g transform="translate(0,1240) scale(1,-1)">%s<use href="#w" transform="translate(%g,%g)" fill="%s"/><use href="#w" transform="translate(%g,%g)" fill="%s"/><use href="#w" fill="%s"/></g></svg>`
+      $cols .rows (mul -1 $unit) (sub 1240 (mul .base $unit)) (mul $cols $unit) (mul .rows $unit)
+      (index $half 2) (trim (index $half 3) " \n\r") $line $bone $e (mul -1 $e) $dark (mul -1 $e) $e $light $color -}}
+{{- return (resources.FromString (printf "img/wordmarks/%s-%d%s.svg" .slug .rows (cond (.lit | default false) "-lit" "")) $out | fingerprint).RelPermalink -}}

@@ -142,10 +142,10 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .pf-lang::after { display: none !important; }
 .pf-lang img { filter: brightness(0) !important; border: 0 !important; opacity: 1 !important; }
 .pf-lang span { color: var(--ink) !important; opacity: 1 !important; }
-.pf-stage { grid-template-columns: minmax(0, 1fr) 220px; gap: 22px; }
-.pf-dots { gap: 10px !important; --mark: 34px; }
+.pf-stage { grid-template-columns: minmax(0, 1fr) calc(212px / var(--shrink)); gap: 20px; }
+.pf-dots { gap: calc(8px / var(--shrink)) !important; --mark: 36px; }   /* --mark: the height the names are drawn for, in real pixels */
 /* Each row is its own piece of paper, from charcoal to black, cut or torn. Only the paper tilts, icon and name stay level and share one left edge */
-.pf-dot { position: relative; isolation: isolate; min-height: 48px; padding: 0 8px 0 12px !important; border: 0 !important; opacity: 1 !important; display: flex !important; align-items: center; justify-content: flex-start; gap: 9px; background: none !important; }
+.pf-dot { position: relative; isolation: isolate; height: calc(42px / var(--shrink)); padding: 0 0 0 calc(9px / var(--shrink)) !important; border: 0 !important; opacity: 1 !important; display: flex !important; align-items: center; justify-content: flex-start; gap: calc(7px / var(--shrink)); background: none !important; }
 .pf-dot::before, .pf-dot.is-on::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--paper); clip-path: var(--cut); rotate: var(--tilt); }
 .pf-dot:nth-child(4n + 1) { --cut: polygon(0 6%, 100% 0, 98% 100%, 1.5% 95%); }
 .pf-dot:nth-child(4n + 2) { --cut: polygon(1% 0, 98.4% 5%, 99.6% 19%, 98.6% 33%, 100% 52%, 98.8% 68%, 99.7% 83%, 98.4% 100%, 0 96%); }
@@ -161,12 +161,13 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .pf-dot:nth-child(8n) { --paper: #0c0c0d; --tilt: .8deg; }
 .pf-dot img { display: block; width: auto !important; max-width: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; }
 .pf-ico { flex: none; height: calc(24px / var(--shrink)) !important; }   /* exactly 24 real pixels, the size its picture is cut to, so it stays sharp */
-.pf-mark { position: relative; flex: none; margin-top: 5px; }
-.pf-mark img { height: var(--mark) !important; }
+.pf-mark { position: relative; flex: none; top: calc(2px / var(--shrink)); }
+.pf-mark picture { display: block; }
+.pf-mark img { height: calc(var(--mark) / var(--shrink)) !important; }
 /* Pointed at, or reached with the keyboard: the color gets lighter and a line in it runs under the name. The second picture has both */
-.pf-mark img + img { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .15s ease; }
-.pf-dot:focus-visible .pf-mark img + img, .pf-dot:active .pf-mark img + img { opacity: 1; }
-@media (hover: hover) { .pf-dot:hover .pf-mark img + img { opacity: 1; } }
+.pf-mark picture + picture { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .15s ease; }
+.pf-dot:focus-visible .pf-mark picture + picture, .pf-dot:active .pf-mark picture + picture { opacity: 1; }
+@media (hover: hover) { .pf-dot:hover .pf-mark picture + picture { opacity: 1; } }
 /* The app on show: its dark paper lies on a white piece, like the white tag of the page you are on */
 .pf-dots .pf-dot.is-on::after { inset: -4px -5px; z-index: -2; background: var(--bone); clip-path: polygon(0 3%, 99% 0, 100% 97%, 1% 100%); rotate: calc(-.6 * var(--tilt)); }
 .pf-plate { background: transparent !important; border-top: 0 !important; padding-left: 0 !important; }
@@ -204,7 +205,7 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
   .gallery-grid { grid-template-columns: 1fr; gap: 38px; padding: 12px 2px; }
   .pf-lang { height: 48px; }
   .pf-rel { gap: 16px; }
-  .pf-dots { --mark: 27px; gap: 11px !important; }
-  .pf-dot { padding: 0 4px 0 9px !important; gap: 6px; }
+  .pf-dots { --mark: 26px; }
+  .pf-dot { padding: 0 0 0 calc(6px / var(--shrink)) !important; gap: calc(5px / var(--shrink)); }
   .pf-ico { height: 23px !important; }
 }

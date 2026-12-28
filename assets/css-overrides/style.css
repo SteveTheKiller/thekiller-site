@@ -634,9 +634,9 @@ p:has(a[href*="killertools.net"]) {
    tagline up over its own empty strip (px of blank at this height). */
 .pf-wm {
   display: block !important;
-  height: 96px !important;
+  height: calc(81px / var(--shrink)) !important;   /* the size it is drawn for */
   width: auto !important;
-  max-height: 96px !important;
+  max-height: none !important;
   max-width: 100% !important;
   object-fit: contain !important;
   object-position: left center !important;

@@ -208,8 +208,8 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 3px 22px;
+  grid-template-columns: auto auto;   /* each column as wide as its longest line, so no line breaks */
+  gap: 3px 12px;
   font-size: 0.84em;
   line-height: 1.45;
   opacity: 0.85;
@@ -218,7 +218,7 @@
 .pf-feats li {
   position: relative;
   margin: 0;
-  padding-left: 14px;
+  padding-left: 10px;
 }
 
 .pf-feats li::before {
@@ -532,7 +532,7 @@
    the same size as the app wordmarks */
 .pf-web-card h3 .pf-web-wm {
   display: block;
-  height: 96px !important;
+  height: calc(81px / var(--shrink)) !important;   /* the size it is drawn for */
   width: auto !important;
   max-width: 100% !important;
   /* wm_trim is px of blank under the art at 96px */
