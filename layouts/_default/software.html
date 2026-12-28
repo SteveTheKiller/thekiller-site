@@ -79,15 +79,6 @@
                        loading="{{ if eq $i 0 }}eager{{ else }}lazy{{ end }}"
                        decoding="async">
                 {{ end }}
-              {{ else }}
-                {{ $n := $app.shots | default 0 }}
-                {{ range $s := seq 1 $n }}
-                  <img class="pf-shot{{ if eq $s 1 }} is-on{{ end }}"
-                       src="/images/software/{{ $app.slug }}/{{ $s }}.jpg"
-                       alt="{{ $app.name }} screenshot {{ $s }} of {{ $n }}"
-                       loading="{{ if eq $i 0 }}eager{{ else }}lazy{{ end }}"
-                       decoding="async">
-                {{ end }}
               {{ end }}
             </div>
             <div class="pf-plate">
