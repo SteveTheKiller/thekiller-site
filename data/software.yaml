@@ -12,8 +12,7 @@ sections:
     blurb: >-
       Eight free apps, all of them GPLv3. Every one runs on Windows. KillerPDF,
       KillerNotes, KillerScan, The Killendar, KillerShot, and KillerMCP also run
-      on Linux, and KillerPDF, KillerNotes, and The Killendar run on Android. No
-      account, no subscription, no telemetry.
+      on Linux, and KillerPDF, KillerNotes, and The Killendar run on Android.
     # wm_trim: px of empty space under each wordmark's ink at 96px tall,
     # measured from the art. Remeasure when the wordmarks are regenerated.
     items:
@@ -37,7 +36,7 @@ sections:
         blurb: >-
           A full PDF workbench on its own engine. Edit the page's own text, turn
           scans into text you can search, and black things out so they're really
-          gone. Your files stay on your device, and there's no account.
+          gone. Your files stay on your device.
         features:
           - Edits the page's own text
           - OCR for scans
@@ -148,9 +147,9 @@ sections:
         stack: [C#, WPF, .NET Framework 4.8, Avalonia, SQLite, SQLCipher]
         built: [csharp, net48, avalonia, sqlite, sqlcipher, gimp, gplv3]
         blurb: >-
-          A calendar in one file on your own device, with no account. Type
-          "lunch with Dave fri 12:30" and the appointment fills itself in. Put a
-          password on it, and the whole file is encrypted with AES-256.
+          Your calendar in one file on your own device. Type "lunch with Dave
+          fri 12:30" and the appointment fills itself in. Put a password on it,
+          and the whole file is encrypted with AES-256.
         features:
           - Day, week, month, and year
           - Repeating appointments
