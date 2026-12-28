@@ -186,9 +186,16 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .pf-colophon a, .pf-links a { color: var(--bone) !important; }
 .pf-tag, .pf-feats, .pf-why, .pf-ver, .pf-stats, .pf-os, .pf-colophon li, .pf-colophon p, .pf-flow-exp, .pf-flow-blurb, .pf-ps-pick, .pf-ps-cap, .pf-web-arrow, .pf-colophon a, .pf-colophon div { opacity: 1; }
 
-/* ---- Footer: scraps of the same paper, cut like the labels ---- */
-.footer .footer__inner, .coffee-pill { background: var(--black-paper);border: 0; border-radius: 0; box-shadow: none; clip-path: polygon(0 5%, 100% 0, 97% 100%, 3% 95%); color: var(--bone); padding: 9px 20px; }
-.coffee-pill:hover, .coffee-pill:focus-visible { background: var(--red); color: var(--ink); }
+/* ---- Footer: scraps torn from the same paper, with a tear that fits their size. The coffee's scrap turns red under the mouse ---- */
+.footer .footer__inner, .coffee-pill { position: relative; isolation: isolate; background: none; border: 0; border-radius: 0; box-shadow: none; color: var(--bone); padding: 10px 20px; }
+.footer .footer__inner::before, .coffee-pill::before, .coffee-pill::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border: 1px solid transparent; border-image: url("/img/paper-scrap.webp") 44 / 22px / 12px round;
+  padding: 4px; background: var(--black-paper); background-clip: content-box; }
+.footer .footer__inner::before { transform: scaleX(-1); }   /* so the two don't have the same tear */
+.coffee-pill::after { border-image-source: url("/img/paper-scrap-red.webp"); background-color: var(--red); background-image: none; opacity: 0; transition: opacity .15s ease; }
+.coffee-pill:hover, .coffee-pill:focus-visible { background: none; box-shadow: none; color: var(--ink); }
+.coffee-pill:hover::after, .coffee-pill:focus-visible::after { opacity: 1; }
+.coffee-pill:hover::before, .coffee-pill:focus-visible::before { opacity: 0; transition: opacity 0s .15s; }   /* gone once the red covers it, or its black shows in the red's seams */
 .footer .copyright, .footer__gh { opacity: 1; }
 
 @media (max-width: 900px) {

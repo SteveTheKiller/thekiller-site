@@ -7,6 +7,8 @@ static/img/paper-torn.webp   the ragged edge with its shadow, a frame around not
                              pieces and repeats the sides, so it fits a page of any size. Each side ends where it
                              starts, so the repeats don't show.
 static/img/paper-grain.webp  the black of the paper, a tile that fills the frame.
+static/img/paper-scrap.webp  the same edge with a smaller tear, for the labels in the footer.
+static/img/paper-scrap-red.webp  the same scrap in red, for the coffee label under the mouse.
 
 Twice the size it is shown at, for sharp screens. Run by hand after a change here. Needs numpy and Pillow.
 """
@@ -17,10 +19,15 @@ from PIL import Image, ImageFilter
 
 OUT = Path(__file__).resolve().parents[1] / "static" / "img"
 SCALE = 2                    # pixels of the picture for one on the page
-SHADOW, BAND = 20, 24        # on the page: room for the shadow outside the paper, and the paper's part of the frame
-SIDE = 560                   # on the page: how long a side runs before it repeats
 FACE, FIBER = 22, (150, 143, 131)
 random = np.random.default_rng(12)
+
+# Sizes on the page. shadow: the room outside the paper. band: the paper's part of the frame. side: how long a side runs
+# before it repeats. tear and core: how far the edge and the lighter strip along it reach, and how they wander.
+SHEET = dict(shadow=20, band=24, side=560, blur=5, drop=4,
+             tear=(3.2, (9, 1.3), (31, 1.3), (97, .9), (283, .45)), core=(2.1, (7, 1.3), (23, 1.5), (83, 1.0), (307, .5)))
+SCRAP = dict(shadow=12, band=10, side=240, blur=3, drop=2,
+             tear=(1.9, (5, .7), (19, .8), (53, .6), (140, .3)), core=(1.7, (5, .7), (15, .9), (47, .7), (130, .3)))
 
 
 def ragged(period: int, waves: tuple[tuple[int, float], ...]) -> np.ndarray:
@@ -43,18 +50,18 @@ def grain(height: int, width: int) -> np.ndarray:
     return result
 
 
-def frame() -> Image.Image:
+def frame(kind: dict, front=(FACE,) * 3, torn=FIBER) -> Image.Image:
     fine = SCALE * 2         # drawn twice as big and shrunk, for smooth edges
-    margin, band, side = SHADOW * fine, BAND * fine, SIDE * fine
+    margin, band, side = kind["shadow"] * fine, kind["band"] * fine, kind["side"] * fine
     size = 2 * (margin + band) + side
     along = (np.arange(size) - margin - band) % side
     across = np.arange(size)
     outer = np.ones((size, size), bool)
     inner = np.ones((size, size), bool)
     for turn in range(4):
-        tear = 3.2 + ragged(side, ((9, 1.3), (31, 1.3), (97, .9), (283, .45)))
+        tear = kind["tear"][0] + ragged(side, kind["tear"][1:])
         # Where the black top layer came off, the lighter core shows: here wide, there hardly at all
-        core = np.clip(2.1 + ragged(side, ((7, 1.3), (23, 1.5), (83, 1.0), (307, .5))), .5, None)
+        core = np.clip(kind["core"][0] + ragged(side, kind["core"][1:]), .5, None)
         edge = margin + np.clip(tear, 0, None)[along] * fine
         outer &= np.rot90(across[None, :] >= edge[:, None], turn)
         inner &= np.rot90(across[None, :] >= (edge + core[along] * fine)[:, None], turn)
@@ -66,22 +73,26 @@ def frame() -> Image.Image:
     outer_a, inner_a = shrink(outer), shrink(inner)
     small = size // 2
     texture = grain(small, small)
-    fiber = np.array(FIBER)[None, None, :] + texture[..., None] * 5
-    face = (FACE + texture)[..., None] * np.ones(3)
+    fiber = np.array(torn)[None, None, :] + texture[..., None] * 5
+    face = np.array(front)[None, None, :] + texture[..., None]
     paper = fiber * (1 - inner_a[..., None]) + face * inner_a[..., None]
     shape = Image.fromarray((outer_a * 255).astype(np.uint8))
-    shadow = np.roll(np.asarray(shape.filter(ImageFilter.GaussianBlur(5 * SCALE)), float) / 255, 4 * SCALE, axis=0) * .6
+    shadow = np.roll(np.asarray(shape.filter(ImageFilter.GaussianBlur(kind["blur"] * SCALE)), float) / 255, kind["drop"] * SCALE, axis=0) * .6
     alpha = outer_a + shadow * (1 - outer_a)
     color = paper * (outer_a / np.maximum(alpha, 1e-6))[..., None]
-    hollow = (SHADOW + BAND) * SCALE
+    hollow = (kind["shadow"] + kind["band"]) * SCALE
     alpha[hollow:-hollow, hollow:-hollow] = 0        # the grain tile fills this
     return Image.fromarray(np.dstack([np.clip(color, 0, 255), alpha * 255]).round().astype(np.uint8), "RGBA")
 
 
 if __name__ == "__main__":
-    frame().save(OUT / "paper-torn.webp", quality=82, alpha_quality=90, method=6)
+    frame(SHEET).save(OUT / "paper-torn.webp", quality=82, alpha_quality=90, method=6)
     tile = np.clip(FACE + grain(512, 512), 0, 255).round().astype(np.uint8)
     Image.fromarray(tile).convert("RGB").save(OUT / "paper-grain.webp", quality=70, method=6)
-    for name in ("paper-torn.webp", "paper-grain.webp"):
+    before = random.bit_generator.state
+    frame(SCRAP).save(OUT / "paper-scrap.webp", quality=82, alpha_quality=90, method=6)
+    random.bit_generator.state = before      # the same tear again
+    frame(SCRAP, (232, 80, 95), (250, 205, 205)).save(OUT / "paper-scrap-red.webp", quality=82, alpha_quality=90, method=6)
+    for name in ("paper-torn.webp", "paper-grain.webp", "paper-scrap.webp", "paper-scrap-red.webp"):
         with Image.open(OUT / name) as picture:
             print(name, picture.size, f"{(OUT / name).stat().st_size / 1024:.0f} KB")
