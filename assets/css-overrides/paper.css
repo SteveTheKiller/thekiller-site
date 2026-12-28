@@ -132,11 +132,13 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .gallery-grid a:nth-of-type(4n)::before { rotate: 4deg; left: calc(50% - 60px); }
 
 /* ---- Software: colored paper for the three groups, dark paper with icon and wordmark for the apps ---- */
-.pf-langbar { display: flex !important; gap: 14px; border: 0 !important; margin-bottom: 22px !important; padding: 0 !important; justify-content: flex-start !important; }
-.pf-lang { flex: 0 0 auto !important; width: auto !important; border: 0 !important; padding: 8px 20px !important; opacity: 1 !important; color: var(--ink) !important; background: var(--orange) !important; clip-path: polygon(0 5%, 100% 0, 96% 100%, 4% 96%); rotate: -1.2deg; box-shadow: none !important; }
-.pf-lang:nth-child(2) { background: var(--teal) !important; rotate: .8deg; }
-.pf-lang:nth-child(3) { background: var(--yellow) !important; rotate: -.6deg; }
-.pf-lang[aria-pressed="true"] { background: var(--bone) !important; }
+/* Three equal pieces from the text's left edge to the app list's right edge. The paper is torn, the row is level */
+.pf-langbar { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; border: 0 !important; margin: 0 0 22px !important; padding: 0 !important; }
+.pf-lang { position: relative; isolation: isolate; width: auto !important; height: 44px; border: 0 !important; padding: 0 !important; opacity: 1 !important; color: var(--ink) !important; background: none !important; box-shadow: none !important; --paper: var(--orange); --cut: polygon(0 5%, 22% 0, 48% 4%, 74% 0, 100% 3%, 99.2% 48%, 100% 97%, 71% 100%, 46% 96%, 20% 100%, .6% 96%, 1% 52%); }
+.pf-lang::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--paper); clip-path: var(--cut); }
+.pf-lang:nth-child(2) { --paper: var(--teal); --cut: polygon(.8% 0, 30% 4%, 58% 0, 81% 5%, 99.4% 0, 100% 40%, 99% 100%, 77% 95%, 52% 100%, 27% 96%, 0 100%, .9% 61%); }
+.pf-lang:nth-child(3) { --paper: var(--yellow); --cut: polygon(0 3%, 26% 0, 53% 5%, 79% 1%, 100% 0, 99.2% 57%, 100% 100%, 69% 96%, 41% 100%, 17% 95%, 0 98%, .9% 44%); }
+.pf-lang[aria-pressed="true"] { --paper: var(--bone); }
 .pf-lang::after { display: none !important; }
 .pf-lang img { filter: brightness(0) !important; border: 0 !important; opacity: 1 !important; }
 .pf-lang span { color: var(--ink) !important; opacity: 1 !important; }
@@ -173,8 +175,7 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .pf-shots::after { display: none; }
 .pf-shot { filter: none; }
 .pf-colophon a, .pf-links a { color: var(--bone) !important; }
-.pf-tag, .pf-feats, .pf-why, .pf-ver, .pf-stats li, .pf-colophon li, .pf-colophon p, .pf-flow-exp, .pf-flow-blurb, .pf-ps-pick, .pf-ps-cap, .pf-web-arrow, .pf-colophon a, .pf-colophon div { opacity: 1; }
-.pf-stats li { border: 0; background: rgba(0, 0, 0, .3); padding: .25em .6em; }
+.pf-tag, .pf-feats, .pf-why, .pf-ver, .pf-stats, .pf-os, .pf-colophon li, .pf-colophon p, .pf-flow-exp, .pf-flow-blurb, .pf-ps-pick, .pf-ps-cap, .pf-web-arrow, .pf-colophon a, .pf-colophon div { opacity: 1; }
 
 /* ---- Footer: scraps of smoked glass ---- */
 .footer .footer__inner, .coffee-pill { background: var(--chip); border: 0; border-radius: 0; box-shadow: none; clip-path: polygon(0 5%, 100% 0, 97% 100%, 3% 95%); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); color: var(--bone); padding: 9px 20px; }
@@ -201,11 +202,9 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
   body.home .index-content > p:first-child::after { right: calc(50% - 46px); }
   .post .post-title { font-size: 1.4rem; padding: 12px 22px 11px !important; }
   .gallery-grid { grid-template-columns: 1fr; gap: 38px; padding: 12px 2px; }
-  .pf-lang { padding: 10px 24px !important; }
+  .pf-lang { height: 48px; }
+  .pf-rel { gap: 16px; }
   .pf-dots { --mark: 27px; gap: 11px !important; }
   .pf-dot { padding: 0 4px 0 9px !important; gap: 6px; }
   .pf-ico { height: 23px !important; }
-  .pf-foot { flex-wrap: wrap; }
-  .pf-stats li { white-space: nowrap; }
-  .pf-links { margin: 6px 0 0 !important; }
 }

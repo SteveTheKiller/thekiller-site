@@ -415,9 +415,9 @@
 
     /* The TEXT stays the terminal's own amber. Painting the command and title
        in each script's $AccentCol read as scattered random color, and it could
-       never be consistent: 13 of the 18 scripts use Yellow, so only 5 would
+       never be consistent: most of the scripts use Yellow, so only a few would
        ever look different. The per-script identity lives in the RULE instead,
-       where all 18 differ because the four-color cycle differs. */
+       where they all differ because the four-color cycle differs. */
     if (reduce) {
       psLine('pf-ps-cmd', 'PS> ' + s.name);
       if (s.rule) { psRule(s.rule); }

@@ -106,7 +106,21 @@ def update_stat(stats: list[str], pattern: str, replacement: str) -> None:
 
 def readable_megabytes(size: int) -> str:
     value = f"{size / (1024 * 1024):.1f}".rstrip("0").rstrip(".")
-    return f"~{value} MB exe"
+    return f"{value} MB exe"
+
+
+def release_systems(repo: str, assets: list[dict], exe_name: str) -> list[dict]:
+    """The systems a release has files for, each with the place to get it."""
+    latest = f"https://github.com/{repo}/releases/latest"
+    names = [str(asset.get("name", "")) for asset in assets]
+    systems = [{"id": "windows", "url": f"{latest}/download/{quote(exe_name)}"}]
+    # Linux has a package per distribution, so its link opens the release with all of them.
+    if any(name.lower().endswith((".appimage", ".deb", ".rpm")) for name in names):
+        systems.append({"id": "linux", "url": latest})
+    apk = next((name for name in names if name.lower().endswith(".apk")), None)
+    if apk:
+        systems.append({"id": "android", "url": f"{latest}/download/{quote(apk)}"})
+    return systems
 
 
 def valid_image(data: bytes, content_type: str) -> bool:
@@ -149,17 +163,18 @@ def synchronize_app(app: dict) -> None:
         raise RuntimeError(f"The latest {repo} release has no single installer EXE asset: {names}")
     exe = installer_assets[0]
 
-    # KillerMCP has no WPF Strings or Themes folders, so its entry opts out of those counts.
-    count_xaml = app.get("count_xaml", True)
-    if count_xaml:
-        languages = count_xaml_files(repo, tag, "Strings")
+    languages = count_xaml_files(repo, tag, "Strings")
+    # KillerMCP's windows have one look, so its entry opts out of the theme count.
+    count_themes = app.get("count_themes", True)
+    if count_themes:
         themes = count_xaml_files(repo, tag, "Themes", exclude={"defaults.xaml", "instrument.xaml"})
 
     app["version"] = version
     app["released"] = release_date(repo, tag, version, str(release["published_at"]))
+    app["systems"] = release_systems(repo, release.get("assets", []), str(exe["name"]))
     stats = [str(value) for value in app.setdefault("stats", [])]
-    if count_xaml:
-        update_stat(stats, r"\d+\s+languages", f"{languages} languages")
+    update_stat(stats, r"\d+\s+languages", f"{languages} languages")
+    if count_themes:
         update_stat(stats, r"\d+\s+themes", f"{themes} themes")
     update_stat(stats, r"~?[\d.]+\s+MB\s+exe", readable_megabytes(int(exe["size"])))
     app["stats"] = stats
@@ -198,10 +213,9 @@ def synchronize_app(app: dict) -> None:
 
     app["shots"] = len(generated_paths)
     app["screenshot_paths"] = generated_paths
-    counts = f"{languages} languages, {themes} themes, " if count_xaml else ""
     print(
-        f"{app['name']}: v{version}, {app['released']}, "
-        f"{counts}{len(generated_paths)} screenshots"
+        f"{app['name']}: v{version}, {app['released']}, {', '.join(stats)}, "
+        f"{'/'.join(system['id'] for system in app['systems'])}, {len(generated_paths)} screenshots"
     )
 
 

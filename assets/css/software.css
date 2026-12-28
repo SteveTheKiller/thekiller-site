@@ -177,6 +177,7 @@
 .pf-tag {
   margin: 0 0 8px;
   font-size: 1.08em;
+  text-wrap: balance;
   opacity: 0.8;
 }
 
@@ -238,39 +239,20 @@
   opacity: 0.78;
 }
 
-/* Stats row and the two links on ONE line, links pinned to the right edge */
-/* One row: stats on the left, links on the right. No wrap, so the links never
-   drop under the stats; if the plate is too narrow the stats wrap among
-   themselves instead. */
-.pf-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1em;
-  flex-wrap: nowrap;
-}
+/* Languages, themes, and size on one line, the links on the next. KillerPDF
+   has four links, so the two can't share a line. */
+.pf-foot { margin-top: 14px; }
+.pf-stats { margin: 0 0 6px; font-size: 0.86em; }
 
-.pf-stats {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4em;
-  flex: 0 1 auto;
-  min-width: 0;
-}
-
-.pf-stats li {
-  border: 1px solid var(--pf-edge);
-  padding: 0.1em 0.45em;
-  font-size: 0.74em;
-  opacity: 0.85;
-}
+/* Version, then one mark per system the app can be downloaded for */
+.pf-rel { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+.pf-os { display: block; opacity: 0.8; transition: opacity 0.15s ease; }
+.pf-os:hover, .pf-os:focus-visible { opacity: 1; }
+.pf-os img { display: block; width: 24px !important; height: 24px !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; }
 
 /* !important: a site-wide p:has(a[href*="killertools.net"]) rule gives that
    paragraph 3rem above and 2rem below, which hit KillerMCP's visit site link */
-.pf-links { margin: 0 0 0 auto !important; font-size: 0.86em; white-space: nowrap; flex: 0 0 auto; }
+.pf-links { margin: 0 !important; font-size: 0.86em; white-space: nowrap; }
 .pf-links a { margin-left: 0.8em; margin-right: 0; }
 .pf-links a:first-child { margin-left: 0; }
 
@@ -413,6 +395,7 @@
   white-space: nowrap;
   color: var(--foreground);
 }
+.pf-lang span i { font-style: normal; white-space: pre; }
 
 /* ── Web family: animated slideshow. All cards share ONE grid cell, so the
    container stays as tall as the tallest card and nothing reflows as the show
@@ -1128,9 +1111,9 @@
   .pf-blurb { font-size: 0.85em; }
   .pf-dots { gap: 6px; }
   .pf-dot { flex: 1 1 40%; font-size: 0.74em; }
-  /* Family bar goes icons-only BEFORE the labels can collide */
-  .pf-lang span { display: none; }
-  .pf-lang { gap: 0; }
+  /* "scripts & modules" becomes "scripts", so all three fit with their names */
+  .pf-lang span i { display: none; }
+  .pf-lang span { font-size: 0.76em; }
   /* Matches the stacked header's button gap, so the icon row clears the nav
      rather than sitting tight under it */
   .pf-langbar { margin-top: 10px; }

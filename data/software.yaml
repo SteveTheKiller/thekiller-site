@@ -10,12 +10,10 @@ sections:
   - id: apps
     label: Apps
     blurb: >-
-      Seven native applications for Windows, plus KillerMCP to connect them to
-      AI agents. KillerScan, The Killendar and KillerShot also run on Linux, and
-      The Killendar runs on Android. On Windows each app ships as a single
-      exe, runs portable or installs itself, is code-signed and
-      verified in-app, is localized, and is GPLv3. No account, no
-      subscription, no telemetry.
+      Eight free apps, all of them GPLv3. Every one runs on Windows. KillerPDF,
+      KillerNotes, KillerScan, The Killendar, KillerShot, and KillerMCP also run
+      on Linux, and KillerPDF, KillerNotes, and The Killendar run on Android. No
+      account, no subscription, no telemetry.
     # wm_trim: px of empty space under each wordmark's ink at 96px tall,
     # measured from the art. Remeasure when the wordmarks are regenerated.
     items:
@@ -25,274 +23,239 @@ sections:
         wm_trim: 1
         shots: 4
         screenshot_files: ["01.png", "02.png", "03.png", "04.png"]
-        tagline: Free PDF editor
-        version: 1.7.3
-        released: 2026-08-15
+        tagline: Free Open-Source PDF Editor for Windows, Linux, and Android
+        version: 2.0.1
+        released: 2026-12-21
         url: https://killerpdf.net
         engine: https://killerpdf.net/engine/
         corpus: https://killerpdf.net/corpus.html
         repo: https://github.com/SteveTheKiller/KillerPDF
-        stack: [C#, WPF, .NET 10, KillerPDF.Engine, ONNX Runtime, Tesseract]
+        stack: [C#, WPF, .NET 10, Avalonia, KillerPDF.Engine, ONNX Runtime, Tesseract]
         # Sidebar marks, keyed into the catalog at the top of the apps family in
         # layouts/_default/software.html. Each app lists only what it ships.
-        built: [csharp, net10, vs, gimp, onnx, tesseract, gplv3]
+        built: [csharp, net10, avalonia, onnx, tesseract, gimp, gplv3]
         blurb: >-
-          A full PDF workbench on its own engine. Edit the page's own text,
-          redact and verify it, compare two versions, turn scans into real
-          text, and export to Word, Excel and PowerPoint, all offline.
+          A full PDF workbench on its own engine. Edit the page's own text, turn
+          scans into text you can search, and black things out so they're really
+          gone. Your files stay on your device, and there's no account.
         features:
           - Edits the page's own text
-          - Verified redaction
-          - Side-by-side compare
-          - OCR scans into real text
-          - Exports to Office formats
-          - Word and Excel to PDF
-          - Forms with FDF and XFDF
-          - Signatures with chain checks
-          - Password and certificate locks
-          - Macros and watched folders
+          - OCR for scans
+          - Redaction it checks afterward
+          - Creates and fills forms
+          - Signs, and checks signatures
+          - Exports to Microsoft Office
         stats:
-          - 11 languages
-          - 12 themes
-          - ~16 MB exe
+          - 28 languages
+          - 14 themes
+          - 43.5 MB exe
 
       - name: KillerScan
         slug: killerscan
         wm_trim: 21
         shots: 4
         screenshot_files: ["01.png", "02.png", "03.png", "04.png"]
-        tagline: Free network scanner
-        version: 1.6.1
-        released: 2026-08-12
+        tagline: Free Network Scanner for Field Techs on Windows and Linux
+        version: 2.0.1
+        released: 2026-12-22
         url: https://killerscan.net
         repo: https://github.com/SteveTheKiller/KillerScan
-        stack: [C#, WPF, .NET Framework 4.8]
-        built: [csharp, net48, vs, gimp, gplv3]
+        stack: [C#, WPF, .NET Framework 4.8, Avalonia]
+        built: [csharp, net48, avalonia, gimp, gplv3]
         blurb: >-
-          Scans multiple networks using ARP, ping, port probes, mDNS and SSDP.
-          It fingerprints services, identifies MAC vendors, classifies devices,
-          opens RDP, SSH and web connections, exports CSV or HTML, and includes
-          a headless CLI for scripts and RMM work.
+          Shows what's on a network and what each device is. Scan several
+          subnets at once, keep every customer's site apart, and see what's new
+          since the last visit. It also runs from scripts and your RMM.
         features:
-          - Scans several networks at once
-          - ARP, ping, mDNS and SSDP
-          - Service fingerprinting
-          - MAC vendors and device types
-          - Network topology map
-          - Keep Alive for up to 16 hosts
-          - Scan history and baselines
-          - Built-in speed test
-          - Host diagnostics for tickets
-          - RDP, SSH and web in one click
+          - Names each device and maker
+          - A location for each customer
+          - Network map you can export
+          - Watches up to 16 devices
+          - Flags devices that are new
+          - Speed test and diagnostics
         stats:
-          - 11 languages
-          - 12 themes
-          - Headless CLI
+          - 28 languages
+          - 14 themes
+          - 6.8 MB exe
 
       - name: KillerNotes
         slug: killernotes
         wm_trim: 6
         shots: 4
         screenshot_files: ["01.png", "03.png", "04.png", "05.png"]
-        tagline: Free encrypted notepad
-        version: 1.2.1
-        released: 2026-08-10
+        tagline: Free Encrypted Notes for Windows, Linux, and Android
+        version: 2.0.1
+        released: 2026-12-21
         url: https://killernotes.net
         repo: https://github.com/SteveTheKiller/KillerNotes
-        stack: [C#, WPF, .NET Framework 4.8, SQLite, SQLCipher]
-        built: [csharp, net48, vs, gimp, sqlite, sqlcipher, gplv3]
+        stack: [C#, WPF, .NET Framework 4.8, Avalonia, SQLite, SQLCipher]
+        built: [csharp, net48, avalonia, sqlite, sqlcipher, gimp, gplv3]
         blurb: >-
-          Notes in one file you own, optionally encrypted at rest with AES-256.
-          Offline dictation with local speech recognition, syntax highlighting,
-          inline images and recordings, groups, tags and instant search.
+          What to use instead of 80 open Notepad tabs. All your notes sit in one
+          file you own, encrypted with AES-256 once you set a password. Write
+          rich text or Markdown, and dictate without your voice leaving the
+          device.
         features:
-          - Images, tables and checkboxes
-          - Instant search as you type
-          - Nested groups and colored tags
-          - Wikilinks and a note graph
-          - Code highlighting
-          - Native Markdown preview
+          - Rich text and Markdown
+          - Search as you type
+          - Groups, tags, and linked notes
           - Version history and backups
-          - Offline dictation
+          - Dictation and recordings
           - SketchPad and the Killculator
-          - Command line interface
         stats:
-          - AES-256 at rest
-          - 11 languages
-          - 12 themes
+          - 28 languages
+          - 14 themes
+          - 14 MB exe
 
       - name: KillerShell
         slug: killershell
         wm_trim: 21
         shots: 4
         screenshot_files: ["01.png", "02.png", "03.png", "04.png"]
-        tagline: Free shell for power users
-        version: 1.2.2
-        released: 2026-08-10
+        tagline: Free Open-Source Windows Shell for Power Users and Admins
+        version: 1.8.2
+        released: 2026-12-23
         url: https://killershell.net
         repo: https://github.com/SteveTheKiller/KillerShell
         stack: [C#, WPF, .NET Framework 4.8, AvalonEdit]
-        built: [csharp, net48, vs, gimp, avalonedit, gplv3]
+        built: [csharp, net48, avalonedit, gimp, gplv3]
         blurb: >-
-          File browser, search, terminal, text editor and admin toolkit in one
-          window. Process management, live performance monitor, event viewer,
-          registry editor and storage analyzer, each one key away.
+          Files, terminals, a text editor, and the admin tools you keep opening,
+          all in tabs in one window. Turn on its taskbar and desktop and it can
+          stand in for the ones Windows gives you.
         features:
-          - Tabs, favorites and split panes
-          - Wildcard and content search
-          - PowerShell, CMD and WSL shells
-          - Text editor with highlighting
-          - Browse and edit ZIP archives
-          - Process and service manager
-          - Live CPU, RAM and GPU graphs
-          - Event Viewer and Registry Editor
-          - Storage Analyzer on F4
-          - Read-only JSON command line
+          - Tabs and tiled panes
+          - PowerShell, CMD, and WSL
+          - Searches inside files
+          - Processes and live graphs
+          - Event and registry tools
+          - Its own taskbar and desktop
         stats:
-          - 11 languages
-          - 12 themes
+          - 28 languages
+          - 14 themes
+          - 11.3 MB exe
 
       - name: The Killendar
         slug: killendar
         wm_trim: 18
         shots: 4
         screenshot_files: ["01.png", "02.png", "03.png", "04.png"]
-        tagline: Free encrypted calendar
-        version: 1.1.0
-        released: 2026-08-10
+        tagline: Free Encrypted Calendar for Windows, Linux, and Android
+        version: 2.0.1
+        released: 2026-12-22
         url: https://killendar.net
         repo: https://github.com/SteveTheKiller/Killendar
-        stack: [C#, WPF, .NET Framework 4.8, SQLite, SQLCipher]
-        built: [csharp, net48, vs, gimp, sqlite, sqlcipher, gplv3]
+        stack: [C#, WPF, .NET Framework 4.8, Avalonia, SQLite, SQLCipher]
+        built: [csharp, net48, avalonia, sqlite, sqlcipher, gimp, gplv3]
         blurb: >-
-          Month, week, day and agenda views with no account, no sync and nothing
-          phoning home. Repeating appointments, color categories, iCalendar and
-          CSV both ways, optional AES-256 encryption.
+          A calendar in one file on your own device, with no account. Type
+          "lunch with Dave fri 12:30" and the appointment fills itself in. Put a
+          password on it, and the whole file is encrypted with AES-256.
         features:
-          - Month, week, day and agenda
+          - Day, week, month, and year
           - Repeating appointments
-          - Drag to move appointments
-          - Color categories
-          - iCalendar both ways
-          - Outlook CSV both ways
-          - Imports saved email invites
-          - Printable web page export
-          - Separate calendars per file
-          - F1 keyboard shortcut map
+          - Reminders with snooze
+          - Finds open time for you
+          - iCalendar and Outlook CSV
+          - Daily backups
         stats:
-          - AES-256 at rest
-          - 11 languages
-          - 12 themes
+          - 28 languages
+          - 14 themes
+          - 6.8 MB exe
 
       - name: KillerShot
         slug: killershot
         wm_trim: 21
         shots: 4
         screenshot_files: ["01.jpg", "02.jpg", "05.jpg", "08.jpg"]
-        tagline: Free encrypted screenshot album and virtual camera
-        version: 1.0.0
-        released: 2026-10-27
+        tagline: Encrypted Screenshot Album and Virtual Camera for Windows and Linux
+        version: 2.0.1
+        released: 2026-12-23
         url: https://killershot.net
         repo: https://github.com/SteveTheKiller/KillerShot
-        stack: [C#, WPF, .NET 10, SQLite, SQLCipher]
-        built: [csharp, net10, vs, gimp, sqlite, sqlcipher, gplv3]
+        stack: [C#, WPF, .NET 10, Avalonia, SQLite, SQLCipher]
+        built: [csharp, net10, avalonia, sqlite, sqlcipher, gimp, gplv3]
         blurb: >-
-          Captures a region, a window or every monitor with Print Screen, marks
-          it up and redacts it, and finds it again by the text inside the
-          picture. Shows your screen, webcam, pictures and text in video calls
-          as a webcam, and records to MP4 or GIF.
+          Print Screen grabs exactly what you select and files it in an
+          encrypted album, where you can find it again by the text in the
+          picture. Scenes put your screen, webcam, and pictures together, and
+          Teams or Zoom sees the result as a webcam.
         features:
-          - Region, window and monitor capture
-          - Scrolling and interval capture
-          - Editor with real redaction
-          - Encrypted album with collections
-          - Scenes and a virtual camera
-          - Search by the text in pictures
-          - Local QR reading
+          - Region and scrolling capture
+          - Finds text inside pictures
+          - Redaction that isn't a blur
           - MP4 and GIF recording
-          - Shelf, carousel, grid and timeline
-          - Full command line
-          - F1 keyboard shortcut map
+          - Scenes and a virtual camera
+          - QR code reading
         stats:
-          - AES-256 at rest
-          - 20 languages
-          - 13 themes
+          - 28 languages
+          - 14 themes
+          - 12.4 MB exe
 
       - name: KillerBench
         slug: killerbench
         wm_trim: 21
         shots: 4
         screenshot_files: ["01.png", "02.png", "03.png", "10.png"]
-        tagline: Windows diagnosis, repair and maintenance
-        version: 1.0.0
-        released: 2026-11-02
+        tagline: Free Diagnosis and Repair Workbench for Windows
+        version: 1.2.1
+        released: 2026-12-19
         url: https://killerbench.net
         engine: https://killerbench.net/engine/
         repo: https://github.com/SteveTheKiller/KillerBench
         stack: [C#, WPF, .NET 10, KillerBench.Engine]
-        built: [csharp, net10, vs, gimp, gplv3]
+        built: [csharp, net10, gimp, gplv3]
         blurb: >-
-          Find Windows problems and run supported repairs from one workbench.
-          Start with a full system scan, choose the repair, and click Run repair.
-          Each repair checks its prerequisites, asks for confirmation, and
-          verifies the result. Export a readable report or use the same engine
-          from the command line.
+          Finds out what's wrong with a PC before it changes anything. A full
+          scan reads 49 areas and shows the evidence for each finding. You pick
+          the repair and confirm it, and KillerBench checks that it worked.
         features:
-          - Full system diagnostics
-          - Windows Update and servicing repairs
-          - Service, network and printing recovery
-          - Security and device checks
-          - BitLocker and recovery-key backup
-          - Privacy and maintenance tools
-          - Readable reports and raw evidence
-          - Command line and reusable Engine
+          - Full scan that changes nothing
+          - Windows Update repairs
+          - Network and printer repairs
+          - BitLocker and recovery keys
+          - Privacy settings you can undo
+          - Reports and a command line
         stats:
-          - 20 languages
-          - 13 themes
-          - ~13 MB exe
+          - 28 languages
+          - 14 themes
+          - 14.1 MB exe
 
       - name: KillerMCP
         slug: killermcp
         wm_trim: 21
         shots: 1
-        # TODO: capture the installer and commit it to KillerMCP docs/screenshots on main.
         screenshot_files: ["01.png"]
         screenshot_base: https://raw.githubusercontent.com/SteveTheKiller/KillerMCP/main/docs/screenshots
-        count_xaml: false
-        tagline: Free local MCP server
-        version: 0.5.0
-        released: 2026-10-12
+        count_themes: false
+        tagline: One Local MCP Server for Claude, Codex, and Cursor
+        version: 2.0.2
+        released: 2026-12-27
         url: https://killertools.net/mcp
         repo: https://github.com/SteveTheKiller/KillerMCP
         stack: [C#, .NET 10, WPF]
-        built: [csharp, net10, vs, gimp, gplv3]
+        built: [csharp, dotnet10, gimp, gplv3]
         blurb: >-
-          One local connection between your AI agent and the Killer apps. It
-          brings all 81 KillerTools utilities plus PDF, network, notes, file and
-          calendar tools from whichever apps you have installed, and registers
-          itself with Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot,
-          Gemini CLI and Windsurf.
+          Lets your AI agent use the Killer apps you have installed, plus all 81
+          KillerTools utilities. Setup finds Antigravity, Claude Code, Claude
+          Desktop, Codex, Cursor, Gemini CLI, GitHub Copilot, and Windsurf and
+          connects them. It runs on your own computer.
         features:
-          - All 81 KillerTools utilities
-          - PDF merge, OCR and printing
-          - Network scans and diagnostics
-          - Read, write and export notes
-          - Files, processes and registry
-          - Agenda lookup and appointments
-          - Reports saved as PDFs or notes
-          - Signed, verified updates
-          - Repair and clean uninstall
-          - WinGet and Chocolatey packages
+          - PDF editing and OCR
+          - Network scans
+          - Finds and writes notes
+          - Screenshots and recordings
+          - Files and event logs
+          - Agenda and appointments
         stats:
-          - 81 utilities
-          - 7 agent clients
-          - ~12.2 MB exe
+          - 28 languages
+          - 17.4 MB exe
 
   - id: web
     label: Web
     blurb: >-
-      Eight sites. killertools.net is a Vue 3 application; the app landing
-      pages and this site are static HTML.
+      Nine sites. killertools.net is a Vue 3 application. The seven app sites
+      and this one are static HTML.
     items:
 
       - name: killertools.net
@@ -301,26 +264,26 @@ sections:
         icon: killertools.png
         wm_trim: 24
         langs: [vue]
-        tagline: Browser tools for IT techs
+        tagline: Free Browser Tools for IT Techs
         url: https://killertools.net
         repo: https://github.com/SteveTheKiller/killer-tools-site
         stack: [Vue 3, TypeScript, Vite, naive-ui]
         blurb: >-
-          88 tools that run entirely in the browser: PowerShell command builder,
-          M365 SKU decoder, Exchange NDR lookup, subnet calculators, converters,
-          generators.
+          82 tools for the job, from a PowerShell builder and an Exchange bounce
+          lookup to subnet calculators and converters. What you type stays in
+          your browser, except in the few that have to ask an outside service,
+          such as the CVE and domain lookups.
         origin:
           project: IT-Tools
           project_url: https://github.com/CorentinTh/it-tools
           author: Corentin Thomasset
           author_url: https://github.com/CorentinTh
           contribution: >-
-            then substantially expanded with my own Windows and networking tools,
-            domain search, and many of the site's most-used utilities.
+            then expanded with my own Windows, networking, and domain tools.
         stats:
-          - 88 tools
-          - 12 themes
-          - Installable PWA
+          - 28 languages
+          - 13 themes
+          - installs like an app
         tech:
           - { name: Vue 3, url: "https://vuejs.org" }
           - { name: Vite, url: "https://vitejs.dev" }
@@ -341,13 +304,13 @@ sections:
           - { name: killerbench.net, url: "https://killerbench.net" }
         stack: [HTML, CSS, JavaScript]
         blurb: >-
-          One landing page per app, each with its own technical and about pages,
-          hand-written in HTML, CSS and JavaScript. Up to twenty languages and twelve
-          themes each.
+          Each app has its own site with a help page, a technical page, and an
+          about page, written in plain HTML, CSS, and JavaScript with no
+          framework.
         stats:
           - 7 sites
-          - Up to 20 languages
-          - 12 themes
+          - 28 languages
+          - 13 themes
         tech:
           - { name: HTML5, url: "https://developer.mozilla.org/docs/Web/HTML" }
           - { name: CSS, url: "https://developer.mozilla.org/docs/Web/CSS" }
@@ -360,12 +323,10 @@ sections:
         url: https://thekiller.net
         stack: [Hugo, Markdown, Python, GitHub Actions, GitHub Pages]
         blurb: >-
-          Built with Hugo: content is written in Markdown, layouts are
-          Go-templated HTML, and the build compiles it all to plain static
-          pages. A Python sync I wrote pulls every app's latest release, counts
-          its shipped languages and themes, measures the download and fetches
-          fresh screenshots, then GitHub Actions rebuilds and deploys the site
-          to GitHub Pages on every push and every hour.
+          Built with Hugo from Markdown and HTML templates. A Python script I
+          wrote reads every app's latest release for its version, systems,
+          languages, themes, and size, and fetches fresh screenshots. GitHub
+          Actions rebuilds the site on every push and every hour.
         tech:
           - { name: Hugo, url: "https://gohugo.io" }
           - { name: Markdown, url: "https://commonmark.org" }
@@ -404,8 +365,8 @@ sections:
         blurb: >-
           Every tool in the killer-scripts repo, available as a command in any
           PowerShell session. Each script is pulled fresh from GitHub the moment
-          you run it, with a local cache as an offline fallback. All 18 get their
-          own command and a short alias, so typing urt runs the Universal Rename
+          you run it, with a local cache as an offline fallback. Each gets its own
+          command and a short alias, so typing urt runs the Universal Rename
           Tool.
     scripts:
       - name: AMORT
@@ -413,7 +374,7 @@ sections:
         accent: yellow
         term: cyan
         title: "Advanced Maintenance, Optimization, and Repair Tool"
-        desc: "Automated Windows 10/11 tune-up for MSP field and remote deployment."
+        desc: "Disk cleanup and Windows repair for MSP field and remote support, keeping the rollback window unless asked."
       - name: BEAM
         rule: [darkcyan, white, yellow, darkgray]
         accent: yellow
@@ -425,7 +386,7 @@ sections:
         accent: yellow
         term: red
         title: "BitLocker Encryption, Recovery, & Escrow Tool"
-        desc: "Interactive BitLocker lifecycle manager with TPM enforcement and AD/Entra ID key escrow."
+        desc: "BitLocker lifecycle manager with TPM enforcement and verified AD / Entra ID key escrow."
       - name: DEBLOAT
         rule: [white, darkred, yellow, darkgray]
         accent: yellow
@@ -436,47 +397,53 @@ sections:
         rule: [cyan, white, cyan, darkgray]
         accent: cyan
         title: "Definition Enforcement & Full Endpoint Network Defense"
-        desc: "Audits kernel-level security including TPM, Secure Boot, HVCI, and Defender."
+        desc: "Audits TPM, Secure Boot, HVCI, Defender, and the firewall, and verifies every change it makes."
       - name: DEPOT
         rule: [darkred, yellow, yellow, darkgray]
         accent: yellow
         term: darkred
         title: "Deployment & Endpoint Provisioning Operations Tool"
-        desc: "Full new-machine provisioning with silent app deployment and self-delete on completion."
+        desc: "New-machine provisioning with silent app deployment and hardening that removes itself after a successful run."
       - name: FACTS
         rule: [magenta, yellow, green, darkgray]
         accent: green
         title: "Foxit Audit and Control Task Script"
-        desc: "Audits Foxit PDF installations and permanently blocks auto-updates via registry hardening."
+        desc: "Audits Foxit installations and blocks auto-updates with an hourly self-healing task."
       - name: MACE
         rule: [red, white, red, darkgray]
         accent: red
         title: "Microsoft Application Cleanse & Eradication"
-        desc: "Completely removes OneDrive, New Outlook, Office/M365, and Teams from a Windows endpoint."
+        desc: "Clean-slate removal of OneDrive, New Outlook, Office/M365, Project, and Teams that never deletes documents."
       - name: ODD
         rule: [magenta, yellow, darkgray]
         accent: yellow
         term: magenta
         title: "Output Device Diagnostic"
-        desc: "Inventories all physical, USB, and Bluetooth audio devices with health status and driver info."
+        desc: "Read-only inventory of physical, USB, and Bluetooth audio devices with the true default device."
       - name: ORCA
         rule: [cyan, white, yellow, darkgray]
         accent: yellow
         term: cyan
-        title: "Outlook Reset & Configuration Assistant"
-        desc: "Resets broken Outlook installations for one or all user profiles, classic or new."
+        title: "Outlook Repair & Configuration Assistant"
+        desc: "Resets New and Classic Outlook for one or all user profiles, keeping OST files as backups."
+      - name: PEEK
+        rule: [blue, yellow, cyan, gray]
+        accent: cyan
+        term: cyan
+        title: "Patch & Event Examination Kit"
+        desc: "Read-only live monitor for Windows Update and Setup servicing activity."
       - name: PRINT
         rule: [green, darkyellow, darkgray]
         accent: yellow
         term: darkgreen
         title: "Printer Response & Interface Network Tool"
-        desc: "Printer management utility with network scanner, driver matching, and UNC path support."
+        desc: "Printer management with a subnet scanner, driver matching, RAW and IPP setup, and UNC path support."
       - name: PRUNE
         rule: [darkgreen, red, darkgray]
         accent: yellow
         term: darkgreen
         title: "Profile Removal Utility for Neglected Entries"
-        desc: "Interactive editor for managing Windows user profiles."
+        desc: "Finds stale and orphaned user profiles and removes them safely by SID."
       - name: SHADE
         rule: [magenta, white, cyan, darkgray]
         accent: cyan
@@ -487,30 +454,30 @@ sections:
         accent: magenta
         term: magenta
         title: "Scheduled Task Administration & Routine Executor"
-        desc: "Interactive terminal wizard for fast and reliable Windows Scheduled Task management."
+        desc: "Interactive wizard for browsing, creating, and deleting Windows scheduled tasks."
       - name: TICK
         rule: [darkmagenta, darkgreen, darkmagenta, darkgray]
         accent: darkgreen
         title: "Trigger Immediate Clock Kickstart"
-        desc: "Resets and re-syncs Windows Time service against a chosen NTP peer with before/after reporting."
+        desc: "Resets and re-syncs the Windows Time service, then verifies the source and last sync."
       - name: URT
         rule: [green, darkcyan, yellow, darkgray]
         accent: yellow
         term: green
         title: "Universal Rename Tool"
-        desc: "Renames local or domain-joined computers from an admin shell with no GUI popups."
+        desc: "Renames workgroup and domain-member computers from an admin shell, refusing domain controllers."
       - name: VITALS
         rule: [green, yellow, darkgray]
         accent: green
         term: green
         title: "Visual Interface for Technical Asset & Logistics Summary"
-        desc: "Collects and displays a full hardware and network snapshot including BitLocker, TPM, and domain info."
+        desc: "Read-only hardware and network snapshot including every BitLocker protector, TPM, and domain info."
       - name: WURSA
         rule: [red, white, cyan, darkgray]
         accent: yellow
         term: red
         title: "Windows Update, Repair, & System Alignment"
-        desc: "Enforces OS patches, OEM driver updates, and third-party app upgrades via Chocolatey."
+        desc: "Enforces OS patches, drivers, feature upgrades, and Chocolatey updates for installed apps."
 
   # ── Below here: structure is in place, specifics are yours to fill. Each
   # TODO is a fact only you have. Delete the marker once it is real.

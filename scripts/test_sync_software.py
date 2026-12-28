@@ -29,6 +29,10 @@ class SoftwareSyncTests(unittest.TestCase):
                 repo = url.split("/")[-3]
                 data = {"tag_name": "v1.0.0", "published_at": "2026-11-02T16:12:15Z",
                         "assets": [{"name": repo + ".exe", "size": 1048576}]}
+                if repo in ("KillerPDF", "KillerScan"):
+                    data["assets"].append({"name": repo + "-linux-amd64.deb", "size": 1})
+                if repo == "KillerPDF":
+                    data["assets"].append({"name": "KillerPDF.apk", "size": 1})
             elif "/contents/Strings?" in url:
                 data = [{"type": "file", "name": str(i) + ".xaml"} for i in range(20)]
             elif "/contents/Themes?" in url:
@@ -54,8 +58,10 @@ class SoftwareSyncTests(unittest.TestCase):
             self.assertEqual([a["slug"] for a in apps], [a["slug"] for a in expected])
             for app in apps:
                 self.assertEqual(len(app["screenshot_paths"]), len(app["screenshot_files"]))
-                if app.get("count_xaml", True):
-                    self.assertIn("13 themes", app["stats"])
+                themes = ["13 themes"] if app.get("count_themes", True) else []
+                self.assertEqual(app["stats"], ["20 languages", *themes, "1 MB exe"])
+                systems = {"killerpdf": ["windows", "linux", "android"], "killerscan": ["windows", "linux"]}
+                self.assertEqual([s["id"] for s in app["systems"]], systems.get(app["slug"], ["windows"]))
                 for index in range(1, app["shots"] + 1):
                     with Image.open(root / "screenshots" / app["slug"] / f"{index}.jpg") as shot:
                         self.assertEqual(shot.size, (32, 24))

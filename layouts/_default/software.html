@@ -28,14 +28,14 @@
 
   {{/* The language bar - the page's top-level switch */}}
   <nav class="pf-langbar" aria-label="Software families">
-    <button type="button" class="pf-lang" data-fam="apps" aria-pressed="true">
-      <img src="{{ $csharp.RelPermalink }}" alt="C#"><span>apps</span>
+    <button type="button" class="pf-lang" data-fam="apps" aria-pressed="true" aria-label="apps">
+      <img src="{{ $csharp.RelPermalink }}" alt=""><span>apps</span>
     </button>
-    <button type="button" class="pf-lang" data-fam="powershell" aria-pressed="false">
-      <img src="{{ $pwsh.RelPermalink }}" alt="PowerShell"><span>scripts &amp; modules</span>
+    <button type="button" class="pf-lang" data-fam="powershell" aria-pressed="false" aria-label="scripts &amp; modules">
+      <img src="{{ $pwsh.RelPermalink }}" alt=""><span>scripts<i> &amp; modules</i></span>
     </button>
-    <button type="button" class="pf-lang" data-fam="web" aria-pressed="false">
-      <img src="{{ $vue.RelPermalink }}" alt="Vue"><span>web</span>
+    <button type="button" class="pf-lang" data-fam="web" aria-pressed="false" aria-label="web">
+      <img src="{{ $vue.RelPermalink }}" alt=""><span>web</span>
     </button>
   </nav>
 
@@ -53,14 +53,20 @@
          "csharp"     (dict "label" "C#" "url" "https://learn.microsoft.com/dotnet/csharp/" "icon" "lang-csharp.svg")
          "net48"      (dict "label" "WPF / .NET 4.8" "title" "WPF on .NET Framework 4.8" "url" "https://learn.microsoft.com/dotnet/desktop/wpf/" "icon" "icon-dotnet.svg")
          "net10"      (dict "label" "WPF / .NET 10" "title" "WPF on .NET 10" "url" "https://learn.microsoft.com/dotnet/desktop/wpf/" "icon" "icon-dotnet.svg")
-         "vs"         (dict "label" "Visual Studio" "url" "https://visualstudio.microsoft.com" "icon" "icon-visualstudio.svg")
+         "dotnet10"   (dict "label" ".NET 10" "url" "https://dotnet.microsoft.com" "icon" "icon-dotnet.svg")
+         "avalonia"   (dict "label" "Avalonia" "title" "Avalonia, for the versions outside Windows" "url" "https://avaloniaui.net" "icon" "icon-avalonia.svg")
          "gimp"       (dict "label" "GIMP" "url" "https://www.gimp.org" "icon" "icon-gimp.svg")
          "sqlite"     (dict "label" "SQLite" "url" "https://www.sqlite.org" "icon" "icon-sqlite.svg")
          "sqlcipher"  (dict "label" "SQLCipher" "url" "https://www.zetetic.net/sqlcipher/" "icon" "icon-sqlcipher.svg")
          "onnx"       (dict "label" "ONNX Runtime" "url" "https://onnxruntime.ai" "icon" "icon-onnx.svg")
          "tesseract"  (dict "label" "Tesseract" "url" "https://github.com/tesseract-ocr/tesseract" "icon" "icon-tesseract.svg")
-         "avalonedit" (dict "label" "AvalonEdit" "url" "http://avalonedit.net" "icon" "icon-avalonedit.svg")
+         "avalonedit" (dict "label" "AvalonEdit" "url" "https://github.com/icsharpcode/AvalonEdit" "icon" "icon-avalonedit.svg")
          "gplv3"      (dict "label" "GPLv3" "url" "https://www.gnu.org/licenses/gpl-3.0.html" "icon" "icon-gnu.svg") }}
+    {{ $osNames := dict "windows" "Windows" "linux" "Linux" "android" "Android" }}
+    {{ $osMarks := dict
+         "windows" (resources.Get "images/software/os-windows.svg" | fingerprint)
+         "linux"   (resources.Get "images/software/os-linux.svg" | fingerprint)
+         "android" (resources.Get "images/software/os-android.svg" | fingerprint) }}
 
     <div class="pf-stage">
     <div class="pf-bezel">
@@ -86,7 +92,15 @@
                    suffix in the app's signature color) from make-logo-svgs.py.
                    See /img/wordmarks/. */}}
               <img class="pf-wm" src="{{ printf "/img/wordmarks/%s-brand-dark.svg" $app.slug | absURL }}" alt="{{ $app.name }}"{{ with $app.wm_trim }} style="--wm-trim: {{ . }}"{{ end }}>
-              <p class="pf-tag">{{ $app.tagline }}{{ with $app.version }} <span class="pf-ver">v{{ . }}</span>{{ end }}</p>
+              <p class="pf-tag">{{ $app.tagline }}</p>
+              {{/* The version and a mark per system the release has a file for. The sync script reads both. */}}
+              <p class="pf-rel">
+                {{ with $app.version }}<span class="pf-ver">v{{ . }}</span>{{ end }}
+                {{ range $app.systems }}
+                  {{ $label := printf "%s for %s" $app.name (index $osNames .id) }}
+                  <a class="pf-os" href="{{ .url }}" title="{{ $label }}"><img src="{{ (index $osMarks .id).RelPermalink }}" alt="{{ $label }}"></a>
+                {{ end }}
+              </p>
               {{/* Fixed-height copy well. The blurb is what the app does, the
                    why is why it exists. Height is capped so a longer `why` can
                    never push the plate taller - it scrolls, and drifts on its
@@ -98,12 +112,9 @@
                   {{ with $app.why }}<p class="pf-why">{{ . }}</p>{{ end }}
                 </div>
               </div>
-              {{/* Stats and links share ONE row - stats left, links hard right -
-                   so the plate does not spend a whole line on two words. */}}
+              {{/* Languages, themes, and size on one plain line, the links under it */}}
               <div class="pf-foot">
-                {{ with $app.stats }}
-                  <ul class="pf-stats">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
-                {{ end }}
+                {{ with $app.stats }}<p class="pf-stats">{{ delimit . ", " }}</p>{{ end }}
                 <p class="pf-links">
                   {{ with $app.url }}<a href="{{ . }}">visit site</a>{{ end }}
                   {{ with $app.engine }}<a href="{{ . }}">engine</a>{{ end }}
@@ -256,7 +267,7 @@
               {{ range . }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}
             </ul>
           {{ end }}
-          {{ with .stats }}<ul class="pf-stats">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+          {{ with .stats }}<p class="pf-stats">{{ delimit . ", " }}</p>{{ end }}
           {{/* The showcase part: what it is built with and where it runs */}}
           {{ with .tech }}
             <p class="pf-web-tech">
