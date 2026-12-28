@@ -35,7 +35,7 @@ sections:
         blurb: >-
           A full PDF workbench on its own engine. Edit the page's own text, turn
           scans into text you can search, and black things out so they're really
-          gone. Your files stay on your device.
+          gone. Your files stay on your device, and there's no account.
         features:
           - Edits the page's own text
           - OCR for scans
@@ -138,9 +138,9 @@ sections:
         stack: [C#, WPF, .NET Framework 4.8, Avalonia, SQLite, SQLCipher]
         built: [csharp, net48, avalonia, sqlite, sqlcipher, gimp, gplv3]
         blurb: >-
-          Your calendar in one file on your own device. Type "lunch with Dave
-          fri 12:30" and the appointment fills itself in. Put a password on it,
-          and the whole file is encrypted with AES-256.
+          Your calendar in one file on your own device, with no account. Type
+          "lunch with Dave fri 12:30" and the appointment fills itself in. Put a
+          password on it, and the whole file is encrypted with AES-256.
         features:
           - Day, week, month, and year
           - Repeating appointments
