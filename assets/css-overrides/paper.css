@@ -1,6 +1,6 @@
 /* The look of the site: many-colored ink on near-black behind every page, white paper for my name,
    colored paper for labels, dark paper for text and apps. Same colors and drawing as my GitHub profile header.
-   Loads after style.css. The two background pictures are static/img/wallpaper/ink.webp and ink-phone.webp. */
+   Loads after style.css. The background pictures are in static/img/wallpaper, one wide and one for phones for each page. */
 :root {
   --ground: #0b0b0b; --bone: #EDE8DF; --ink: #0b0b0b; --sheet: #101010;
   --red: #E8505F; --magenta: #D663B4; --blue: #7384E6; --orange: #EE7B22; --teal: #2BAAA5; --yellow: #EED500; --green: #8FB04A;
@@ -10,9 +10,13 @@
 }
 body { background: var(--ground) !important; color: var(--bone); }
 
-/* ---- Background: one still picture for all pages. On Photos it steps back, so the pictures win ---- */
+/* ---- Background: a still picture, different on each page. Home has all the colors, the others lean toward the color
+   of their name in the menu: machinery on Software, splatters on Blog, lenses on Photos. On Photos it steps back, so the pictures win ---- */
 .wp { background: url("/img/wallpaper/ink.webp") 50% 0 / cover no-repeat var(--ground); }
-body.photos .wp { opacity: .5; }
+body.software .wp { background-image: url("/img/wallpaper/ink-software.webp"); }
+body.blog .wp { background-image: url("/img/wallpaper/ink-blog.webp"); }
+body.photos .wp { background-image: url("/img/wallpaper/ink-photos.webp"); }
+body.photos .wp { opacity: .75; }
 
 /* ---- The sheet of dark paper that carries the text. It is solid, so no ink runs behind the words ---- */
 body:not(.photos) .content { position: relative; isolation: isolate; padding: 34px 38px; }
@@ -138,6 +142,9 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 @media (max-width: 640px) {
   :root { --u: calc((100vw - 28px) / 398); }
   .wp { background-image: url("/img/wallpaper/ink-phone.webp"); }
+  body.software .wp { background-image: url("/img/wallpaper/ink-software-phone.webp"); }
+  body.blog .wp { background-image: url("/img/wallpaper/ink-blog-phone.webp"); }
+  body.photos .wp { background-image: url("/img/wallpaper/ink-photos-phone.webp"); }
   .container { padding-left: 14px; padding-right: 14px; }
   .header { padding: 16px 0 26px; }
   .header .navigation-menu { margin: 16px 0 0; justify-content: center; gap: 20px; }
