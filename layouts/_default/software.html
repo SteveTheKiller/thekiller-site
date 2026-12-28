@@ -80,7 +80,8 @@
                 {{ range $shotIndex, $src := . }}
                   {{ $s := add $shotIndex 1 }}
                   <img class="pf-shot{{ if eq $shotIndex 0 }} is-on{{ end }}"
-                       src="{{ $src }}"
+                       {{/* software.js loads the others one at a time, when they are next */}}
+                       {{ if eq $shotIndex 0 }}src{{ else }}data-src{{ end }}="{{ $src }}"
                        alt="{{ $app.name }} screenshot {{ $s }} of {{ $n }}"
                        loading="{{ if eq $i 0 }}eager{{ else }}lazy{{ end }}"
                        decoding="async">
@@ -302,6 +303,7 @@
     .pf-slide { position: relative !important; opacity: 1 !important; visibility: visible !important; }
     .pf-screen { height: auto !important; }
     .pf-shot { position: relative !important; opacity: 1 !important; }
+    .pf-shot[data-src] { display: none !important; }
     .pf-dots, .pf-hint, .pf-langbar { display: none !important; }
     .pf-web { display: block !important; }
     .pf-web-card { position: relative !important; opacity: 1 !important; visibility: visible !important; margin-bottom: 14px !important; }

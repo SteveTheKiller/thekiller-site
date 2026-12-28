@@ -23,6 +23,17 @@ class SoftwareSyncTests(unittest.TestCase):
         self.assertIn("killerbench", [app["slug"] for app in expected])
         image = BytesIO()
         Image.new("RGB", (32, 24)).save(image, "PNG")
+        see_through = BytesIO()
+        Image.new("RGBA", (32, 24), (255, 0, 0, 0)).save(see_through, "PNG")
+        # One picture twice, the phones once together and once alone, a script's placeholder and a picture that isn't a screenshot
+        page = (
+            '<img src="screenshots/07.png?v=2"><img src="brand/icon.png"><button><img src="screenshots/01.png?v=2"></button>'
+            '<img src="screenshots/android-trio.webp"><img src="screenshots/android-1.jpg"><img src="screenshots/07.png?v=2">'
+            "<script>var src = '<img src=\"screenshots/NN.png\">';</script>"
+        )
+        phones_only = '<img src="screenshots/02.png"><img src="screenshots/android-1.jpg"><img src="screenshots/android-2.jpg">'
+
+        fetched = []
 
         def response(url, *, github=False):
             if url.endswith("/releases/latest"):
@@ -40,8 +51,15 @@ class SoftwareSyncTests(unittest.TestCase):
                 data += [{"type": "file", "name": "Instrument.xaml"}]
             elif url.endswith("/CHANGELOG.md"):
                 return b"## [1.0.0] - 2026-11-02\n", "text/plain"
+            elif url.endswith("/android-trio.webp"):
+                return see_through.getvalue(), "image/webp"
             elif url.endswith((".png", ".jpg")):
+                fetched.append(url)
                 return image.getvalue(), "image/png"
+            elif url == "https://killendar.net/":
+                return phones_only.encode(), "text/html"
+            elif url.endswith(".net/"):
+                return page.encode(), "text/html"
             else:
                 self.fail("Unexpected network request: " + url)
             return json.dumps(data).encode(), "application/json"
@@ -57,14 +75,21 @@ class SoftwareSyncTests(unittest.TestCase):
             apps = next(s["items"] for s in result["sections"] if s["id"] == "apps")
             self.assertEqual([a["slug"] for a in apps], [a["slug"] for a in expected])
             for app in apps:
-                self.assertEqual(len(app["screenshot_paths"]), len(app["screenshot_files"]))
+                shots = [p.split("/")[-1].split("?")[0] for p in app["screenshot_paths"]]
+                # Every picture on the app's page, in the page's order. KillerMCP has no page of its own and names its file.
+                self.assertEqual(shots, {"killermcp": ["1.jpg"], "killendar": ["1.jpg", "2.jpg", "3.jpg"]}.get(
+                    app["slug"], ["1.jpg", "2.jpg", "3.webp"]))
                 themes = ["13 themes"] if app.get("count_themes", True) else []
                 self.assertEqual(app["stats"], ["20 languages", *themes, "1 MB exe"])
                 systems = {"killerpdf": ["windows", "linux", "android"], "killerscan": ["windows", "linux"]}
                 self.assertEqual([s["id"] for s in app["systems"]], systems.get(app["slug"], ["windows"]))
-                for index in range(1, app["shots"] + 1):
-                    with Image.open(root / "screenshots" / app["slug"] / f"{index}.jpg") as shot:
+                for name in shots:
+                    with Image.open(root / "screenshots" / app["slug"] / name) as shot:
                         self.assertEqual(shot.size, (32, 24))
+                        if name.endswith(".webp"):
+                            self.assertEqual(shot.convert("RGBA").getpixel((0, 0))[3], 0)
+            order = [u for u in fetched if u.startswith("https://killerpdf.net/")]
+            self.assertCountEqual(order, ["https://killerpdf.net/screenshots/07.png", "https://killerpdf.net/screenshots/01.png"])
 
 
 if __name__ == "__main__":

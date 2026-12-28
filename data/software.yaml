@@ -1,7 +1,8 @@
 # Software descriptions and synchronization sources for /software/.
 #
 # scripts/sync-software.py refreshes release facts from GitHub and downloads the
-# selected screenshots from each app website before the deployed site is built.
+# screenshots each app's own page shows, in its order, before the deployed site is
+# built. An app without its own page names them in screenshot_files.
 #
 # TODO markers are facts only Steve has - fill them in and delete the marker.
 
@@ -20,8 +21,6 @@ sections:
       - name: KillerPDF
         slug: killerpdf
         wm_trim: 1
-        shots: 4
-        screenshot_files: ["01.png", "02.png", "03.png", "04.png"]
         tagline: Free Open-Source PDF Editor for Windows, Linux, and Android
         version: 2.0.1
         released: 2026-12-21
@@ -52,8 +51,6 @@ sections:
       - name: KillerScan
         slug: killerscan
         wm_trim: 21
-        shots: 4
-        screenshot_files: ["01.png", "02.png", "03.png", "04.png"]
         tagline: Free Network Scanner for Field Techs on Windows and Linux
         version: 2.0.1
         released: 2026-12-22
@@ -80,8 +77,6 @@ sections:
       - name: KillerNotes
         slug: killernotes
         wm_trim: 6
-        shots: 4
-        screenshot_files: ["01.png", "03.png", "04.png", "05.png"]
         tagline: Free Encrypted Notes for Windows, Linux, and Android
         version: 2.0.1
         released: 2026-12-21
@@ -109,8 +104,6 @@ sections:
       - name: KillerShell
         slug: killershell
         wm_trim: 21
-        shots: 4
-        screenshot_files: ["01.png", "02.png", "03.png", "04.png"]
         tagline: Free Open-Source Windows Shell for Power Users and Admins
         version: 1.8.2
         released: 2026-12-23
@@ -137,8 +130,6 @@ sections:
       - name: The Killendar
         slug: killendar
         wm_trim: 18
-        shots: 4
-        screenshot_files: ["01.png", "02.png", "03.png", "04.png"]
         tagline: Free Encrypted Calendar for Windows, Linux, and Android
         version: 2.0.1
         released: 2026-12-22
@@ -165,8 +156,6 @@ sections:
       - name: KillerShot
         slug: killershot
         wm_trim: 21
-        shots: 4
-        screenshot_files: ["01.jpg", "02.jpg", "05.jpg", "08.jpg"]
         tagline: Encrypted Screenshot Album and Virtual Camera for Windows and Linux
         version: 2.0.1
         released: 2026-12-23
@@ -194,8 +183,6 @@ sections:
       - name: KillerBench
         slug: killerbench
         wm_trim: 21
-        shots: 4
-        screenshot_files: ["01.png", "02.png", "03.png", "10.png"]
         tagline: Free Diagnosis and Repair Workbench for Windows
         version: 1.2.1
         released: 2026-12-19

@@ -40,22 +40,40 @@
 
   function startCycle() {
     stopCycle();
-    if (shots.length < 2 || reduce || hovering || lightboxOpen) { return; }
+    /* With the system's animations off the pictures still take turns. The style sheet
+       drops the fade then, and a picture that changes in place moves nothing. */
+    if (shots.length < 2 || hovering || lightboxOpen) { return; }
     shotTimer = setInterval(advance, SHOT_MS);
+  }
+
+  /* An app has up to about 17 screenshots, so each is loaded only when it is next. */
+  function load(shot) {
+    if (!shot || !shot.dataset.src) { return; }
+    shot.loading = 'eager';
+    shot.src = shot.dataset.src;
+    shot.removeAttribute('data-src');
   }
 
   function advance() {
     var prev = shotIdx;
-    shotIdx = (shotIdx + 1) % shots.length;
+    var next = (shotIdx + 1) % shots.length;
+    load(shots[next]);
+    if (!shots[next].complete) { return; }      // still on its way: the one showing stays
+    if (!shots[next].naturalWidth) { shots.splice(next, 1); shotIdx = Math.min(shotIdx, shots.length - 1); return; }
+    shotIdx = next;
+    load(shots[(next + 1) % shots.length]);
     /* Fade the incoming shot in ON TOP of the outgoing one, which stays fully
        opaque underneath until the fade lands. Cross-fading both at once put
        each at ~50% over a black tube, so every transition dipped through
        black. */
+    var list = shots;
+    var old = shots[prev];
     shots[shotIdx].style.zIndex = 2;
     shots[shotIdx].classList.add('is-on');
     setTimeout(function () {
-      shots[prev].classList.remove('is-on');
-      shots[prev].style.zIndex = 1;
+      if (list !== shots) { return; }           // another app is up by now
+      old.classList.remove('is-on');
+      old.style.zIndex = 1;
     }, 760);
   }
 
@@ -67,6 +85,7 @@
       s.classList.toggle('is-on', i === 0);
       s.style.zIndex = i === 0 ? 2 : 1;
     });
+    load(shots[1]);
     startCycle();
   }
 
@@ -242,6 +261,7 @@
     var ct = el.querySelector('.pf-v-count');
     function show(n) {
       i = (n + list.length) % list.length;
+      load(list[i]);
       im.src = list[i].src;
       im.alt = list[i].alt || '';
       ct.textContent = (i + 1) + ' / ' + list.length;

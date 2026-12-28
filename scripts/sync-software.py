@@ -8,6 +8,9 @@ import os
 import re
 import shutil
 import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from html.parser import HTMLParser
 from io import BytesIO
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -33,13 +36,18 @@ def request_bytes(url: str, *, github: bool = False) -> tuple[bytes, str]:
         headers["Authorization"] = f"Bearer {token}"
         headers["X-GitHub-Api-Version"] = "2022-11-28"
 
-    try:
-        with urlopen(Request(url, headers=headers), timeout=45) as response:
-            return response.read(), response.headers.get("Content-Type", "")
-    except HTTPError as exc:
-        raise RuntimeError(f"{url} returned HTTP {exc.code}") from exc
-    except URLError as exc:
-        raise RuntimeError(f"Could not retrieve {url}: {exc.reason}") from exc
+    for wait in (2, 6, None):   # a server's hiccup gets two more tries
+        try:
+            with urlopen(Request(url, headers=headers), timeout=45) as response:
+                return response.read(), response.headers.get("Content-Type", "")
+        except HTTPError as exc:
+            if exc.code < 500 or wait is None:
+                raise RuntimeError(f"{url} returned HTTP {exc.code}") from exc
+        except URLError as exc:
+            if wait is None:
+                raise RuntimeError(f"Could not retrieve {url}: {exc.reason}") from exc
+        time.sleep(wait)
+    raise AssertionError("unreachable")
 
 
 def request_json(url: str, *, github: bool = False):
@@ -132,6 +140,28 @@ def valid_image(data: bytes, content_type: str) -> bool:
     )
 
 
+class ScreenshotFinder(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.names: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        folder, _, name = (dict(attrs).get("src") or "").split("?")[0].partition("screenshots/")
+        if tag == "img" and not folder and name and name not in self.names:
+            self.names.append(name)
+
+
+def page_screenshots(site: str) -> list[str]:
+    """Every screenshot an app's own page shows, in the page's order."""
+    html, _ = request_bytes(f"{site}/")
+    finder = ScreenshotFinder()
+    finder.feed(html.decode("utf-8"))
+    # The page's picture of three phones side by side has the single ones in it.
+    if any(name.startswith("android-trio.") for name in finder.names):
+        return [name for name in finder.names if not re.fullmatch(r"android-\d+\.\w+", name)]
+    return finder.names
+
+
 def synchronize_app(app: dict) -> None:
     repo = repository_name(app["repo"])
     release = github_json(f"repos/{repo}/releases/latest")
@@ -179,9 +209,10 @@ def synchronize_app(app: dict) -> None:
     update_stat(stats, r"~?[\d.]+\s+MB\s+exe", readable_megabytes(int(exe["size"])))
     app["stats"] = stats
 
-    screenshot_files = app.get("screenshot_files")
+    site = str(app["url"]).rstrip("/")
+    screenshot_files = app.get("screenshot_files") or page_screenshots(site)
     if not screenshot_files:
-        raise RuntimeError(f"{app['name']} has no screenshot_files list")
+        raise RuntimeError(f"{site}/ shows no screenshots, and {app['name']} has no screenshot_files list")
 
     slug = str(app["slug"])
     destination = GENERATED_SHOTS / slug
@@ -191,22 +222,26 @@ def synchronize_app(app: dict) -> None:
 
     generated_paths: list[str] = []
     # An app without its own website names where its screenshots live instead.
-    base_url = str(app.get("screenshot_base") or f"{str(app['url']).rstrip('/')}/screenshots").rstrip("/")
-    for index, filename in enumerate(screenshot_files, start=1):
-        filename = str(filename).lstrip("/")
-        screenshot_url = f"{base_url}/{filename}"
-        image, content_type = request_bytes(screenshot_url)
+    base_url = str(app.get("screenshot_base") or f"{site}/screenshots").rstrip("/")
+    urls = [f"{base_url}/{str(filename).lstrip('/')}" for filename in screenshot_files]
+    with ThreadPoolExecutor(4) as pool:
+        downloads = list(pool.map(request_bytes, urls))
+    for index, (screenshot_url, (image, content_type)) in enumerate(zip(urls, downloads), start=1):
         if not valid_image(image, content_type):
             raise RuntimeError(f"{screenshot_url} did not return an image")
 
-        output_name = f"{index}.jpg"
-        output_path = destination / output_name
         with Image.open(BytesIO(image)) as source:
-            source = source.convert("RGB")
+            source = source.convert("RGBA")
+            # A picture cut out around its phones stays cut out. The rounding at a window's corners doesn't count.
+            cut_out = source.getextrema()[3][0] < 128 and source.getpixel((0, 0))[3] == 0
+            output_name = f"{index}.webp" if cut_out else f"{index}.jpg"
             if source.width > 1600:
                 height = round(source.height * (1600 / source.width))
                 source = source.resize((1600, height), Image.Resampling.LANCZOS)
-            source.save(output_path, "JPEG", quality=84, optimize=True, progressive=True)
+            if cut_out:
+                source.save(destination / output_name, "WEBP", quality=84)
+            else:
+                source.convert("RGB").save(destination / output_name, "JPEG", quality=84, optimize=True, progressive=True)
         generated_paths.append(
             f"/generated/software/{slug}/{output_name}?v={quote(version, safe='')}"
         )
