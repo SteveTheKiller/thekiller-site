@@ -1,5 +1,5 @@
 /* The look of the site: many-colored ink on near-black behind every page, white paper for my name,
-   colored paper for labels, dark paper for text and apps. Same colors and drawing as my GitHub profile header.
+   colored paper for labels, smoked glass for text and apps. Same colors and drawing as my GitHub profile header.
    Loads after style.css. The background pictures are in static/img/wallpaper, one wide and one for phones for each page. */
 :root {
   --ground: #0b0b0b; --bone: #EDE8DF; --ink: #0b0b0b; --sheet: #101010;
@@ -7,6 +7,11 @@
   --background: var(--ground); --foreground: var(--bone); --accent: var(--bone);
   --tape: linear-gradient(rgba(228, 220, 189, .86) 50%, rgba(214, 204, 166, .82) 50%);
   --u: 1.42px;   /* one pixel of the name's drawing */
+  --chip: #262626; --glass: none;   /* solid dark, for browsers that can't blur what is behind a panel */
+}
+/* Smoked glass: the page's drawing shows through, blurred and darkened enough for the smallest text on its brightest spot */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  :root { --sheet: rgba(40, 40, 44, .62); --chip: rgba(40, 40, 44, .62); --glass: blur(22px) saturate(1.8); }
 }
 body { background: var(--ground) !important; color: var(--bone); }
 
@@ -18,9 +23,17 @@ body.blog .wp { background-image: url("/img/wallpaper/ink-blog.webp"); }
 body.photos .wp { background-image: url("/img/wallpaper/ink-photos.webp"); }
 body.photos .wp { opacity: .75; }
 
-/* ---- The sheet of dark paper that carries the text. It is solid, so no ink runs behind the words ---- */
+/* ---- The pane of smoked glass that carries the text. What stands on it is tinted, not blurred a second time ---- */
+/* The fade when a page opens runs on what stands on the pane. On the pane's own box it would cut the glass off from the drawing behind it */
+.content { animation: none; }
+.content > :not(.pane) { animation: pageFadeIn .28s ease backwards; }
+/* Posts are many screens tall, and browsers skip the blur on a pane that big. There the glass is one screen tall and stays in view, cut to the pane */
+.pane { display: none; }
+body.blog .pane { display: block; position: absolute; inset: 0; z-index: -1; overflow: hidden; overflow: clip; pointer-events: none; }
+body.blog .pane i { display: block; position: sticky; top: 0; height: max(100vh, 100lvh); background: var(--sheet); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); }
+body.blog .content::before { display: none; }
 body:not(.photos) .content { position: relative; isolation: isolate; padding: 34px 38px; }
-body:not(.photos) .content::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--sheet); clip-path: polygon(0 7px, 100% 0, calc(100% - 6px) 100%, 5px calc(100% - 7px)); }
+body:not(.photos) .content::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--sheet); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); clip-path: polygon(0 7px, 100% 0, calc(100% - 6px) 100%, 5px calc(100% - 7px)); }
 body:not(.photos) .content::after { content: ""; position: absolute; top: -11px; left: calc(50% - 60px); width: 120px; height: 27px; background: var(--tape); rotate: -2deg; }
 
 /* ---- My name: white paper, black ink ---- */
@@ -77,11 +90,11 @@ body .post .post-title::after { inset: -8px auto auto 42%; bottom: auto; width: 
 body.blog .content .post-meta, body.blog .content .post-tags a, body.blog .content strong, body.blog .content b { color: var(--bone); }
 body.blog .content .post-meta { opacity: .82; }
 body.blog .content .post-tags a { border-bottom: 0; }
-body.blog .content :not(pre) > code { background: #262626; color: var(--bone); border: 0; }
-body.blog .content blockquote { border-left-color: var(--red); background: #1f1f1f; }
-body.blog .content table th { background: #2b2b2b; }
-body.blog .content table tr:nth-child(odd) td { background: #1b1b1b; }
-body.blog .content table tr:nth-child(even) td { background: #222; }
+body.blog .content :not(pre) > code { background: rgba(255, 255, 255, .1); color: var(--bone); border: 0; }
+body.blog .content blockquote { border-left-color: var(--red); background: rgba(255, 255, 255, .07); }
+body.blog .content table th { background: rgba(255, 255, 255, .13); }
+body.blog .content table tr:nth-child(odd) td { background: rgba(255, 255, 255, .05); }
+body.blog .content table tr:nth-child(even) td { background: rgba(255, 255, 255, .08); }
 body.blog .content ul li::marker, body.blog .content ol li::marker { color: var(--orange); }
 
 /* ---- Home ---- */
@@ -99,7 +112,7 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .gallery-grid a:nth-of-type(3n + 2) { rotate: .7deg; }
 .gallery-grid a:nth-of-type(4n)::before { rotate: 4deg; left: calc(50% - 60px); }
 
-/* ---- Software: colored paper for the three groups, dark paper with the real wordmarks for the apps ---- */
+/* ---- Software: colored paper for the three groups, tinted glass with the real wordmarks for the apps ---- */
 .pf-langbar { display: flex !important; gap: 14px; border: 0 !important; margin-bottom: 22px !important; padding: 0 !important; justify-content: flex-start !important; }
 .pf-lang { flex: 0 0 auto !important; width: auto !important; border: 0 !important; padding: 8px 20px !important; opacity: 1 !important; color: var(--ink) !important; background: var(--orange) !important; clip-path: polygon(0 5%, 100% 0, 96% 100%, 4% 96%); rotate: -1.2deg; box-shadow: none !important; }
 .pf-lang:nth-child(2) { background: var(--teal) !important; rotate: .8deg; }
@@ -111,26 +124,30 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .pf-stage { grid-template-columns: minmax(0, 1fr) 196px; gap: 22px; }
 .pf-dots { gap: 9px !important; }
 .pf-dot { position: relative; min-height: 47px; padding: 0 12px !important; border: 0 !important; opacity: 1 !important; display: flex !important; align-items: center; justify-content: center; background: var(--paper) !important; clip-path: polygon(0 5%, 100% 0, 96% 100%, 4% 96%); }
-.pf-dot:nth-child(8n + 1) { --paper: #1c1c1c; rotate: -.8deg; }
-.pf-dot:nth-child(8n + 2) { --paper: #2b2b2b; rotate: .7deg; }
-.pf-dot:nth-child(8n + 3) { --paper: #1a1a1a; rotate: -.5deg; }
-.pf-dot:nth-child(8n + 4) { --paper: #262626; rotate: .9deg; }
-.pf-dot:nth-child(8n + 5) { --paper: #191919; rotate: -.9deg; }
-.pf-dot:nth-child(8n + 6) { --paper: #2a2a2a; rotate: .5deg; }
-.pf-dot:nth-child(8n + 7) { --paper: #1b1b1b; rotate: -.6deg; }
-.pf-dot:nth-child(8n) { --paper: #272727; rotate: .8deg; }
+.pf-dot { --paper: rgba(255, 255, 255, .06); }
+.pf-dot:nth-child(2n) { --paper: rgba(255, 255, 255, .1); }
+.pf-dot:nth-child(8n + 1) { rotate: -.8deg; }
+.pf-dot:nth-child(8n + 2) { rotate: .7deg; }
+.pf-dot:nth-child(8n + 3) { rotate: -.5deg; }
+.pf-dot:nth-child(8n + 4) { rotate: .9deg; }
+.pf-dot:nth-child(8n + 5) { rotate: -.9deg; }
+.pf-dot:nth-child(8n + 6) { rotate: .5deg; }
+.pf-dot:nth-child(8n + 7) { rotate: -.6deg; }
+.pf-dot:nth-child(8n) { rotate: .8deg; }
 .pf-dot img { height: 44px !important; width: auto !important; max-width: 100% !important; object-fit: contain; border: 0 !important; padding: 0 !important; margin: 7px 0 0 !important; border-radius: 0 !important; }
-.pf-dot:hover { --paper: #363636; }
-.pf-dot.is-on { --paper: #3f3f3f; background: linear-gradient(90deg, var(--accent) 0 9px, var(--paper) 9px) !important; }
+.pf-dots .pf-dot:hover { --paper: rgba(255, 255, 255, .17); }
+.pf-dots .pf-dot.is-on { --paper: rgba(255, 255, 255, .22); background: linear-gradient(90deg, var(--accent) 0 9px, var(--paper) 9px) !important; }
 .pf-plate { background: transparent !important; border-top: 0 !important; padding-left: 0 !important; }
+.pf-web-card, .pf-web-arrow, .pf-flow-mod { background: rgba(255, 255, 255, .06); }
+.pf-ps-term, .pf-flow-install { background: rgba(0, 0, 0, .3); }   /* the terminal and its commands: the same glass, a shade darker */
 .pf-shots::after { display: none; }
 .pf-shot { filter: none; }
 .pf-colophon a, .pf-links a { color: var(--bone) !important; }
-.pf-tag, .pf-feats, .pf-why, .pf-ver, .pf-stats li { opacity: .92; }
-.pf-stats li { border: 0; background: #262626; padding: .25em .6em; }
+.pf-tag, .pf-feats, .pf-why, .pf-ver, .pf-stats li, .pf-colophon li, .pf-colophon p, .pf-flow-exp, .pf-flow-blurb, .pf-ps-pick, .pf-ps-cap, .pf-web-arrow { opacity: .92; }
+.pf-stats li { border: 0; background: rgba(255, 255, 255, .1); padding: .25em .6em; }
 
-/* ---- Footer: scraps of dark paper ---- */
-.footer .footer__inner, .coffee-pill { background: #262626; border: 0; border-radius: 0; box-shadow: none; clip-path: polygon(0 5%, 100% 0, 97% 100%, 3% 95%); backdrop-filter: none; -webkit-backdrop-filter: none; color: var(--bone); padding: 9px 20px; }
+/* ---- Footer: scraps of smoked glass ---- */
+.footer .footer__inner, .coffee-pill { background: var(--chip); border: 0; border-radius: 0; box-shadow: none; clip-path: polygon(0 5%, 100% 0, 97% 100%, 3% 95%); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); color: var(--bone); padding: 9px 20px; }
 .coffee-pill:hover, .coffee-pill:focus-visible { background: var(--red); color: var(--ink); }
 .footer .copyright, .footer__gh { opacity: 1; }
 
