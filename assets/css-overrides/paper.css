@@ -1,17 +1,13 @@
 /* The look of the site: many-colored ink on near-black behind every page, white paper for my name,
-   colored paper for labels, smoked glass for text and apps. Same colors and drawing as my GitHub profile header.
+   colored paper for labels, torn black paper for text and apps. Same colors and drawing as my GitHub profile header.
    Loads after style.css. The background pictures are in static/img/wallpaper, one wide and one for phones for each page. */
 :root {
-  --ground: #0b0b0b; --bone: #EDE8DF; --ink: #0b0b0b; --sheet: #101010;
+  --ground: #0b0b0b; --bone: #EDE8DF; --ink: #0b0b0b;
   --red: #E8505F; --magenta: #D663B4; --blue: #7384E6; --orange: #EE7B22; --teal: #2BAAA5; --yellow: #EED500; --green: #8FB04A;
   --background: var(--ground); --foreground: var(--bone); --accent: var(--bone);
   --tape: linear-gradient(rgba(228, 220, 189, .86) 50%, rgba(214, 204, 166, .82) 50%);
   --u: 1.42px;   /* one pixel of the name's drawing */
-  --chip: #262626; --glass: none;   /* solid dark, for browsers that can't blur what is behind a panel */
-}
-/* Smoked glass: the page's drawing shows through, blurred and darkened enough for the smallest text on its brightest spot */
-@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  :root { --sheet: rgba(62, 62, 68, .36); --chip: rgba(62, 62, 68, .36); --glass: blur(22px) saturate(1.8) brightness(.85); }
+  --black-paper: #161616 url("/img/paper-grain.webp") 0 0 / 256px;
 }
 /* Sharp letters: a browser draws anything with both a shadow filter and a tilt as a flat picture and then turns the picture, which blurs it.
    So where something is tilted, the shadow is a box of its own behind it, and small letters stay level while their paper tilts */
@@ -34,22 +30,16 @@ body.blog .wp { background-image: url("/img/wallpaper/ink-blog.webp"); }
 body.photos .wp { background-image: url("/img/wallpaper/ink-photos.webp"); }
 body.photos .wp { opacity: .75; }
 
-/* ---- The pane of smoked glass that carries the text. What stands on it is tinted, not blurred a second time ---- */
-/* The fade when a page opens runs on what stands on the pane. On the pane's own box it would cut the glass off from the drawing behind it */
+/* ---- The torn sheet of black paper that carries the text ---- */
+/* When a page opens, the paper is already there and what stands on it fades in */
 .content { animation: none; }
-.content > :not(.pane) { animation: pageFadeIn .28s ease backwards; }
-/* Posts are many screens tall, and browsers skip the blur on a pane that big. There the glass is one screen tall and stays in view, cut to the pane */
-.pane { display: none; }
-body.blog .pane { display: block; position: absolute; inset: 0; z-index: -1; overflow: hidden; overflow: clip; pointer-events: none; border-radius: 8px; }
-body.blog .pane i { display: block; position: sticky; top: 0; height: max(100 * var(--vh), 100lvh / var(--shrink)); background: var(--sheet); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); }
-body.blog .content::before { display: none; }
+.content > * { animation: pageFadeIn .28s ease backwards; }
 body:not(.photos) .content { position: relative; isolation: isolate; padding: 34px 38px; }
-body:not(.photos) .content::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--sheet); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); border-radius: 8px; }
-/* Cut a little crooked, with the same 8 pixel corners. The blur follows the cut. Browsers without shape() get straight sides and the same corners */
-@supports (clip-path: shape(from 0 0, line to 1px 1px)) {
-  body:not(.photos) .content::before { clip-path: shape(from 0 15px, curve to 8px 7px with 0 7px, line to calc(100% - 8px) 0, curve to 100% 8px with 100% 0, line to calc(100% - 6px) calc(100% - 8px), curve to calc(100% - 14px) 100% with calc(100% - 6px) 100%, line to 13px calc(100% - 7px), curve to 5px calc(100% - 15px) with 5px calc(100% - 7px), close); }
-  .footer .footer__inner, .coffee-pill { clip-path: shape(from .7% calc(5% + 8px), curve to 8px 5% with 0 5%, line to calc(100% - 8px) 0, curve to 99.3% 8px with 100% 0, line to 97.7% calc(100% - 8px), curve to calc(97% - 8px) 100% with 97% 100%, line to calc(3% + 8px) 95%, curve to 2.3% calc(95% - 8px) with 3% 95%, close); }
-}
+/* The ragged edge and its shadow are one picture, stretched around a sheet of any size. Its middle is empty, and the paper's
+   grain fills it from 18 pixels in, under the edge, so no gap shows. Both pictures come from scripts/make-paper.py */
+body:not(.photos) .content::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border: 1px solid transparent; border-image: url("/img/paper-torn.webp") 88 / 44px / 20px round;
+  padding: 17px; background: var(--black-paper); background-clip: content-box; }
 /* Two pieces of tape hold it up, one near each corner. They are drawn, because one box can't tilt two ways. Same colors as --tape */
 body:not(.photos) .content::after { content: ""; position: absolute; top: -16px; left: 7%; right: 7%; height: 38px; pointer-events: none; background-repeat: no-repeat; background-position: 0 0, 100% 0;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='116' height='38'%3E%3Cg transform='rotate(-5 58 19)'%3E%3Cpath fill='%23e4dcbd' fill-opacity='.86' d='M4 6h108v13H4z'/%3E%3Cpath fill='%23d6cca6' fill-opacity='.82' d='M4 19h108v13H4z'/%3E%3C/g%3E%3C/svg%3E"),
@@ -190,14 +180,14 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .pf-dots .pf-dot.is-on::after { inset: -4px -5px; z-index: -2; background: var(--bone); clip-path: polygon(0 3%, 99% 0, 100% 97%, 1% 100%); rotate: calc(-.6 * var(--tilt)); }
 .pf-plate { background: transparent !important; border-top: 0 !important; padding-left: 0 !important; }
 .pf-web-card, .pf-web-arrow, .pf-flow-mod { background: rgba(255, 255, 255, .06); }
-.pf-ps-term, .pf-flow-install { background: rgba(0, 0, 0, .3); }   /* the terminal and its commands: the same glass, a shade darker */
+.pf-ps-term, .pf-flow-install { background: rgba(0, 0, 0, .3); }   /* the terminal and its commands: a shade darker than the paper */
 .pf-shots::after { display: none; }
 .pf-shot { filter: none; }
 .pf-colophon a, .pf-links a { color: var(--bone) !important; }
 .pf-tag, .pf-feats, .pf-why, .pf-ver, .pf-stats, .pf-os, .pf-colophon li, .pf-colophon p, .pf-flow-exp, .pf-flow-blurb, .pf-ps-pick, .pf-ps-cap, .pf-web-arrow, .pf-colophon a, .pf-colophon div { opacity: 1; }
 
-/* ---- Footer: scraps of smoked glass ---- */
-.footer .footer__inner, .coffee-pill { background: var(--chip); border: 0; border-radius: 0; box-shadow: none; clip-path: polygon(0 5%, 100% 0, 97% 100%, 3% 95%); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); color: var(--bone); padding: 9px 20px; }
+/* ---- Footer: scraps of the same paper, cut like the labels ---- */
+.footer .footer__inner, .coffee-pill { background: var(--black-paper);border: 0; border-radius: 0; box-shadow: none; clip-path: polygon(0 5%, 100% 0, 97% 100%, 3% 95%); color: var(--bone); padding: 9px 20px; }
 .coffee-pill:hover, .coffee-pill:focus-visible { background: var(--red); color: var(--ink); }
 .footer .copyright, .footer__gh { opacity: 1; }
 

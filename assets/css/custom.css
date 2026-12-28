@@ -395,7 +395,7 @@ body.blog .content .tags a:hover {
 }
 
 /* FOOTER - tucked into the bottom-right corner on every page as a small
-   smoked-glass pill. Fixed to the viewport so it stays out of the way
+   label. Fixed to the viewport so it stays out of the way
    during scroll; overrides the theme's centered inline footer. On mobile
    it sits centered along the bottom edge instead so it doesn't hug a
    thumb spot. */
@@ -405,12 +405,10 @@ body.blog .content .tags a:hover {
   margin: 22px 0 20px auto;
   width: fit-content;
   max-width: 100%;
-  opacity: 1 !important;  /* theme sets 0.65 which kills backdrop-filter on children */
+  opacity: 1 !important;  /* theme sets 0.65 */
 }
 .footer .footer__inner {
   background: rgba(10, 10, 10, 0.45);
-  backdrop-filter: blur(8px) saturate(140%);
-  -webkit-backdrop-filter: blur(8px) saturate(140%);
   padding: 6px 14px;
   border-radius: 20px;
   border: 1px solid rgba(232, 223, 200, 0.18);
