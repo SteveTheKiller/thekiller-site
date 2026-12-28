@@ -90,6 +90,12 @@ body:not(.photos) .content::after { content: ""; position: absolute; top: -16px;
 .taped-nav-item::before { width: 40px !important; height: 11px !important; top: -5px !important; }
 .header .navigation-menu a.active { background: var(--bone) !important; }
 
+/* Where there is room beside the menu, the page moves up and its two pieces of tape hang beside the menu's papers */
+@media (min-width: 641px) {
+  body:not(.photos) .header { padding-bottom: 0; }
+  body:not(.photos) .content::after { top: -22px; }
+}
+
 /* ---- Keyboard: a ring that shows on the ink, on paper, and on black ---- */
 .header .logo:where(a:focus-visible *), .taped-nav-item:has(a:focus-visible), .content a:focus-visible, .content button:focus-visible, .footer a:focus-visible { outline: 3px solid var(--yellow) !important; outline-offset: 5px; }
 /* The scraps are cut with clip-path, which would also cut the ring */
