@@ -91,7 +91,7 @@
             <div class="pf-plate">
               {{/* Drawn for its 81 pixels here from the wordmark file, see the partial */}}
               <img class="pf-wm" src="{{ partial "wordmark.html" (dict "slug" $app.slug "unit" 23 "base" 54 "rows" 81 "edge" 1.5) }}" alt="{{ $app.name }}"{{ with $app.wm_trim }} style="--wm-trim: {{ . }}"{{ end }}>
-              <p class="pf-tag">{{ $app.tagline }}</p>
+              <p class="pf-tag">{{ partial "tail-tag.html" $app.tagline }}</p>
               {{/* The version and a mark per system the release has a file for. The sync script reads both. */}}
               <p class="pf-rel">
                 {{ with $app.version }}<span class="pf-ver">v{{ . }}</span>{{ end }}
@@ -106,9 +106,9 @@
                    own while the slide is showing. */}}
               <div class="pf-copy js-pf-copy">
                 <div class="pf-copy-inner">
-                  <p class="pf-blurb">{{ $app.blurb }}</p>
+                  <p class="pf-blurb">{{ partial "tail.html" $app.blurb }}</p>
                   {{ with $app.features }}<ul class="pf-feats">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
-                  {{ with $app.why }}<p class="pf-why">{{ . }}</p>{{ end }}
+                  {{ with $app.why }}<p class="pf-why">{{ partial "tail.html" . }}</p>{{ end }}
                 </div>
               </div>
               {{/* Languages, themes, and size on one plain line, the links under it */}}
@@ -176,7 +176,7 @@
         {{ range $i, $m := $ps.modules }}
           <div class="pf-flow-mod{{ if eq $m.name "KillerScripts" }} pf-flow-parent{{ end }}">
             <h3><a href="{{ $m.url }}">{{ $m.name }}</a>{{ with $m.expansion }}<span class="pf-flow-exp">{{ . }}</span>{{ end }}</h3>
-            <p class="pf-flow-blurb">{{ $m.blurb }}</p>
+            <p class="pf-flow-blurb">{{ partial "tail.html" $m.blurb }}</p>
             {{/* When it must wrap it wraps ONLY between whole tokens: a NBSP
                  glues each -Flag to its value, and each token gets a nowrap
                  span so a hyphenated word can never break in the middle. */}}
@@ -209,7 +209,7 @@
             <span>PS</span> Killer Scripts
             <span class="pf-ps-caplinks">
               <a href="https://github.com/SteveTheKiller/killer-scripts" title="killer-scripts on GitHub">GitHub</a>
-              <a href="https://killertools.net/killer-scripts" title="Browse and copy the scripts on killertools.net">killertools.net</a>
+              <a href="https://killertools.net/killer-scripts" title="The scripts on killertools.net">killertools.net</a>
             </span>
           </div>
           <div class="pf-ps-screen js-ps-screen" aria-hidden="true"></div>
@@ -259,12 +259,12 @@
             </div>
           {{ end }}
           <h3{{ with $item.icon }} class="pf-web-has-icon"{{ end }}>{{ with .url }}<a href="{{ . }}">{{ end }}{{ with $item.icon }}<img class="pf-web-icon" src="{{ printf "/img/icons/%s" . | absURL }}" alt="">{{ end }}{{ with $item.wordmark }}<img class="pf-web-wm" src="{{ partial "wordmark.html" (dict "slug" (strings.TrimSuffix "-brand-dark.svg" .) "unit" 23 "base" 54 "rows" 81 "edge" 1.5) }}" alt="{{ $item.name }}"{{ with $item.wm_trim }} style="--wm-trim: {{ . }}"{{ end }}>{{ else }}{{ .name }}{{ end }}{{ with .url }}</a>{{ end }}</h3>
-          <p class="pf-tag">{{ .tagline }}</p>
-          <p class="pf-blurb">{{ .blurb }}</p>
+          <p class="pf-tag">{{ partial "tail-tag.html" .tagline }}</p>
+          <p class="pf-blurb">{{ partial "tail.html" .blurb }}</p>
           {{ with .origin }}
             <p class="pf-web-origin">
               Forked from <a href="{{ .project_url }}">{{ .project }}</a> by
-              <a href="{{ .author_url }}">{{ .author }}</a>, {{ .contribution }}
+              <a href="{{ .author_url }}">{{ .author }}</a>, {{ partial "tail.html" .contribution }}
             </p>
           {{ end }}
           {{/* Site list sits UNDER the description, one per line, so it reads

@@ -1,0 +1,3 @@
+{{- /* Taglines: the last three words sit in a span that only browsers without text-wrap: balance keep in
+       one piece. Tied words make the balancing itself come out uneven. */ -}}
+{{- return (replaceRE `(\S+\s+\S+\s+\S+)$` "<span class=\"pf-tie\">$1</span>" (htmlEscape (strings.TrimSpace .)) | safeHTML) -}}

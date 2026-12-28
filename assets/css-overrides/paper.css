@@ -7,7 +7,6 @@
   --background: var(--ground); --foreground: var(--bone); --accent: var(--bone);
   --tape: linear-gradient(rgba(228, 220, 189, .86) 50%, rgba(214, 204, 166, .82) 50%);
   --u: 1.42px;   /* one pixel of the name's drawing */
-  --black-paper: #161616 url("/img/paper-grain.webp") 0 0 / 256px;
 }
 /* Sharp letters: a browser draws anything with both a shadow filter and a tilt as a flat picture and then turns the picture, which blurs it.
    So where something is tilted, the shadow is a box of its own behind it, and small letters stay level while their paper tilts */
@@ -36,10 +35,12 @@ body.photos .wp { opacity: .75; }
 .content > * { animation: pageFadeIn .28s ease backwards; }
 body:not(.photos) .content { position: relative; isolation: isolate; padding: 34px 38px; }
 /* The ragged edge and its shadow are one picture, stretched around a sheet of any size. Its middle is empty, and the paper's
-   grain fills it from 18 pixels in, under the edge, so no gap shows. Both pictures come from scripts/make-paper.py */
+   grain fills it from 9 pixels in, just inside the deepest tear, so no gap shows. Both pictures come from scripts/make-paper.py.
+   Firefox puts a border picture in the wrong place on a page that is shrunk with zoom, so the frame itself stays at full
+   size and its measures shrink instead */
 body:not(.photos) .content::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  border: 1px solid transparent; border-image: url("/img/paper-torn.webp") 88 / 44px / 20px round;
-  padding: 17px; background: var(--black-paper); background-clip: content-box; }
+  zoom: calc(1 / var(--shrink)); border: 1px solid transparent; border-image: url("/img/paper-torn.webp") 88 / calc(44px * var(--shrink)) / calc(20px * var(--shrink)) round;
+  padding: calc(9px * var(--shrink) - 1px); background: #161616 url("/img/paper-grain.webp") 0 0 / calc(256px * var(--shrink)); background-clip: content-box; }
 /* Two pieces of tape hold it up, one near each corner. They are drawn, because one box can't tilt two ways. Same colors as --tape */
 body:not(.photos) .content::after { content: ""; position: absolute; top: -16px; left: 7%; right: 7%; height: 38px; pointer-events: none; background-repeat: no-repeat; background-position: 0 0, 100% 0;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='116' height='38'%3E%3Cg transform='rotate(-5 58 19)'%3E%3Cpath fill='%23e4dcbd' fill-opacity='.86' d='M4 6h108v13H4z'/%3E%3Cpath fill='%23d6cca6' fill-opacity='.82' d='M4 19h108v13H4z'/%3E%3C/g%3E%3C/svg%3E"),
@@ -189,8 +190,8 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 /* ---- Footer: scraps torn from the same paper, with a tear that fits their size. The coffee's scrap turns red under the mouse ---- */
 .footer .footer__inner, .coffee-pill { position: relative; isolation: isolate; background: none; border: 0; border-radius: 0; box-shadow: none; color: var(--bone); padding: 10px 20px; }
 .footer .footer__inner::before, .coffee-pill::before, .coffee-pill::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  border: 1px solid transparent; border-image: url("/img/paper-scrap.webp") 44 / 22px / 12px round;
-  padding: 4px; background: var(--black-paper); background-clip: content-box; }
+  zoom: calc(1 / var(--shrink)); border: 1px solid transparent; border-image: url("/img/paper-scrap.webp") 44 / calc(22px * var(--shrink)) / calc(12px * var(--shrink)) round;
+  padding: calc(5px * var(--shrink) - 1px); background: #161616 url("/img/paper-grain.webp") 0 0 / calc(256px * var(--shrink)); background-clip: content-box; }
 .footer .footer__inner::before { transform: scaleX(-1); }   /* so the two don't have the same tear */
 .coffee-pill::after { border-image-source: url("/img/paper-scrap-red.webp"); background-color: var(--red); background-image: none; opacity: 0; transition: opacity .15s ease; }
 .coffee-pill:hover, .coffee-pill:focus-visible { background: none; box-shadow: none; color: var(--ink); }

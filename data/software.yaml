@@ -33,9 +33,10 @@ sections:
         # layouts/_default/software.html. Each app lists only what it ships.
         built: [csharp, net10, avalonia, onnx, tesseract, gimp, gplv3]
         blurb: >-
-          A full PDF workbench on its own engine. Edit the page's own text, turn
-          scans into text you can search, and black things out so they're really
-          gone. Your files stay on your device, and there's no account.
+          Complete PDF editor with everything you need to create, edit, convert,
+          sign, and protect documents. It makes scans searchable, exports to
+          Microsoft Office, and permanently removes sensitive information. It runs
+          on its own PDF engine, and your files stay on your device.
         features:
           - Edits the page's own text
           - OCR for scans
@@ -59,9 +60,10 @@ sections:
         stack: [C#, WPF, .NET Framework 4.8, Avalonia]
         built: [csharp, net48, avalonia, gimp, gplv3]
         blurb: >-
-          Shows what's on a network and what each device is. Scan several
-          subnets at once, keep every customer's site apart, and see what's new
-          since the last visit. It also runs from scripts and your RMM.
+          Network scanner for IT professionals. It discovers the devices on a
+          network, identifies each one by vendor, hostname, and open ports, maps
+          the network topology, and monitors hosts in real time. It also runs from
+          scripts and RMM tools.
         features:
           - Names each device and maker
           - A location for each customer
@@ -85,10 +87,10 @@ sections:
         stack: [C#, WPF, .NET Framework 4.8, Avalonia, SQLite, SQLCipher]
         built: [csharp, net48, avalonia, sqlite, sqlcipher, gimp, gplv3]
         blurb: >-
-          What to use instead of 80 open Notepad tabs. All your notes sit in one
-          file you own, encrypted with AES-256 once you set a password. Write
-          rich text or Markdown, and dictate without your voice leaving the
-          device.
+          Secure notebook that keeps your notes, images, sketches, and recordings
+          organized, with instant search across every note. Everything lives in
+          one file on your own device, with optional AES-256 encryption behind a
+          password.
         features:
           - Rich text and Markdown
           - Search as you type
@@ -112,9 +114,10 @@ sections:
         stack: [C#, WPF, .NET Framework 4.8, AvalonEdit]
         built: [csharp, net48, avalonedit, gimp, gplv3]
         blurb: >-
-          Files, terminals, a text editor, and the admin tools you keep opening,
-          all in tabs in one window. Turn on its taskbar and desktop and it can
-          stand in for the ones Windows gives you.
+          Complete workspace for Windows power users and administrators. It brings
+          file management, terminals, text editing, and system administration
+          together in one window, and it can replace the Windows taskbar and
+          desktop.
         features:
           - Tabs and tiled panes
           - PowerShell, CMD, and WSL
@@ -138,9 +141,10 @@ sections:
         stack: [C#, WPF, .NET Framework 4.8, Avalonia, SQLite, SQLCipher]
         built: [csharp, net48, avalonia, sqlite, sqlcipher, gimp, gplv3]
         blurb: >-
-          Your calendar in one file on your own device, with no account. Type
-          "lunch with Dave fri 12:30" and the appointment fills itself in. Put a
-          password on it, and the whole file is encrypted with AES-256.
+          Private calendar that keeps your appointments, reminders, and schedules
+          in one file on your own device, with no account. It understands new
+          appointments in plain language and offers AES-256 encryption for the
+          whole file behind a password.
         features:
           - Day, week, month, and year
           - Repeating appointments
@@ -164,10 +168,9 @@ sections:
         stack: [C#, WPF, .NET 10, Avalonia, SQLite, SQLCipher]
         built: [csharp, net10, avalonia, sqlite, sqlcipher, gimp, gplv3]
         blurb: >-
-          Print Screen grabs exactly what you select and files it in an
-          encrypted album, where you can find it again by the text in the
-          picture. Scenes put your screen, webcam, and pictures together, and
-          Teams or Zoom sees the result as a webcam.
+          Complete screen capture studio with everything you need to capture, edit,
+          record, and organize your screen. It includes a searchable, encrypted
+          album and a virtual camera for video meetings in Teams and Zoom.
         features:
           - Region and scrolling capture
           - Finds text inside pictures
@@ -192,9 +195,9 @@ sections:
         stack: [C#, WPF, .NET 10, KillerBench.Engine]
         built: [csharp, net10, gimp, gplv3]
         blurb: >-
-          Finds out what's wrong with a PC before it changes anything. A full
-          scan reads 49 areas and shows the evidence for each finding. You pick
-          the repair and confirm it, and KillerBench checks that it worked.
+          Diagnostic and repair workbench for Windows. It finds the cause of
+          computer problems, shows the evidence behind every result, makes only
+          the repairs you approve, and verifies that they worked.
         features:
           - Full scan that changes nothing
           - Windows Update repairs
@@ -222,10 +225,10 @@ sections:
         stack: [C#, .NET 10, WPF]
         built: [csharp, dotnet10, gimp, gplv3]
         blurb: >-
-          Lets your AI agent use the Killer apps you have installed, plus all 81
-          KillerTools utilities. Setup finds Antigravity, Claude Code, Claude
-          Desktop, Codex, Cursor, Gemini CLI, GitHub Copilot, and Windsurf and
-          connects them. It runs on your own computer.
+          Local MCP server that connects AI agents to the Killer apps and all 81
+          KillerTools utilities. It works with Claude, Codex, Cursor, Gemini CLI,
+          GitHub Copilot, Windsurf, and Antigravity, and it runs on your own
+          computer.
         features:
           - PDF editing and OCR
           - Network scans
@@ -255,10 +258,10 @@ sections:
         repo: https://github.com/SteveTheKiller/killer-tools-site
         stack: [Vue 3, TypeScript, Vite, naive-ui]
         blurb: >-
-          82 tools for the job, from a PowerShell builder and an Exchange bounce
-          lookup to subnet calculators and converters. What you type stays in
-          your browser, except in the few that have to ask an outside service,
-          such as the CVE and domain lookups.
+          Free online toolkit for IT professionals, with 82 tools for Windows
+          administration, networking, email, security, and development. What you
+          type stays in your browser, except in the few tools that have to ask an
+          outside service, such as the CVE and domain lookups.
         origin:
           project: IT-Tools
           project_url: https://github.com/CorentinTh/it-tools
@@ -340,19 +343,18 @@ sections:
         # The module title links to the Gallery listing it installs from
         url: https://www.powershellgallery.com/packages/KillerPivot
         blurb: >-
-          Switch between Microsoft 365 tenants in PowerShell without firing
+          Switches between Microsoft 365 tenants in PowerShell without firing
           commands at the wrong one. It disables the auth broker to force a real
           sign-in prompt, then asks the session which tenant it actually landed
-          in and verifies it before you touch anything.
+          in and verifies it.
       - name: KillerScripts
         install: Install-Module KillerScripts -Scope CurrentUser
         url: https://www.powershellgallery.com/packages/KillerScripts
         blurb: >-
           Every tool in the killer-scripts repo, available as a command in any
-          PowerShell session. Each script is pulled fresh from GitHub the moment
-          you run it, with a local cache as an offline fallback. Each gets its own
-          command and a short alias, so typing urt runs the Universal Rename
-          Tool.
+          PowerShell session. Each script is pulled fresh from GitHub when it
+          runs, with a local cache as an offline fallback. Each has its own command
+          and a short alias, such as urt for the Universal Rename Tool.
     scripts:
       - name: AMORT
         rule: [cyan, white, yellow, darkgray]

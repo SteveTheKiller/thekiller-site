@@ -175,10 +175,15 @@
 }
 
 /* Tagline and version sit a step above the description text */
+/* Even lines everywhere: whole texts end well, and short lines share their words. partials/tail.html
+   and tail-tag.html cover the browsers that know neither */
+.pf-blurb, .pf-why, .pf-flow-blurb, .pf-web-origin, .pf-ps-out { text-wrap: pretty; }
+.pf-tag, .pf-feats li, .pf-flow-exp, .pf-ps-title { text-wrap: balance; }
+@supports not (text-wrap: balance) { .pf-tie { white-space: nowrap; } }
+
 .pf-tag {
   margin: 0 0 8px;
   font-size: 1.08em;
-  text-wrap: balance;
   opacity: 0.8;
 }
 

@@ -1,0 +1,8 @@
+{{- /* Ties the last three words of a text together, so its last line never has only one or two of them.
+       The style sheet asks for even lines as well, but not every browser knows how. The joiner after a
+       hyphen keeps "phone-home" from being split there. */ -}}
+{{- $text := strings.TrimSpace . -}}
+{{- range findRE `\S+\s+\S+\s+\S+$` $text -}}
+  {{- $text = print (strings.TrimSuffix . $text) (replace (replaceRE `\s+` "\u00a0" .) "-" "-\u2060") -}}
+{{- end -}}
+{{- return $text -}}

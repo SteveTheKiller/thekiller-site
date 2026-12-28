@@ -365,7 +365,8 @@
   function psLine(cls, text, hex) {
     var p = document.createElement('p');
     p.className = cls;
-    p.textContent = text;
+    // The last three words stay together, as in layouts/partials/tail.html
+    p.textContent = text.replace(/\S+ \S+ \S+$/, function (end) { return end.replace(/ /g, '\u00a0').replace(/-/g, '-\u2060'); });
     if (hex) { p.style.color = hex; }
     psScreen.appendChild(p);
     while (psScreen.children.length > 9) { psScreen.removeChild(psScreen.firstChild); }
