@@ -245,14 +245,11 @@ html.lightbox-open .crt {
 }
 
 
-/* ── Per-page animated wallpaper (2026-09-16) ──
-   Injected by layouts/partials/wallpaper.html right after <body>. Fixed
-   full-viewport layer BEHIND all content (z-index: -1). Body class picks
-   the color + shape rules. Home/Software/Photos get 8 memphis shapes;
-   Blog gets 4 DVD-bounce orbs. Shapes carry two animations: their own
-   spin/wobble/pulse via the `rotate:` / `scale:` individual transform
-   properties, and a `wander-*` translate loop so they drift across the
-   page instead of pinning in place. */
+/* ── Background ──
+   layouts/_default/baseof.html puts one empty .wp right after <body>. Fixed
+   full-viewport layer BEHIND all content (z-index: -1), the same still
+   picture on every page. The picture itself is set in
+   css-overrides/paper.css. */
 .wp {
   position: fixed;
   inset: 0;
@@ -260,119 +257,6 @@ html.lightbox-open .crt {
   overflow: hidden;
   pointer-events: none;
 }
-.wp .s,
-.wp .dvd {
-  position: absolute;
-  will-change: transform, translate, rotate;
-}
-
-/* Keyframes - spin/pulse use individual transform props so translate can
-   animate alongside without conflict */
-@keyframes wp-spin    { to { rotate: 360deg; } }
-@keyframes wp-spin-r  { to { rotate: -360deg; } }
-@keyframes wp-pulse   { 0%,100% { scale: 1; opacity: .85; } 50% { scale: 1.15; opacity: 1; } }
-@keyframes wp-wobble  { 0%,100% { rotate: -4deg; } 50% { rotate: 4deg; } }
-@keyframes wp-wob-r   { 0%,100% { rotate: 4deg; }  50% { rotate: -4deg; } }
-@keyframes wp-blink   { 0%,100% { opacity: .95; } 50% { opacity: .35; } }
-
-/* Wander paths - each shape drifts along its own loop, in vw/vh so it
-   traverses the whole viewport instead of nudging pixels */
-@keyframes wp-wander-a { 0%,100% { translate: 0 0; } 25% { translate: 14vw 8vh; } 50% { translate: 22vw -3vh; } 75% { translate: 10vw 12vh; } }
-@keyframes wp-wander-b { 0%,100% { translate: 0 0; } 25% { translate: -12vw 10vh; } 50% { translate: -4vw 18vh; } 75% { translate: 8vw 12vh; } }
-@keyframes wp-wander-c { 0%,100% { translate: 0 0; } 25% { translate: 10vw -6vh; } 50% { translate: 18vw 4vh; } 75% { translate: 8vw -10vh; } }
-@keyframes wp-wander-d { 0%,100% { translate: 0 0; } 25% { translate: -10vw -7vh; } 50% { translate: -18vw 2vh; } 75% { translate: -6vw -12vh; } }
-@keyframes wp-wander-e { 0%,100% { translate: 0 0; } 25% { translate: 12vw 12vh; } 50% { translate: -4vw 16vh; } 75% { translate: -12vw 4vh; } }
-@keyframes wp-wander-f { 0%,100% { translate: 0 0; } 25% { translate: -8vw 14vh; } 50% { translate: 8vw 20vh; } 75% { translate: 14vw 10vh; } }
-@keyframes wp-wander-g { 0%,100% { translate: 0 0; } 25% { translate: 12vw -10vh; } 50% { translate: 4vw -18vh; } 75% { translate: -8vw -10vh; } }
-@keyframes wp-wander-h { 0%,100% { translate: 0 0; } 25% { translate: -14vw -4vh; } 50% { translate: -20vw 6vh; } 75% { translate: -10vw 14vh; } }
-
-/* DVD-bounce (Blog only) - simple left/top bounce, orb-per-orbit */
-@keyframes wp-bx { 0% { left: -6%; } 50% { left: 100%; } 100% { left: -6%; } }
-@keyframes wp-by { 0% { top: -6%; } 50% { top: 100%; } 100% { top: -6%; } }
-
-/* HOME - bottle green memphis */
-/* HOME - Trash Polka (2026-11-18): see the HOME TRASH POLKA block at the end. */
-
-/* SOFTWARE - burning skull wall. One seamless 615x512 tile in two
-   brightnesses: the dark copy is the wall, the hot copy sits exactly on top
-   and pulses in and out so the fire seems to flare. The hot copy is a CHILD
-   of the moving wall so the two can never drift apart.
-   The wall travels up-right at 45 degrees. Two nested layers each loop on
-   ONE axis: .skw slides right one tile width (615px) and .sky rises one
-   tile height (512px), and the durations are in the tile's 615:512 ratio
-   so both axes move at the same 14.2px/s. Equal speeds make x and y step
-   on the same frames. Unequal speeds (the first version) stepped them on
-   different frames and the edges read as a jagged staircase. A single
-   layer cannot loop a true 45 degrees seamlessly on a 615x512 tile.
-   translate3d keeps both on the GPU compositor.
-   It animates regardless of prefers-reduced-motion, by Steve's call, the
-   same as the Memphis wallpapers on the other pages. */
-body.software .wp { background: #1a0403; }
-body.software .wp .skw {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: -615px;
-  animation: wp-skull-slide 43.2421875s linear infinite;
-  will-change: transform;
-  backface-visibility: hidden;
-}
-body.software .wp .sky {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: -512px;
-  left: 0;
-  background: url("/img/wallpaper/skulls-dark.jpg") 0 0 / 615px 512px repeat;
-  animation: wp-skull-rise 36s linear infinite;
-  will-change: transform;
-  backface-visibility: hidden;
-}
-body.software .wp .sky .hot {
-  position: absolute;
-  inset: 0;
-  background: url("/img/wallpaper/skulls-hot.jpg") 0 0 / 615px 512px repeat;
-  opacity: 0;
-  animation: wp-skull-flare 7s ease-in-out infinite;
-  will-change: opacity;
-}
-@keyframes wp-skull-slide { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(615px, 0, 0); } }
-@keyframes wp-skull-rise { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -512px, 0); } }
-@keyframes wp-skull-flare { 0%, 100% { opacity: 0; } 50% { opacity: .7; } }
-
-/* BLOG - deep blood red, DVD-bounce orbs (bg + orbs recolored so nothing muddies) */
-body.blog .wp { background: #4a0e12; }
-body.blog .wp .dvd { width: 90px; height: 90px; border-radius: 50%; opacity: .6; }
-body.blog .wp .dvd.a { background: #EDE6D3; box-shadow: 0 0 40px 8px #EDE6D370; animation: wp-bx 11s ease-in-out infinite, wp-by 7s ease-in-out infinite; }
-body.blog .wp .dvd.b { background: #c9a24a; box-shadow: 0 0 40px 8px #c9a24a70; animation: wp-bx 9s ease-in-out infinite reverse, wp-by 13s ease-in-out infinite; }
-body.blog .wp .dvd.c { width: 70px; height: 70px; background: #3a5233; box-shadow: 0 0 40px 8px #3a523390; animation: wp-bx 15s ease-in-out infinite, wp-by 8s ease-in-out infinite reverse; }
-body.blog .wp .dvd.d { width: 80px; height: 80px; background: #1a4a6a; box-shadow: 0 0 40px 8px #1a4a6a90; animation: wp-bx 13s ease-in-out infinite reverse, wp-by 10s ease-in-out infinite reverse; }
-
-/* PHOTOS - aubergine plum memphis (camera shapes) */
-body.photos .wp { background: #1e0f26; }
-body.photos .wp .s.a { top: 10%; left: 8%; width: 100px; height: 100px; border-radius: 50%; background: conic-gradient(from 0deg, #c9a24a 0 30deg, transparent 30deg 60deg, #c9a24a 60deg 90deg, transparent 90deg 120deg, #c9a24a 120deg 150deg, transparent 150deg 180deg, #c9a24a 180deg 210deg, transparent 210deg 240deg, #c9a24a 240deg 270deg, transparent 270deg 300deg, #c9a24a 300deg 330deg, transparent 330deg); mask: radial-gradient(circle, transparent 25%, #000 26%); -webkit-mask: radial-gradient(circle, transparent 25%, #000 26%); animation: wp-spin 20s linear infinite, wp-wander-a 44s linear infinite; }
-body.photos .wp .s.b { top: 22%; right: 14%; width: 110px; height: 60px; background: linear-gradient(90deg, #EDE6D3 0 12px, transparent 12px 20px, #EDE6D3 20px 32px, transparent 32px 40px, #EDE6D3 40px 52px, transparent 52px 60px, #EDE6D3 60px 72px, transparent 72px 80px, #EDE6D3 80px 92px, transparent 92px 100px, #EDE6D3 100px 110px); animation: wp-wobble 6s ease-in-out infinite, wp-wander-b 40s linear infinite; }
-body.photos .wp .s.c { bottom: 20%; left: 20%; width: 100px; height: 100px; background: linear-gradient(#EDE6D3, #EDE6D3) top left / 24px 4px no-repeat, linear-gradient(#EDE6D3, #EDE6D3) top left / 4px 24px no-repeat, linear-gradient(#EDE6D3, #EDE6D3) top right / 24px 4px no-repeat, linear-gradient(#EDE6D3, #EDE6D3) top right / 4px 24px no-repeat, linear-gradient(#EDE6D3, #EDE6D3) bottom left / 24px 4px no-repeat, linear-gradient(#EDE6D3, #EDE6D3) bottom left / 4px 24px no-repeat, linear-gradient(#EDE6D3, #EDE6D3) bottom right / 24px 4px no-repeat, linear-gradient(#EDE6D3, #EDE6D3) bottom right / 4px 24px no-repeat; animation: wp-pulse 4s ease-in-out infinite, wp-wander-c 46s linear infinite; }
-body.photos .wp .s.d { bottom: 12%; right: 10%; width: 90px; height: 90px; border: 5px dashed #a41f1f; border-radius: 50%; animation: wp-spin-r 22s linear infinite, wp-wander-d 50s linear infinite; }
-body.photos .wp .s.e { top: 46%; left: 44%; width: 60px; height: 60px; background: repeating-linear-gradient(45deg, #EDE6D3 0 6px, #1e0f26 6px 12px); border-radius: 50%; animation: wp-spin 24s linear infinite, wp-wander-e 42s linear infinite; }
-body.photos .wp .s.f { top: 10%; left: 52%; width: 80px; height: 80px; background: radial-gradient(circle, transparent 25%, #a41f1f 26% 30%, transparent 31%), linear-gradient(#a41f1f, #a41f1f) center / 2px 100% no-repeat, linear-gradient(#a41f1f, #a41f1f) center / 100% 2px no-repeat; animation: wp-pulse 4s ease-in-out infinite, wp-wander-f 38s linear infinite; }
-body.photos .wp .s.g { bottom: 34%; right: 36%; width: 26px; height: 26px; background: #c9a24a; animation: wp-pulse 3s ease-in-out infinite, wp-wander-g 44s linear infinite; }
-body.photos .wp .s.h { top: 60%; right: 8%; width: 90px; height: 20px; background: linear-gradient(90deg, #c9a24a 0 8px, transparent 8px 16px, #c9a24a 16px 24px, transparent 24px 32px, #c9a24a 32px 40px, transparent 40px 48px, #c9a24a 48px 56px, transparent 56px 64px, #c9a24a 64px 72px, transparent 72px 80px, #c9a24a 80px 90px); animation: wp-wobble 5s ease-in-out infinite, wp-wander-h 48s linear infinite; }
-
-/* BLOG - smoked pane behind the post content so text stays readable over
-   the DVD-bounce wallpaper. Semi-transparent dark wash + backdrop-filter
-   blur; the orbs still bloom through, they just soften behind the pane. */
-body.blog .content {
-  background: rgba(15, 8, 10, 0.62);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  padding: 24px 32px;
-  border-radius: 6px;
-  border: 1px solid rgba(232, 223, 200, 0.08);
-  box-shadow: 0 24px 60px -10px rgba(0, 0, 0, 0.7), 0 8px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-}
-
 /* BLOG - full-width tape row divider under the post title.
    Replaces the two staggered strips with SEVEN scraps that span the whole
    content width. Each strip has its own color (cream / manila / blood /
@@ -510,44 +394,6 @@ body.blog .content .tags a:hover {
   border-bottom-color: #d9c96f;
 }
 
-/* SOFTWARE - smoked pane behind the content so the tabs / slides / sidebar
-   sit on top of the skull wall instead of fighting it. A warm near-black
-   wash only, NO backdrop blur: the wall moves every frame, so a blur here
-   would be recomputed across the whole pane each frame and the drift
-   stutters. The darker wash does the calming the blur used to. */
-body.software .content {
-  background: rgba(14, 3, 3, 0.66);
-  padding: 20px 24px;
-  border-radius: 6px;
-  border: 1px solid rgba(232, 223, 200, 0.08);
-  box-shadow: 0 24px 60px -10px rgba(0, 0, 0, 0.7), 0 8px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-}
-
-/* PHOTOS - wallpaper softened so it stops competing with actual photos.
-   The shapes still travel, but the whole layer is blurred and dimmed so
-   it reads as dreamy background texture rather than distinct objects
-   blinking at the edges of the photo grid. */
-body.photos .wp {
-  filter: blur(6px);
-  opacity: 0.55;
-}
-/* Photos wallpaper stays at its native pace - the 6px blur and 0.55
-   opacity above are what push it into "ambient texture" territory */
-
-/* HOME - smoked pane behind the intro content so the memphis shapes bloom
-   behind it instead of running over the text. Same treatment as blog and
-   software, tuned to the bottle-green ground: cool dark wash with a small
-   backdrop blur, subtle border and shadow. */
-body.home .content {
-  background: rgba(8, 20, 14, 0.55);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  padding: 24px 24px 16px;
-  border-radius: 6px;
-  border: 1px solid rgba(232, 223, 200, 0.08);
-  box-shadow: 0 24px 60px -10px rgba(0, 0, 0, 0.7), 0 8px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-}
-
 /* FOOTER - tucked into the bottom-right corner on every page as a small
    smoked-glass pill. Fixed to the viewport so it stays out of the way
    during scroll; overrides the theme's centered inline footer. On mobile
@@ -668,61 +514,9 @@ body { isolation: isolate; }
   }
 }
 
-/* ── HOME TRASH POLKA (2026-11-18) ──────────────────
-   KillerPDF's Trash Polka theme, ported (Themes/TrashPolka.xaml,
-   ThemeMotif.cs). static/js/trash-polka.js draws the app's own ink pieces
-   and grain tile and sets --tp-background, --tp-pane, --tp-grain and
-   --tp-size. Layering as in the app: window on BackgroundBrush #000 with
-   piece 162 at 26%, panes on PaneBrush #3a3a3a with piece 160 at 41%, both
-   pinned to the window, grain tile at GrainOpacity 0.24 on those surfaces
-   only. Content sits above it all, so no grain over text, photo or scraps. */
-body.home {
-  --accent: #D7263D;
-  --foreground: #e0e0e0;
-}
-body.home .wp { background: #000; }
-body.home.tp-ready .wp {
-  background: var(--tp-grain) 0 0 / 256px 256px repeat,
-              var(--tp-background) 0 0 / var(--tp-size) no-repeat fixed,
-              #000;
-}
-
-/* The pane: PaneBrush charcoal with its own piece, PaneBorderBrush edge,
-   PanelCornerRadius 6. */
-body.home .content {
-  position: relative;
-  background: #3a3a3a;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border: 1px solid #555555;
-  border-radius: 6px;
-  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.6); /* App.xaml PaneShadow: BlurRadius 16, ShadowDepth 5, PaneShadowOpacity 0.6 */
-  overflow: hidden;
-}
-body.home.tp-ready .content {
-  background: var(--tp-grain) 0 0 / 256px 256px repeat,
-              var(--tp-pane) 0 0 / var(--tp-size) no-repeat fixed,
-              #3a3a3a;
-}
+/* ── HOME ── */
 body.home .index-content { position: relative; z-index: 1; color: #e0e0e0; }
-
-/* Portrait: bone frame offset over a solid accent block. */
-body.home .index-content img[src="/images/profile2.jpg"] {
-  border: 5px solid #EDE8DF !important;
-  border-radius: 0;
-  box-shadow: 10px 10px 0 #D7263D;
-  filter: contrast(1.06) saturate(0.9);
-}
-
 body.home .index-content .social-links a { color: #EDE8DF; }
-
-/* Logo and nav scraps go ink, bone and blood on home. */
-body.home .header .logo .s1 { background: #EDE8DF; color: #050505; }
-body.home .header .logo .s2 { background: #3a3a3a; color: #EDE8DF; }
-body.home .header .logo .s3 { background: #D7263D; color: #EDE8DF; }
-body.home .taped-nav-item:nth-child(1) a { background: #3a3a3a; color: #EDE8DF; }
-body.home .taped-nav-item:nth-child(2) a { background: #EDE8DF; color: #050505; }
-body.home .taped-nav-item:nth-child(3) a { background: #D7263D; color: #EDE8DF; }
 
 /* Buy me a Coffee: its own little pane in the footer row, left of the
    copyright pill (home only). */
@@ -757,7 +551,6 @@ body.home .footer {
   border-color: #D7263D;
   transition: background-color .15s ease, transform .15s ease, box-shadow .15s ease;
 }
-body.home.tp-ready .coffee-pill:hover,
 .coffee-pill:hover,
 .coffee-pill:focus-visible {
   background: #D7263D;
@@ -768,22 +561,4 @@ body.home.tp-ready .coffee-pill:hover,
 .coffee-pill:active {
   transform: translateY(0);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
-}
-body.home.tp-ready .coffee-pill {
-  background: var(--tp-grain) 0 0 / 256px 256px repeat,
-              var(--tp-pane) 0 0 / var(--tp-size) no-repeat fixed,
-              #3a3a3a;
-}
-
-/* Footer pill: same pane surface as .content. */
-body.home .footer .footer__inner {
-  background: #3a3a3a;
-  border: 1px solid #555555;
-  border-radius: 6px;
-  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.6); /* App.xaml PaneShadow: BlurRadius 16, ShadowDepth 5, PaneShadowOpacity 0.6 */
-}
-body.home.tp-ready .footer .footer__inner {
-  background: var(--tp-grain) 0 0 / 256px 256px repeat,
-              var(--tp-pane) 0 0 / var(--tp-size) no-repeat fixed,
-              #3a3a3a;
 }

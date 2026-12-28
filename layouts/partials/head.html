@@ -37,6 +37,11 @@
   {{ $overrides := . | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $overrides.Permalink }}">
 {{ end }}
+<!-- The ink and paper look. Loads last. -->
+{{ with resources.Get "css-overrides/paper.css" }}
+  {{ $paper := . | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $paper.Permalink }}">
+{{ end }}
 
 <!-- Matching smiley icons for browsers and touch shortcuts. -->
 <link rel="icon" type="image/svg+xml" href="/img/smileys/smiley-03-ransom-face.svg?v=b4c44637da60">

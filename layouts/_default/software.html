@@ -133,7 +133,7 @@
         {{ range $i, $app := $apps.items }}
           <button type="button" class="pf-dot{{ if eq $i 0 }} is-on{{ end }}"
                   data-go="{{ $i }}" data-app="{{ $app.slug }}" aria-label="{{ $app.name }}">
-            <span>{{ $app.name }}</span>
+            <img src="{{ printf "/img/wordmarks/%s-brand-dark.svg" $app.slug | absURL }}" alt="">
           </button>
         {{ end }}
       </nav>

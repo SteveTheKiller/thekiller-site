@@ -8,9 +8,10 @@
 </head>
 {{/* Root-level pages (/software/) have an EMPTY .Section, identical to the
      homepage - so page-scoped CSS could never tell them apart. Home gets an
-     explicit class; everything else keeps its section name. */}}
-<body class="{{ with .Params.bodyclass }}{{ . }}{{ else }}{{ if $.IsHome }}home{{ else }}{{ $.Section }}{{ end }}{{ end }}">
-{{ partial "wallpaper.html" . }}
+     explicit class, tag pages are lists of posts and look like the blog, and
+     everything else keeps its section name. */}}
+<body class="{{ with .Params.bodyclass }}{{ . }}{{ else }}{{ if $.IsHome }}home{{ else if in (slice "taxonomy" "term") $.Kind }}blog{{ else }}{{ $.Section }}{{ end }}{{ end }}">
+<div class="wp" aria-hidden="true"></div>
 {{ $container := cond ($.Site.Params.FullWidthTheme | default false) "container full" (cond ($.Site.Params.CenterTheme | default false) "container center" "container") }}
 
 <div class="{{- $container -}}{{- cond ($.Site.Params.oneHeadingSize | default false) " headings--one-size" "" }}">
