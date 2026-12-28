@@ -133,7 +133,9 @@
         {{ range $i, $app := $apps.items }}
           <button type="button" class="pf-dot{{ if eq $i 0 }} is-on{{ end }}"
                   data-go="{{ $i }}" data-app="{{ $app.slug }}" aria-label="{{ $app.name }}">
-            <img src="{{ printf "/img/wordmarks/%s-brand-dark.svg" $app.slug | absURL }}" alt="">
+            {{ $ico := resources.Get (printf "images/software/%s-icon.png" $app.slug) | fingerprint }}
+            <img class="pf-ico" src="{{ $ico.RelPermalink }}" srcset="{{ ($ico.Resize "24x24 Lanczos").RelPermalink }} 1x, {{ ($ico.Resize "30x30 Lanczos").RelPermalink }} 1.25x, {{ ($ico.Resize "36x36 Lanczos").RelPermalink }} 1.5x, {{ $ico.RelPermalink }} 3x" alt="">
+            <span class="pf-mark"><img src="{{ printf "/img/wordmarks/%s-brand-dark.svg" $app.slug | absURL }}" alt=""><img src="{{ partial "wordmark-hover.html" $app.slug }}" alt=""></span>
           </button>
         {{ end }}
       </nav>

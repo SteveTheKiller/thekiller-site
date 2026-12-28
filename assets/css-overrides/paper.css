@@ -11,8 +11,10 @@
 }
 /* Smoked glass: the page's drawing shows through, blurred and darkened enough for the smallest text on its brightest spot */
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  :root { --sheet: rgba(40, 40, 44, .62); --chip: rgba(40, 40, 44, .62); --glass: blur(22px) saturate(1.8); }
+  :root { --sheet: rgba(62, 62, 68, .36); --chip: rgba(62, 62, 68, .36); --glass: blur(22px) saturate(1.8) brightness(.85); }
 }
+/* Sharp letters: a browser draws anything with both a shadow filter and a tilt as a flat picture and then turns the picture, which blurs it.
+   So where something is tilted, the shadow is a box of its own behind it, and small letters stay level while their paper tilts */
 body { background: var(--ground) !important; color: var(--bone); }
 
 /* ---- The size of the whole site: 1 is full size, .85 is what a browser shows at 85 percent. This is the only number to change ---- */
@@ -38,11 +40,16 @@ body.photos .wp { opacity: .75; }
 .content > :not(.pane) { animation: pageFadeIn .28s ease backwards; }
 /* Posts are many screens tall, and browsers skip the blur on a pane that big. There the glass is one screen tall and stays in view, cut to the pane */
 .pane { display: none; }
-body.blog .pane { display: block; position: absolute; inset: 0; z-index: -1; overflow: hidden; overflow: clip; pointer-events: none; }
+body.blog .pane { display: block; position: absolute; inset: 0; z-index: -1; overflow: hidden; overflow: clip; pointer-events: none; border-radius: 8px; }
 body.blog .pane i { display: block; position: sticky; top: 0; height: max(100 * var(--vh), 100lvh / var(--shrink)); background: var(--sheet); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); }
 body.blog .content::before { display: none; }
 body:not(.photos) .content { position: relative; isolation: isolate; padding: 34px 38px; }
-body:not(.photos) .content::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--sheet); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); clip-path: polygon(0 7px, 100% 0, calc(100% - 6px) 100%, 5px calc(100% - 7px)); }
+body:not(.photos) .content::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--sheet); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); border-radius: 8px; }
+/* Cut a little crooked, with the same 8 pixel corners. The blur follows the cut. Browsers without shape() get straight sides and the same corners */
+@supports (clip-path: shape(from 0 0, line to 1px 1px)) {
+  body:not(.photos) .content::before { clip-path: shape(from 0 15px, curve to 8px 7px with 0 7px, line to calc(100% - 8px) 0, curve to 100% 8px with 100% 0, line to calc(100% - 6px) calc(100% - 8px), curve to calc(100% - 14px) 100% with calc(100% - 6px) 100%, line to 13px calc(100% - 7px), curve to 5px calc(100% - 15px) with 5px calc(100% - 7px), close); }
+  .footer .footer__inner, .coffee-pill { clip-path: shape(from .7% calc(5% + 8px), curve to 8px 5% with 0 5%, line to calc(100% - 8px) 0, curve to 99.3% 8px with 100% 0, line to 97.7% calc(100% - 8px), curve to calc(97% - 8px) 100% with 97% 100%, line to calc(3% + 8px) 95%, curve to 2.3% calc(95% - 8px) with 3% 95%, close); }
+}
 body:not(.photos) .content::after { content: ""; position: absolute; top: -11px; left: calc(50% - 60px); width: 120px; height: 27px; background: var(--tape); rotate: -2deg; }
 
 /* ---- My name: white paper, black ink ---- */
@@ -54,6 +61,8 @@ body:not(.photos) .content::after { content: ""; position: absolute; top: -11px;
 .header .logo .s1 { font-size: calc(34 * var(--u)); padding: calc(6 * var(--u)) calc(14 * var(--u)) calc(4 * var(--u)); }
 .header .logo .s2 { font-size: calc(22 * var(--u)); padding: calc(8 * var(--u)) calc(10 * var(--u)) calc(4 * var(--u)); }
 .header .logo .s3 { font-size: calc(26 * var(--u)); padding: calc(8 * var(--u)) calc(14 * var(--u)); }
+.header .logo .taped, .header .logo .taped:hover, .header .logo .smi-scrap, .taped-nav-item:hover { filter: none; }
+.header .logo .taped::after, .taped-nav-item:hover::after { content: ""; position: absolute; inset: 6px 5% 5px; z-index: -1; border-radius: 4px; box-shadow: 0 6px 12px 2px rgba(0, 0, 0, .6); }
 .header .logo .logo-words { flex-wrap: nowrap; }
 .header .logo .w-s2 { transform: rotate(6deg) translate(calc(-8 * var(--u)), calc(-4 * var(--u))); z-index: 3; }
 .header .logo .w-s3 { transform: rotate(-4deg) translate(calc(-15 * var(--u)), calc(7 * var(--u))); }
@@ -72,7 +81,7 @@ body:not(.photos) .content::after { content: ""; position: absolute; top: -11px;
 /* ---- Keyboard: a ring that shows on the ink, on paper, and on black ---- */
 .header .logo:where(a:focus-visible *), .taped-nav-item:has(a:focus-visible), .content a:focus-visible, .content button:focus-visible, .footer a:focus-visible { outline: 3px solid var(--yellow) !important; outline-offset: 5px; }
 /* The scraps are cut with clip-path, which would also cut the ring */
-.pf-lang:focus-visible, .pf-dot:focus-visible, .coffee-pill:focus-visible { clip-path: none !important; }
+.pf-lang:focus-visible, .coffee-pill:focus-visible { clip-path: none !important; }
 .content button:focus-visible, .coffee-pill:focus-visible { outline-offset: 2px !important; }
 
 /* ---- Text ---- */
@@ -82,26 +91,27 @@ body:not(.photos) .content::after { content: ""; position: absolute; top: -11px;
 /* ---- Blog: section labels on colored paper with black letters ---- */
 body.blog .content h2, .table-of-contents h2 {
   display: table; width: fit-content; max-width: 100%; margin: 2.3em 0 .9em -6px !important; padding: 8px 22px 7px !important; color: var(--ink) !important;
-  font-size: 1.22rem; line-height: 1.3; background: var(--orange); clip-path: polygon(0 5%, 100% 0, calc(100% - 9px) 100%, 9px 95%); rotate: -.8deg; border: 0;
+  font-size: 1.22rem; line-height: 1.3; background: none; clip-path: none; border: 0; position: relative; isolation: isolate; --paper: var(--orange); --tilt: -.8deg;
 }
-body.blog .content h2::after { display: none; }
+body.blog .content h2::after, .table-of-contents h2::after { content: ""; display: block; position: absolute; inset: 0; width: auto; height: auto; z-index: -1; border: 0; background: var(--paper); clip-path: polygon(0 5%, 100% 0, calc(100% - 9px) 100%, 9px 95%); rotate: var(--tilt); }
+body.blog .content h2.post-title::after { display: none; }   /* in the list of posts the titles are on white paper, see below */
 body.blog .content h2 a { color: var(--ink) !important; text-decoration: none; }
-body.blog .post-content h2:nth-of-type(4n + 1) { background: var(--teal); }
-body.blog .post-content h2:nth-of-type(4n + 2) { background: var(--yellow); rotate: .6deg; }
-body.blog .post-content h2:nth-of-type(4n + 3) { background: var(--magenta); }
-body.blog .post-content h2:nth-of-type(4n) { background: var(--green); rotate: .5deg; }
+body.blog .post-content h2:nth-of-type(4n + 1) { --paper: var(--teal); }
+body.blog .post-content h2:nth-of-type(4n + 2) { --paper: var(--yellow); --tilt: .6deg; }
+body.blog .post-content h2:nth-of-type(4n + 3) { --paper: var(--magenta); }
+body.blog .post-content h2:nth-of-type(4n) { --paper: var(--green); --tilt: .5deg; }
 /* The post's title: white paper with tape, like my name */
-.post .post-title { display: table; width: fit-content; max-width: 100%; margin: 6px 0 22px -8px; padding: 14px 30px 13px !important; position: relative; font-size: 1.75rem; line-height: 1.25; rotate: -.7deg; isolation: isolate; filter: drop-shadow(0 5px 6px rgba(0, 0, 0, .55)); }
+.post .post-title { display: table; width: fit-content; max-width: 100%; margin: 6px 0 22px -8px; padding: 14px 30px 13px !important; position: relative; font-size: 1.75rem; line-height: 1.25; isolation: isolate; filter: drop-shadow(0 5px 6px rgba(0, 0, 0, .55)); }
 body.blog .post .post-title { background: none !important; clip-path: none; }
 .post .post-title, .post .post-title a { color: var(--ink) !important; text-decoration: none; }
-body .post .post-title::before { display: block !important; content: ""; position: absolute; inset: 0; width: auto; height: auto; z-index: -1; background: var(--bone); border: 0; box-shadow: none; transform: none; clip-path: polygon(0 5%, 100% 0, calc(100% - 12px) 100%, 10px 95%); }
+body .post .post-title::before { display: block !important; content: ""; position: absolute; inset: 0; width: auto; height: auto; z-index: -1; background: var(--bone); border: 0; box-shadow: none; transform: none; rotate: -.7deg; clip-path: polygon(0 5%, 100% 0, calc(100% - 12px) 100%, 10px 95%); }
 body .post .post-title::after { inset: -8px auto auto 42%; bottom: auto; width: 74px; height: 20px; background: var(--tape); transform: rotate(-3deg); filter: none; }
 body.blog .content .post-meta, body.blog .content .post-tags a, body.blog .content strong, body.blog .content b { color: var(--bone); }
-body.blog .content .post-meta { opacity: .82; }
+body.blog .content .post-meta { opacity: .92; }
 body.blog .content .post-tags a { border-bottom: 0; }
 body.blog .content :not(pre) > code { background: rgba(255, 255, 255, .1); color: var(--bone); border: 0; }
 body.blog .content blockquote { border-left-color: var(--red); background: rgba(255, 255, 255, .07); }
-body.blog .content table th { background: rgba(255, 255, 255, .13); }
+body.blog .content table th { background: rgba(0, 0, 0, .3); }
 body.blog .content table tr:nth-child(odd) td { background: rgba(255, 255, 255, .05); }
 body.blog .content table tr:nth-child(even) td { background: rgba(255, 255, 255, .08); }
 body.blog .content ul li::marker, body.blog .content ol li::marker { color: var(--orange); }
@@ -114,14 +124,14 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 
 /* ---- Photos: prints on the wall. White border, tape above the picture, nothing over it, no color change ---- */
 .gallery-grid { gap: 44px 34px; line-height: 0; padding: 16px 6px; }
-.gallery-grid a { position: relative; display: block; filter: drop-shadow(0 6px 9px rgba(0, 0, 0, .6)); }
-.gallery-grid a > img { border: 12px solid var(--bone) !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; height: 268px; box-sizing: border-box; }
+.gallery-grid a { position: relative; display: block; }
+.gallery-grid a > img { box-shadow: 0 6px 18px rgba(0, 0, 0, .6); border: 12px solid var(--bone) !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; height: 268px; box-sizing: border-box; }
 .gallery-grid a::before { content: ""; position: absolute; left: calc(50% - 44px); top: -15px; width: 84px; height: 21px; background: var(--tape); rotate: -3deg; z-index: 9001; }
 .gallery-grid a:nth-of-type(3n + 1) { rotate: -.9deg; }
 .gallery-grid a:nth-of-type(3n + 2) { rotate: .7deg; }
 .gallery-grid a:nth-of-type(4n)::before { rotate: 4deg; left: calc(50% - 60px); }
 
-/* ---- Software: colored paper for the three groups, tinted glass with the real wordmarks for the apps ---- */
+/* ---- Software: colored paper for the three groups, dark paper with icon and wordmark for the apps ---- */
 .pf-langbar { display: flex !important; gap: 14px; border: 0 !important; margin-bottom: 22px !important; padding: 0 !important; justify-content: flex-start !important; }
 .pf-lang { flex: 0 0 auto !important; width: auto !important; border: 0 !important; padding: 8px 20px !important; opacity: 1 !important; color: var(--ink) !important; background: var(--orange) !important; clip-path: polygon(0 5%, 100% 0, 96% 100%, 4% 96%); rotate: -1.2deg; box-shadow: none !important; }
 .pf-lang:nth-child(2) { background: var(--teal) !important; rotate: .8deg; }
@@ -130,30 +140,41 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .pf-lang::after { display: none !important; }
 .pf-lang img { filter: brightness(0) !important; border: 0 !important; opacity: 1 !important; }
 .pf-lang span { color: var(--ink) !important; opacity: 1 !important; }
-.pf-stage { grid-template-columns: minmax(0, 1fr) 196px; gap: 22px; }
-.pf-dots { gap: 9px !important; }
-.pf-dot { position: relative; min-height: 47px; padding: 0 12px !important; border: 0 !important; opacity: 1 !important; display: flex !important; align-items: center; justify-content: center; background: var(--paper) !important; clip-path: polygon(0 5%, 100% 0, 96% 100%, 4% 96%); }
-.pf-dot { --paper: rgba(255, 255, 255, .06); }
-.pf-dot:nth-child(2n) { --paper: rgba(255, 255, 255, .1); }
-.pf-dot:nth-child(8n + 1) { rotate: -.8deg; }
-.pf-dot:nth-child(8n + 2) { rotate: .7deg; }
-.pf-dot:nth-child(8n + 3) { rotate: -.5deg; }
-.pf-dot:nth-child(8n + 4) { rotate: .9deg; }
-.pf-dot:nth-child(8n + 5) { rotate: -.9deg; }
-.pf-dot:nth-child(8n + 6) { rotate: .5deg; }
-.pf-dot:nth-child(8n + 7) { rotate: -.6deg; }
-.pf-dot:nth-child(8n) { rotate: .8deg; }
-.pf-dot img { height: 44px !important; width: auto !important; max-width: 100% !important; object-fit: contain; border: 0 !important; padding: 0 !important; margin: 7px 0 0 !important; border-radius: 0 !important; }
-.pf-dots .pf-dot:hover { --paper: rgba(255, 255, 255, .17); }
-.pf-dots .pf-dot.is-on { --paper: rgba(255, 255, 255, .22); background: linear-gradient(90deg, var(--accent) 0 9px, var(--paper) 9px) !important; }
+.pf-stage { grid-template-columns: minmax(0, 1fr) 220px; gap: 22px; }
+.pf-dots { gap: 10px !important; --mark: 34px; }
+/* Each row is its own piece of paper, from charcoal to black, cut or torn. Only the paper tilts, icon and name stay level and share one left edge */
+.pf-dot { position: relative; isolation: isolate; min-height: 48px; padding: 0 8px 0 12px !important; border: 0 !important; opacity: 1 !important; display: flex !important; align-items: center; justify-content: flex-start; gap: 9px; background: none !important; }
+.pf-dot::before, .pf-dot.is-on::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--paper); clip-path: var(--cut); rotate: var(--tilt); }
+.pf-dot:nth-child(4n + 1) { --cut: polygon(0 6%, 100% 0, 98% 100%, 1.5% 95%); }
+.pf-dot:nth-child(4n + 2) { --cut: polygon(1% 0, 98.4% 5%, 99.6% 19%, 98.6% 33%, 100% 52%, 98.8% 68%, 99.7% 83%, 98.4% 100%, 0 96%); }
+.pf-dot:nth-child(4n + 3) { --cut: polygon(1.4% 4%, 99% 0, 100% 94%, 90% 98%, 81% 93%, 70% 99%, 57% 94%, 45% 100%, 33% 95%, 20% 99%, 9% 94%, 0 98%); }
+.pf-dot:nth-child(4n) { --cut: polygon(0 0, 13% 4%, 27% 0, 39% 5%, 54% 1%, 66% 5%, 80% 1%, 91% 5%, 100% 1%, 98.6% 96%, 1% 100%); }
+.pf-dot:nth-child(8n + 1) { --paper: #1c1c1e; --tilt: -.8deg; }
+.pf-dot:nth-child(8n + 2) { --paper: #343438; --tilt: .7deg; }
+.pf-dot:nth-child(8n + 3) { --paper: #0f0f10; --tilt: -.5deg; }
+.pf-dot:nth-child(8n + 4) { --paper: #28282b; --tilt: .9deg; }
+.pf-dot:nth-child(8n + 5) { --paper: #141415; --tilt: -.9deg; }
+.pf-dot:nth-child(8n + 6) { --paper: #3b3b3f; --tilt: .5deg; }
+.pf-dot:nth-child(8n + 7) { --paper: #212124; --tilt: -.6deg; }
+.pf-dot:nth-child(8n) { --paper: #0c0c0d; --tilt: .8deg; }
+.pf-dot img { display: block; width: auto !important; max-width: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; }
+.pf-ico { flex: none; height: calc(24px / var(--shrink)) !important; }   /* exactly 24 real pixels, the size its picture is cut to, so it stays sharp */
+.pf-mark { position: relative; flex: none; margin-top: 5px; }
+.pf-mark img { height: var(--mark) !important; }
+/* Pointed at, or reached with the keyboard: the color gets lighter and a line in it runs under the name. The second picture has both */
+.pf-mark img + img { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .15s ease; }
+.pf-dot:focus-visible .pf-mark img + img, .pf-dot:active .pf-mark img + img { opacity: 1; }
+@media (hover: hover) { .pf-dot:hover .pf-mark img + img { opacity: 1; } }
+/* The app on show: its dark paper lies on a white piece, like the white tag of the page you are on */
+.pf-dots .pf-dot.is-on::after { inset: -4px -5px; z-index: -2; background: var(--bone); clip-path: polygon(0 3%, 99% 0, 100% 97%, 1% 100%); rotate: calc(-.6 * var(--tilt)); }
 .pf-plate { background: transparent !important; border-top: 0 !important; padding-left: 0 !important; }
 .pf-web-card, .pf-web-arrow, .pf-flow-mod { background: rgba(255, 255, 255, .06); }
 .pf-ps-term, .pf-flow-install { background: rgba(0, 0, 0, .3); }   /* the terminal and its commands: the same glass, a shade darker */
 .pf-shots::after { display: none; }
 .pf-shot { filter: none; }
 .pf-colophon a, .pf-links a { color: var(--bone) !important; }
-.pf-tag, .pf-feats, .pf-why, .pf-ver, .pf-stats li, .pf-colophon li, .pf-colophon p, .pf-flow-exp, .pf-flow-blurb, .pf-ps-pick, .pf-ps-cap, .pf-web-arrow { opacity: .92; }
-.pf-stats li { border: 0; background: rgba(255, 255, 255, .1); padding: .25em .6em; }
+.pf-tag, .pf-feats, .pf-why, .pf-ver, .pf-stats li, .pf-colophon li, .pf-colophon p, .pf-flow-exp, .pf-flow-blurb, .pf-ps-pick, .pf-ps-cap, .pf-web-arrow, .pf-colophon a, .pf-colophon div { opacity: 1; }
+.pf-stats li { border: 0; background: rgba(0, 0, 0, .3); padding: .25em .6em; }
 
 /* ---- Footer: scraps of smoked glass ---- */
 .footer .footer__inner, .coffee-pill { background: var(--chip); border: 0; border-radius: 0; box-shadow: none; clip-path: polygon(0 5%, 100% 0, 97% 100%, 3% 95%); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); color: var(--bone); padding: 9px 20px; }
@@ -181,6 +202,9 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
   .post .post-title { font-size: 1.4rem; padding: 12px 22px 11px !important; }
   .gallery-grid { grid-template-columns: 1fr; gap: 38px; padding: 12px 2px; }
   .pf-lang { padding: 10px 24px !important; }
+  .pf-dots { --mark: 27px; gap: 11px !important; }
+  .pf-dot { padding: 0 4px 0 9px !important; gap: 6px; }
+  .pf-ico { height: 23px !important; }
   .pf-foot { flex-wrap: wrap; }
   .pf-stats li { white-space: nowrap; }
   .pf-links { margin: 6px 0 0 !important; }

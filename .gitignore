@@ -3,6 +3,7 @@
 
 # Generated output and local build state
 /public/
+/resources/
 /.hugo_build.lock
 __pycache__/
 *.py[cod]
