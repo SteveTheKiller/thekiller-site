@@ -50,7 +50,10 @@ body:not(.photos) .content::before { content: ""; position: absolute; inset: 0; 
   body:not(.photos) .content::before { clip-path: shape(from 0 15px, curve to 8px 7px with 0 7px, line to calc(100% - 8px) 0, curve to 100% 8px with 100% 0, line to calc(100% - 6px) calc(100% - 8px), curve to calc(100% - 14px) 100% with calc(100% - 6px) 100%, line to 13px calc(100% - 7px), curve to 5px calc(100% - 15px) with 5px calc(100% - 7px), close); }
   .footer .footer__inner, .coffee-pill { clip-path: shape(from .7% calc(5% + 8px), curve to 8px 5% with 0 5%, line to calc(100% - 8px) 0, curve to 99.3% 8px with 100% 0, line to 97.7% calc(100% - 8px), curve to calc(97% - 8px) 100% with 97% 100%, line to calc(3% + 8px) 95%, curve to 2.3% calc(95% - 8px) with 3% 95%, close); }
 }
-body:not(.photos) .content::after { content: ""; position: absolute; top: -11px; left: calc(50% - 60px); width: 120px; height: 27px; background: var(--tape); rotate: -2deg; }
+/* Two pieces of tape hold it up, one near each corner. They are drawn, because one box can't tilt two ways. Same colors as --tape */
+body:not(.photos) .content::after { content: ""; position: absolute; top: -16px; left: 7%; right: 7%; height: 38px; pointer-events: none; background-repeat: no-repeat; background-position: 0 0, 100% 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='116' height='38'%3E%3Cg transform='rotate(-5 58 19)'%3E%3Cpath fill='%23e4dcbd' fill-opacity='.86' d='M4 6h108v13H4z'/%3E%3Cpath fill='%23d6cca6' fill-opacity='.82' d='M4 19h108v13H4z'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='116' height='38'%3E%3Cg transform='rotate(4 58 19)'%3E%3Cpath fill='%23e4dcbd' fill-opacity='.86' d='M4 6h108v13H4z'/%3E%3Cpath fill='%23d6cca6' fill-opacity='.82' d='M4 19h108v13H4z'/%3E%3C/g%3E%3C/svg%3E"); }
 
 /* ---- My name: white paper, black ink ---- */
 .header { padding: 22px 0 34px; }
