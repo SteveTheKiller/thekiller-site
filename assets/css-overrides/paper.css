@@ -15,6 +15,15 @@
 }
 body { background: var(--ground) !important; color: var(--bone); }
 
+/* ---- The size of the whole site: 1 is full size, .85 is what a browser shows at 85 percent. This is the only number to change ---- */
+:root { --shrink: 1; --vw: calc(1vw / var(--shrink)); --vh: calc(1vh / var(--shrink)); }   /* --vw and --vh: one percent of the real window, use them instead of vw and vh */
+@supports (zoom: .5) { :root { --shrink: .85; zoom: var(--shrink); } }
+.container { min-height: calc(100 * var(--vh)); }
+/* The photo viewer comes from another server and counts in real window sizes, so its frame stays at full size and the photo and the buttons shrink */
+.glightbox-container { zoom: calc(1 / var(--shrink)); }
+.glightbox-container .gbtn, .glightbox-container .gslide-image img { zoom: var(--shrink); }
+.glightbox-container .gslide-image img { max-width: calc(100 * var(--vw)); max-height: calc(97 * var(--vh)); }
+
 /* ---- Background: a still picture, different on each page. Home has all the colors, the others lean toward the color
    of their name in the menu: machinery on Software, splatters on Blog, lenses on Photos. On Photos it steps back, so the pictures win ---- */
 .wp { background: url("/img/wallpaper/ink.webp") 50% 0 / cover no-repeat var(--ground); }
@@ -30,7 +39,7 @@ body.photos .wp { opacity: .75; }
 /* Posts are many screens tall, and browsers skip the blur on a pane that big. There the glass is one screen tall and stays in view, cut to the pane */
 .pane { display: none; }
 body.blog .pane { display: block; position: absolute; inset: 0; z-index: -1; overflow: hidden; overflow: clip; pointer-events: none; }
-body.blog .pane i { display: block; position: sticky; top: 0; height: max(100vh, 100lvh); background: var(--sheet); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); }
+body.blog .pane i { display: block; position: sticky; top: 0; height: max(100 * var(--vh), 100lvh / var(--shrink)); background: var(--sheet); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); }
 body.blog .content::before { display: none; }
 body:not(.photos) .content { position: relative; isolation: isolate; padding: 34px 38px; }
 body:not(.photos) .content::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--sheet); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); clip-path: polygon(0 7px, 100% 0, calc(100% - 6px) 100%, 5px calc(100% - 7px)); }
@@ -157,7 +166,7 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
   .pf-dot { width: 100%; }
 }
 @media (max-width: 640px) {
-  :root { --u: calc((100vw - 28px) / 398); }
+  :root { --u: calc((100 * var(--vw) - 28px) / 398); }
   .wp { background-image: url("/img/wallpaper/ink-phone.webp"); }
   body.software .wp { background-image: url("/img/wallpaper/ink-software-phone.webp"); }
   body.blog .wp { background-image: url("/img/wallpaper/ink-blog-phone.webp"); }
