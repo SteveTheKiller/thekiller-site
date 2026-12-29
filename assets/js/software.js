@@ -357,6 +357,7 @@
   var psPicks = [].slice.call(document.querySelectorAll('.pf-ps-pick'));
   var psTimers = [];
   var psIdx = 0;
+  var psShown = -1;         // the last entry printed in full
   var psManual = false;     // set once the visitor picks a script themselves
 
   /* Every line is painted in ITS OWN script's color and keeps it in the
@@ -464,6 +465,9 @@
     var s = psData[i % psData.length];
     var hex = PS_ACCENTS[s.term || s.accent] || PS_ACCENTS.yellow;
     psMark(i % psData.length);
+    // It's the last entry in the window already: a second click on its name, or, with the system's animations off,
+    // the pointer leaving the bench. Printing it again would fill the window with one script.
+    if (i === psShown) { return; }
 
     /* The TEXT stays the terminal's own amber. Painting the command and title
        in each script's $AccentCol read as scattered random color, and it could
@@ -475,6 +479,7 @@
       if (s.rule) { psRule(s.rule); }
       psLine('pf-ps-out pf-ps-title', s.title);
       psLine('pf-ps-out', s.desc);
+      psShown = i;
       return;
     }
 
@@ -485,8 +490,9 @@
         cmd.textContent = 'PS> ' + s.name.slice(0, ++c);
         psTimers.push(setTimeout(typeCh, 55 + Math.random() * 65));
       } else {
-        cmd.classList.remove('pf-ps-live');
         psTimers.push(setTimeout(function () {
+          cmd.classList.remove('pf-ps-live');   // not before, or an interruption leaves a name with nothing under it
+          psShown = i;
           if (s.rule) { psRule(s.rule); }
           psLine('pf-ps-out pf-ps-title', s.title);
           psLine('pf-ps-out', s.desc);

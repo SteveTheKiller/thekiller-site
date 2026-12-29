@@ -274,7 +274,7 @@ sections:
         repo: https://github.com/SteveTheKiller/killer-tools-site
         stack: [Vue 3, TypeScript, Vite, naive-ui]
         blurb: >-
-          Free online toolkit for IT professionals, with 82 tools for Windows
+          Free online toolkit for IT professionals, with 84 tools for Windows
           administration, networking, email, security, and development. What you
           type stays in your browser, except in the few tools that have to ask an
           outside service, such as the CVE and domain lookups.
