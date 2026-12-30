@@ -178,9 +178,9 @@
   }
 
   function step(dir) {
-    if (locked || lightboxOpen) { return; }
+    if (locked || lightboxOpen || !appsVisible()) { return; }
     locked = true;
-    go(cur + dir);
+    choose(appHash(cur + dir));
     setTimeout(function () { locked = false; }, 420);
   }
 
@@ -194,13 +194,14 @@
 
   document.addEventListener('keydown', function (e) {
     if (lightboxOpen || !appsVisible()) { return; }   // arrows belong to the lightbox then
+    if (e.altKey || e.ctrlKey || e.metaKey) { return; }   // the browser's own keys, such as Alt and Left for back
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { step(1); }
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { step(-1); }
-    else if (/^[1-9]$/.test(e.key) && +e.key <= count) { go(+e.key - 1); }
+    else if (/^[1-9]$/.test(e.key) && +e.key <= count) { choose(appHash(+e.key - 1)); }
   });
 
   dots.forEach(function (d) {
-    d.addEventListener('click', function () { go(+d.dataset.go); });
+    d.addEventListener('click', function () { choose(appHash(+d.dataset.go)); });
   });
 
   /* Touch: horizontal swipe across the tube */
@@ -358,6 +359,7 @@
   var psIdx = 0;
   var psShown = -1;         // the last entry printed in full
   var psManual = false;     // set once the visitor picks a script themselves
+  var psPicked = 0;         // and which one
 
   /* Every line is painted in ITS OWN script's color and keeps it in the
      scrollback, so a window holding DEFEND, FACTS and AMORT shows cyan, green
@@ -512,16 +514,13 @@
   }
 
   psPicks.forEach(function (b) {
-    b.addEventListener('click', function () {
-      psManual = true;              // hand the terminal over for good
-      psShow(+b.dataset.i, false);
-    });
+    b.addEventListener('click', function () { choose(scriptHash(b)); });
   });
 
   /* Reading is reading: hold the tour while the pointer rests on the bench */
   if (psScreen) {
     var psBox = psScreen.closest('.pf-ps-bench') || psScreen.closest('.pf-ps-demo');
-    psBox.addEventListener('mouseenter', psStop);
+    psBox.addEventListener('mouseenter', function () { if (!psManual) { psStop(); } });   // a chosen script types to its end
     psBox.addEventListener('mouseleave', function () {
       if (!psScreen.closest('.pf-fam').hidden) { psStart(); }
     });
@@ -560,8 +559,65 @@
     });
   });
 
+  // ---- Links to a tab, an app or a script -----------------------------------
+
+  /* #apps, #scripts and #web open a tab, #apps/killershell an app and #scripts/mace a script. The web tab shows all
+     its cards at once, so they have no links of their own. An address the page doesn't know opens what no address
+     does: the first app. */
+  function appHash(n) { return '#apps/' + slides[(n + count) % count].dataset.app; }
+  function scriptHash(pick) { return '#scripts/' + pick.textContent.trim().toLowerCase(); }
+
+  /* A tab opens on what was last up in it, and the address says so. */
+  function tabHash(fam) {
+    if (fam === 'web') { return '#web'; }
+    if (fam === 'powershell') { return psManual ? scriptHash(psPicks[psPicked]) : '#scripts'; }
+    return cur ? appHash(cur) : '#apps';
+  }
+
+  /* Shows what an address names. It never writes the address, so the back and forward buttons can use it. */
+  function open(hash) {
+    hash = hash.toLowerCase();
+    var app = slides.map(function (s, i) { return appHash(i); }).indexOf(hash);
+    var pick = psPicks.map(scriptHash).indexOf(hash);
+    if (hash === '#web') {
+      showFam('web');
+    } else if (pick >= 0) {
+      psManual = true;              // the terminal stays on this script
+      psPicked = pick;
+      showFam('powershell');
+      psShow(pick, false);
+    } else if (hash === '#scripts') {
+      psManual = false;
+      // The tour's next script is in the window already, and printing it twice is refused
+      if (!reduce && psIdx === psShown) { psIdx = (psIdx + 1) % psData.length; }
+      showFam('powershell');
+    } else {
+      if (!appsVisible()) { showFam('apps'); }     // first, because a hidden app has no height to measure
+      go(Math.max(0, app));
+    }
+  }
+
+  function shown() {
+    if (appsVisible()) { return 'app ' + cur; }
+    return psScreen && !psScreen.closest('.pf-fam').hidden ? 'script ' + (psManual ? psPicked : '') : 'web';
+  }
+
+  /* The visitor chose something. It gets its own step in the browser's history, so back returns to what was up before.
+     When it was up already only the address changes, or back would seem to do nothing. */
+  function choose(hash) {
+    var before = shown();
+    open(hash);
+    if (hash === window.location.hash) { return; }
+    history[shown() === before ? 'replaceState' : 'pushState'](null, '', hash);
+  }
+
   langBtns.forEach(function (b) {
-    b.addEventListener('click', function () { showFam(b.dataset.fam); });
+    b.addEventListener('click', function () { choose(tabHash(b.dataset.fam)); });
+  });
+
+  window.addEventListener('popstate', function () {
+    closeViewer();
+    open(window.location.hash);
   });
 
   /* Everything this page links to is somewhere ELSE - an app site, a repo, a
@@ -583,4 +639,5 @@
 
   loadShots(slides[0]);
   copyDrift(slides[0]);
+  if (window.location.hash) { open(window.location.hash); }
 })();
