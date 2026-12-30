@@ -194,10 +194,8 @@
       <div class="pf-ps-bench">
         <nav class="pf-ps-list" aria-label="Killer Scripts">
           {{ range $i, $s := $ps.scripts }}
-            {{/* data-accent tints the terminal. It uses `term` - the script's
-                 resolved console color - not `accent`, because 13 of the 18
-                 scripts set $AccentCol to Yellow, which is the same color the
-                 terminal already is. See the note in software.js.
+            {{/* data-accent colors the PS badge in the terminal. It is `term`, the script's main color and the color of
+                 the stroke here, or `accent` where the two are the same. See the note in software.js.
                  The name is a picture: letters on a marker stroke in the main color of the script's own banner. The words
                  stay in the button, out of sight, for screen readers and for the links in software.js. A script without
                  a picture shows the words. The pictures are 162 pixels high, six for each one on the page. */}}

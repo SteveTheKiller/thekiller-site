@@ -388,16 +388,10 @@
     }
   }
 
-  /* The terminal takes each script's own console color, so picking MACE turns
-     the window red the way the script itself does.
-
-     Which color: $AccentCol first, but 13 of the 18 scripts set it to Yellow,
-     which is the shell default and maps to the site amber - those all landed on
-     the same color the terminal already was, so only the five non-yellow ones
-     appeared to do anything. So a script whose $AccentCol is Yellow falls
-     through to its own $BorderCol, then $LineCol, then $ArtCol, then $MainCol,
-     taking the first that is not a neutral. That resolved color is `term` in
-     software.yaml; `accent` stays the true $AccentCol. All 18 change now. */
+  /* The PS badge in the terminal takes the script's main color, the same one
+     as the stroke behind its name in the list. That is `term` in software.yaml,
+     or `accent` where the two are the same. `accent` stays the script's true
+     $AccentCol, which most of them set to Yellow. */
   var PS_ACCENTS = {
     black: '#3a3a3a',
     darkblue: '#2a4a9a',

@@ -411,6 +411,7 @@ sections:
       - name: FACTS
         rule: [magenta, yellow, green, darkgray]
         accent: green
+        term: magenta
         title: "Foxit Audit and Control Task Script"
         desc: "Audits Foxit installations and blocks auto-updates with an hourly self-healing task."
       - name: MACE
@@ -433,13 +434,13 @@ sections:
       - name: PEEK
         rule: [yellow, blue, magenta, cyan, gray]
         accent: cyan
-        term: cyan
+        term: blue
         title: "Patch & Event Examination Kit"
         desc: "Read-only live monitor for Windows Update and Setup servicing activity."
       - name: PRINT
         rule: [green, darkyellow, darkgray]
         accent: yellow
-        term: darkgreen
+        term: green
         title: "Printer Response & Interface Network Tool"
         desc: "Printer management with a subnet scanner, driver matching, RAW and IPP setup, and UNC path support."
       - name: PRUNE
@@ -451,6 +452,7 @@ sections:
       - name: SHADE
         rule: [magenta, white, cyan, darkgray]
         accent: cyan
+        term: magenta
         title: "System Hardening Against Data Exposure"
         desc: "Windows 10/11 privacy hardening that disables telemetry, tracking, advertising, and phone-home behavior."
       - name: STARE
@@ -462,6 +464,7 @@ sections:
       - name: TICK
         rule: [darkmagenta, darkgreen, darkmagenta, darkgray]
         accent: darkgreen
+        term: darkmagenta
         title: "Trigger Immediate Clock Kickstart"
         desc: "Resets and re-syncs the Windows Time service, then verifies the source and last sync."
       - name: URT
