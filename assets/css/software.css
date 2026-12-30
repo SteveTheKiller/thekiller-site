@@ -620,12 +620,11 @@
 }
 
 /* The script's own Write-HLine, rebuilt char by char (see software.js).
-   No letter-spacing and a size that fits all 90 console columns: the rule is
+   No letter-spacing, and what is wider than the window is cut off: the rule is
    meant to read as one textured line, and any added tracking turns it into
    loose dots. */
 .pf-ps-rule {
-  margin: 6px 0 4px 20px !important;
-  font-size: 0.72em;
+  padding-left: 20px;
   letter-spacing: 0;
   white-space: pre;
   overflow: hidden;
@@ -672,18 +671,26 @@
 
 .pf-ps-screen {
   flex: 1 1 auto;
-  /* FIXED height: the scrollback holds a varying number of wrapped lines, so
-     an auto height resized the window on every printed entry. The text starts
-     at the top, and software.js takes out the oldest entries, whole, when the
-     next one has no room. */
+  /* FIXED height, so the window doesn't grow with every printed entry */
   height: 360px;
-  padding: 4px 14px 12px;
+  padding: 0 14px;
   overflow: hidden;
 }
 
+/* All the text. software.js counts its lines: --up are the ones above the
+   window, --left the ones not printed yet. Every line has the same height,
+   20 real pixels, so neither ever cuts through one. */
+.pf-ps-roll {
+  --line: calc(20px / var(--shrink, 1));
+  line-height: var(--line);
+  transform: translateY(calc(var(--up, 0) * -1 * var(--line)));
+  clip-path: inset(calc(var(--up, 0) * var(--line)) 0 calc(var(--left, 0) * var(--line)));
+}
+
 .pf-ps-screen p {
-  margin: 2px 0 0;
+  margin: 0 !important;
   font-size: 0.9em;
+  line-height: var(--line);
 }
 
 /* Text is ALWAYS the terminal amber. These used var(--ps-accent), which
@@ -692,9 +699,8 @@
    randomly colored. The per-script colors belong to the rule only. */
 .pf-ps-screen .pf-ps-cmd {
   color: var(--accent);
-  margin-top: 10px;
 }
-.pf-ps-screen .pf-ps-out { opacity: 0.78; margin-left: 20px; }
+.pf-ps-screen .pf-ps-out { opacity: 0.78; padding-left: 20px; }
 .pf-ps-screen .pf-ps-title {
   opacity: 1;
   color: var(--accent);

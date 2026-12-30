@@ -342,8 +342,8 @@
   /* ---- PowerShell terminal showcase ----
      Types each script name at a prompt and prints its title + description,
      both taken verbatim from the killer-scripts repo (via the page's JSON
-     island). Appends like a real session and keeps as many whole entries as
-     the window has room for. */
+     island). It fills from the top like a real session, and once it is full
+     every new line pushes the text up by one line. */
   var psScreen = document.querySelector('.js-ps-screen');
   var psData = [];
   try {
@@ -362,32 +362,54 @@
   var psManual = false;     // set once the visitor picks a script themselves
   var psPicked = 0;         // and which one
 
+  var psRoll = null;        // all the text, longer than the window once it scrolls
+  var psLeft = 0;           // lines of it still to come
+  var PS_LINE_MS = 45;
+  if (psScreen) {
+    psRoll = document.createElement('div');
+    psRoll.className = 'pf-ps-roll';
+    psScreen.appendChild(psRoll);
+  }
+
+  /* How many lines of text are this many pixels? None while the tab is hidden. */
+  function psLines(px) { return Math.round(px / parseFloat(getComputedStyle(psRoll).lineHeight)) || 0; }
+
+  /* Every line is as tall as any other, so the text moves by whole lines and the window never shows half of one. What is
+     above the window, and what is not printed yet, is cut away in software.css. */
+  function psDraw() {
+    var fits = Math.floor(psScreen.clientHeight / parseFloat(getComputedStyle(psRoll).lineHeight) + 0.05);
+    if (!fits) { return; }                      // the tab is hidden, so nothing has a height
+    var lines = psLines(psRoll.offsetHeight);
+    while (lines > 80) {                        // more than the tallest window holds
+      lines -= psLines(psRoll.firstChild.offsetHeight);
+      psRoll.removeChild(psRoll.firstChild);
+    }
+    psRoll.style.setProperty('--up', Math.max(0, lines - psLeft - fits));
+    psRoll.style.setProperty('--left', psLeft);
+  }
+
+  /* Prints what `add` appends, one line after the other */
+  function psPrint(add) {
+    var before = psRoll.offsetHeight;
+    add();
+    if (!reduce) { psLeft += psLines(psRoll.offsetHeight - before); }
+    (function next() {
+      if (psLeft) { psLeft--; }
+      psDraw();
+      if (psLeft) { psTimers.push(setTimeout(next, PS_LINE_MS)); }
+    })();
+  }
+
   /* Every line is painted in ITS OWN script's color and keeps it in the
      scrollback, so a window holding DEFEND, FACTS and AMORT shows cyan, green
      and amber together - the terminal reads like the scripts actually do. */
-  function psEntry() {
-    var entry = document.createElement('div');
-    psScreen.appendChild(entry);
-    return entry;
-  }
-
-  /* The oldest entries leave, each one whole, until the rest fit. The newest always stays. */
-  function psFit() {
-    if (!psScreen.clientHeight) { return; }     // its tab is hidden, so nothing has a height
-    var end = psScreen.getBoundingClientRect().bottom;
-    while (psScreen.children.length > 1 && psScreen.lastChild.getBoundingClientRect().bottom > end) {
-      psScreen.removeChild(psScreen.firstChild);
-    }
-  }
-
-  function psLine(entry, cls, text, hex) {
+  function psLine(cls, text, hex) {
     var p = document.createElement('p');
     p.className = cls;
     // The last three words stay together, as in layouts/partials/tail.html
     p.textContent = text.replace(/\S+ \S+ \S+$/, function (end) { return end.replace(/ /g, '\u00a0').replace(/-/g, '-\u2060'); });
     if (hex) { p.style.color = hex; }
-    entry.appendChild(p);
-    psFit();
+    psRoll.appendChild(p);
     return p;
   }
 
@@ -399,8 +421,10 @@
        so the window filled with partial duplicates of the same script. */
     if (psScreen) {
       [].slice.call(psScreen.querySelectorAll('.pf-ps-live')).forEach(function (el) {
-        el.parentNode.remove();
+        el.remove();
       });
+      psLeft = 0;                               // what was still printing is there at once
+      psDraw();
     }
   }
 
@@ -431,7 +455,7 @@
      DASH cycling through the script's four console colors (BorderCol, ArtCol,
      AccentCol, DimCol) and each SPACE left in the dim color. Rebuilt here
      character for character. */
-  function psRule(entry, cols) {
+  function psRule(cols) {
     var wrap = document.createElement('p');
     wrap.className = 'pf-ps-rule';
     var dim = PS_ACCENTS[cols[3]] || PS_ACCENTS.darkgray;
@@ -451,7 +475,7 @@
       }
       wrap.appendChild(span);
     }
-    entry.appendChild(wrap);
+    psRoll.appendChild(wrap);
     return wrap;
   }
 
@@ -484,17 +508,19 @@
        never be consistent: most of the scripts use Yellow, so only a few would
        ever look different. The per-script identity lives in the RULE instead,
        where they all differ because the four-color cycle differs. */
-    var entry = psEntry();
+    function output() {
+      if (s.rule) { psRule(s.rule); }
+      psLine('pf-ps-out pf-ps-title', s.title);
+      psLine('pf-ps-out', s.desc);
+    }
     if (reduce) {
-      psLine(entry, 'pf-ps-cmd', 'PS> ' + s.name);
-      if (s.rule) { psRule(entry, s.rule); }
-      psLine(entry, 'pf-ps-out pf-ps-title', s.title);
-      psLine(entry, 'pf-ps-out', s.desc);
+      psPrint(function () { psLine('pf-ps-cmd', 'PS> ' + s.name); output(); });
       psShown = i;
       return;
     }
 
-    var cmd = psLine(entry, 'pf-ps-cmd pf-ps-live', 'PS> ');
+    var cmd;
+    psPrint(function () { cmd = psLine('pf-ps-cmd pf-ps-live', 'PS> '); });
     var c = 0;
     function typeCh() {
       if (c < s.name.length) {
@@ -504,9 +530,7 @@
         psTimers.push(setTimeout(function () {
           cmd.classList.remove('pf-ps-live');   // not before, or an interruption leaves a name with nothing under it
           psShown = i;
-          if (s.rule) { psRule(entry, s.rule); }
-          psLine(entry, 'pf-ps-out pf-ps-title', s.title);
-          psLine(entry, 'pf-ps-out', s.desc);
+          psPrint(output);
           if (advance && !psManual) {
             psIdx = (i + 1) % psData.length;
             psTimers.push(setTimeout(function () { psShow(psIdx, true); }, 2600));
@@ -531,8 +555,9 @@
   if (psScreen) {
     /* A narrower window or the real font wraps the lines differently, and an entry printed while the tab was hidden
        had no height yet */
-    new ResizeObserver(psFit).observe(psScreen);
-    if (document.fonts) { document.fonts.ready.then(psFit); }
+    var psSize = new ResizeObserver(psDraw);
+    psSize.observe(psScreen);
+    psSize.observe(psRoll);
 
     var psBox = psScreen.closest('.pf-ps-bench') || psScreen.closest('.pf-ps-demo');
     psBox.addEventListener('mouseenter', function () { if (!psManual) { psStop(); } });   // a chosen script types to its end
