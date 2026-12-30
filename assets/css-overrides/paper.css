@@ -175,8 +175,12 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .pf-mark picture + picture { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .15s ease; }
 .pf-dot:focus-visible .pf-mark picture + picture, .pf-dot:active .pf-mark picture + picture { opacity: 1; }
 @media (hover: hover) { .pf-dot:hover .pf-mark picture + picture { opacity: 1; } }
-/* The app on show: its dark paper lies on a white scrap, like the white tag of the page you are on */
-.pf-dots .pf-dot.is-on::after { inset: -5px -6px; z-index: -2; border-image-source: url("/img/paper-scrap-bone.webp"); background-color: var(--bone); background-image: none; }
+/* The app on show: the light edge of its scrap is wider, all of it outward, so the dark paper and its tear stay where they are.
+   --grow is GROW in scripts/make-paper.py. The edge's own color lies behind it, or Chrome shows dark hairlines where its pieces meet */
+.pf-dots .pf-dot.is-on::before { --grow: calc(6px * var(--shrink)); inset: calc(-1 * var(--grow)); border-image: url("/img/paper-scrap-on.webp") 56 / calc(28px * var(--shrink)) / calc(12px * var(--shrink)) round;
+  padding: calc(5px * var(--shrink) - 1px + var(--grow));
+  background: url("/img/paper-grain.webp") var(--grow) var(--grow) / calc(256px * var(--shrink)) padding-box content-box,
+    linear-gradient(#968f83, #968f83) 50% / calc(100% - 10px * var(--shrink)) calc(100% - 10px * var(--shrink)) no-repeat border-box; }
 .pf-plate { background: transparent !important; border-top: 0 !important; padding-left: 0 !important; }
 .pf-shots::after { display: none; }
 /* Part of the picture itself, so it slides and fades with it. The box leaves room for it below */
@@ -186,7 +190,7 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 
 /* ---- Footer, and the app list above: scraps torn from the same paper, with a tear that fits their size. The coffee's scrap turns red under the mouse ---- */
 .footer .footer__inner, .coffee-pill { position: relative; isolation: isolate; background: none; border: 0; border-radius: 0; box-shadow: none; color: var(--bone); padding: 10px 20px; }
-.footer .footer__inner::before, .coffee-pill::before, .coffee-pill::after, .pf-dot::before, .pf-dot.is-on::after,
+.footer .footer__inner::before, .coffee-pill::before, .coffee-pill::after, .pf-dot::before,
 .pf-ps-pick::before, .pf-ps-pick.is-on::after, .pf-web-tile.is-on::after, .pf-web-tile::before, .pf-flow-mod::before, .pf-ps-term::before, .pf-web-card::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   zoom: calc(1 / var(--shrink)); border: 1px solid transparent; border-image: url("/img/paper-scrap.webp") 44 / calc(22px * var(--shrink)) / calc(12px * var(--shrink)) round;
   padding: calc(5px * var(--shrink) - 1px); background: #161616 url("/img/paper-grain.webp") 0 0 / calc(256px * var(--shrink)); background-clip: content-box; }

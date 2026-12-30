@@ -9,7 +9,8 @@ static/img/paper-torn.webp   the ragged edge with its shadow, a frame around not
 static/img/paper-grain.webp  the black of the paper, a tile that fills the frame.
 static/img/paper-scrap.webp  the same edge with a smaller tear, for the labels in the footer.
 static/img/paper-scrap-red.webp  the same scrap in red, for the coffee label under the mouse.
-static/img/paper-scrap-bone.webp the same scrap in white, behind the app on show.
+static/img/paper-scrap-bone.webp the same scrap in white, behind the script and the app site on show.
+static/img/paper-scrap-on.webp   the same scrap with a wider light edge, for the app on show.
 
 Twice the size it is shown at, for sharp screens. Run by hand after a change here. Needs numpy and Pillow.
 """
@@ -29,6 +30,7 @@ SHEET = dict(shadow=20, band=24, side=560, blur=5, drop=4,
              tear=(3.2, (9, 1.3), (31, 1.3), (97, .9), (283, .45)), core=(2.1, (7, 1.3), (23, 1.5), (83, 1.0), (307, .5)))
 SCRAP = dict(shadow=12, band=10, side=240, blur=3, drop=2,
              tear=(1.9, (5, .7), (19, .8), (53, .6), (140, .3)), core=(1.7, (5, .7), (15, .9), (47, .7), (130, .3)))
+GROW = 6                     # the app on show: this much more of the lighter strip, all of it outward. paper.css has the same number
 
 
 def ragged(period: int, waves: tuple[tuple[int, float], ...]) -> np.ndarray:
@@ -51,9 +53,9 @@ def grain(height: int, width: int) -> np.ndarray:
     return result
 
 
-def frame(kind: dict, front=(FACE,) * 3, torn=FIBER) -> Image.Image:
+def frame(kind: dict, front=(FACE,) * 3, torn=FIBER, grow=0) -> Image.Image:
     fine = SCALE * 2         # drawn twice as big and shrunk, for smooth edges
-    margin, band, side = kind["shadow"] * fine, kind["band"] * fine, kind["side"] * fine
+    margin, band, side = kind["shadow"] * fine, (kind["band"] + grow) * fine, kind["side"] * fine
     size = 2 * (margin + band) + side
     along = (np.arange(size) - margin - band) % side
     across = np.arange(size)
@@ -62,7 +64,7 @@ def frame(kind: dict, front=(FACE,) * 3, torn=FIBER) -> Image.Image:
     for turn in range(4):
         tear = kind["tear"][0] + ragged(side, kind["tear"][1:])
         # Where the black top layer came off, the lighter core shows: here wide, there hardly at all
-        core = np.clip(kind["core"][0] + ragged(side, kind["core"][1:]), .5, None)
+        core = np.clip(kind["core"][0] + ragged(side, kind["core"][1:]), .5, None) + grow
         edge = margin + np.clip(tear, 0, None)[along] * fine
         outer &= np.rot90(across[None, :] >= edge[:, None], turn)
         inner &= np.rot90(across[None, :] >= (edge + core[along] * fine)[:, None], turn)
@@ -81,7 +83,7 @@ def frame(kind: dict, front=(FACE,) * 3, torn=FIBER) -> Image.Image:
     shadow = np.roll(np.asarray(shape.filter(ImageFilter.GaussianBlur(kind["blur"] * SCALE)), float) / 255, kind["drop"] * SCALE, axis=0) * .6
     alpha = outer_a + shadow * (1 - outer_a)
     color = paper * (outer_a / np.maximum(alpha, 1e-6))[..., None]
-    hollow = (kind["shadow"] + kind["band"]) * SCALE
+    hollow = (kind["shadow"] + kind["band"] + grow) * SCALE
     alpha[hollow:-hollow, hollow:-hollow] = 0        # the grain tile fills this
     return Image.fromarray(np.dstack([np.clip(color, 0, 255), alpha * 255]).round().astype(np.uint8), "RGBA")
 
@@ -96,6 +98,8 @@ if __name__ == "__main__":
     frame(SCRAP, (232, 80, 95), (250, 205, 205)).save(OUT / "paper-scrap-red.webp", quality=82, alpha_quality=90, method=6)
     random.bit_generator.state = before
     frame(SCRAP, (237, 232, 223), (255, 253, 248)).save(OUT / "paper-scrap-bone.webp", quality=82, alpha_quality=90, method=6)
-    for name in ("paper-torn.webp", "paper-grain.webp", "paper-scrap.webp", "paper-scrap-red.webp", "paper-scrap-bone.webp"):
+    random.bit_generator.state = before
+    frame(SCRAP, grow=GROW).save(OUT / "paper-scrap-on.webp", quality=82, alpha_quality=90, method=6)
+    for name in ("paper-torn.webp", "paper-grain.webp", "paper-scrap.webp", "paper-scrap-red.webp", "paper-scrap-bone.webp", "paper-scrap-on.webp"):
         with Image.open(OUT / name) as picture:
             print(name, picture.size, f"{(OUT / name).stat().st_size / 1024:.0f} KB")
