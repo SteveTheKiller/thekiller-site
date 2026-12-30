@@ -213,6 +213,12 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .pf-ps-pick:hover, .pf-ps-pick:focus-visible, .pf-web-tile:hover, .pf-web-tile:focus-visible { transform: translateY(-2px); }
 .pf-ps-pick:active, .pf-web-tile:active { transform: none; }
 .pf-ps-pick.is-on { background: none; }
+/* A script's name on its stroke. The stroke gets lighter when it is pointed at or reached with the keyboard, like an app's */
+.pf-ps-pick:has(img) { display: grid; place-items: center; }
+.pf-ps-pick img { height: calc(27px / var(--shrink)) !important; width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; transition: filter .15s ease; }
+.pf-ps-pick img + span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pf-ps-pick:focus-visible img, .pf-ps-pick:active img { filter: brightness(1.25); }
+@media (hover: hover) { .pf-ps-pick:hover img { filter: brightness(1.25); } }
 .pf-ps-list { gap: calc(8px / var(--shrink)); }
 .pf-ps-bench { gap: 16px; }
 
@@ -293,6 +299,7 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 /* On a phone the two longest names, KillerShell and KillerNotes, are a little smaller, so they stay clear of the torn edge */
 @media (max-width: 420px) { .pf-web-tile:is(:nth-child(2), :nth-child(3)) img { height: calc(20px / var(--shrink)) !important; } }
 @media (max-width: 379px) {
+  .pf-ps-pick img { height: calc(24px / var(--shrink)) !important; }
   .pf-web-tile img { height: calc(20px / var(--shrink)) !important; }
   .pf-web-tile:is(:nth-child(2), :nth-child(3)) img { height: calc(18px / var(--shrink)) !important; }
 }

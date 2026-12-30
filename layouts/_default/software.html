@@ -197,10 +197,14 @@
             {{/* data-accent tints the terminal. It uses `term` - the script's
                  resolved console color - not `accent`, because 13 of the 18
                  scripts set $AccentCol to Yellow, which is the same color the
-                 terminal already is. See the note in software.js. */}}
+                 terminal already is. See the note in software.js.
+                 The name is a picture: letters on a marker stroke in the main color of the script's own banner. The words
+                 stay in the button, out of sight, for screen readers and for the links in software.js. A script without
+                 a picture shows the words. The pictures are 162 pixels high, six for each one on the page. */}}
+            {{ $pic := resources.Get (printf "images/software/script-%s.png" (lower $s.name)) }}
             <button type="button" class="pf-ps-pick{{ if eq $i 0 }} is-on{{ end }}"
                     data-i="{{ $i }}" data-accent="{{ $s.term | default $s.accent | default "yellow" }}"
-                    title="{{ $s.title }}">{{ $s.name }}</button>
+                    title="{{ $s.title }}">{{ with $pic }}{{ $one := .Resize "x27 Lanczos" }}<img src="{{ $one.RelPermalink }}" srcset="{{ $one.RelPermalink }} 1x, {{ (.Resize "x34 Lanczos").RelPermalink }} 1.25x, {{ (.Resize "x41 Lanczos").RelPermalink }} 1.5x, {{ (.Resize "x54 Lanczos").RelPermalink }} 2x, {{ (.Resize "x81 Lanczos").RelPermalink }} 3x" alt=""><span>{{ $s.name }}</span>{{ else }}{{ $s.name }}{{ end }}</button>
           {{ end }}
         </nav>
 
