@@ -403,110 +403,8 @@
 }
 .pf-lang span i { font-style: normal; white-space: pre; }
 
-/* ── Web family: animated slideshow. All cards share ONE grid cell, so the
-   container stays as tall as the tallest card and nothing reflows as the show
-   advances; software.js moves `is-on` between them on a timer. Reduced motion
-   and no-JS both unstack into a plain list (media query below / noscript). ── */
-.pf-web {
-  display: grid;
-  position: relative;      /* anchors the static overlay and the arrows */
-}
-
-/* CRT static between cards: same scanline material as the app tube's glitch,
-   doubled up and jittered. It bursts to full over the swap, so the incoming
-   card fades in UNDER the noise and the change reads as tuning, not a cut. */
-.pf-web-static {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  border-radius: 8px;
-  pointer-events: none;
-  opacity: 0;
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      rgba(255, 200, 120, 0.16) 0px,
-      rgba(255, 200, 120, 0.16) 2px,
-      transparent 2px,
-      transparent 5px
-    ),
-    repeating-linear-gradient(
-      105deg,
-      rgba(255, 200, 120, 0.08) 0px,
-      rgba(255, 200, 120, 0.08) 1px,
-      transparent 1px,
-      transparent 3px
-    );
-}
-
-.pf-web.is-tuning .pf-web-static {
-  animation: pfWebStatic 0.5s steps(3, end) 1 both;
-}
-
-@keyframes pfWebStatic {
-  0%   { opacity: 0.95; transform: translateY(-1.5%) scaleY(1.02); }
-  30%  { opacity: 0.6;  transform: translateY(1%)    scaleY(0.99); }
-  65%  { opacity: 0.75; transform: translateY(-0.5%) scaleY(1.01); }
-  100% { opacity: 0;    transform: none; }
-}
-
-/* Manual tuning: the arrow pair sits INSIDE the card, bottom-right corner,
-   level with the tech row, which keeps its right end clear for them */
-.pf-web-arrow {
-  position: absolute;
-  bottom: 20px;              /* centered on the tech row */
-  z-index: 6;
-  width: 34px;
-  height: 30px;
-  padding: 0;
-  font: inherit;
-  font-size: 1.3em;
-  line-height: 1;
-  color: var(--accent);
-  background: #050505;
-  border: 1px solid var(--pf-edge);
-  border-radius: 6px;
-  cursor: pointer;
-  opacity: 0.7;
-  transition: opacity 0.15s ease, border-color 0.15s ease;
-}
-
-.pf-web-arrow:hover {
-  opacity: 1;
-  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-}
-
-.pf-web-arrow[data-dir="-1"] { right: 58px; }
-.pf-web-arrow[data-dir="1"]  { right: 18px; }
-
-/* Only the showing card is in flow, so the show is as tall as that card and a
-   short card does not carry the tallest one's empty space under it. The others
-   lie over it out of flow while they fade; the static burst hides the resize. */
-.pf-web-card {
-  grid-area: 1 / 1;
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  border: 1px solid var(--pf-edge);
-  border-radius: 8px;
-  background: #050505;
-  padding: 16px 18px;
-  opacity: 0;
-  visibility: hidden;
-  transition: border-color 0.15s ease, opacity 0.45s ease,
-              visibility 0s linear 0.45s;
-}
-
-.pf-web-card.is-on {
-  position: relative;
-  opacity: 1;
-  visibility: visible;
-  transition: border-color 0.15s ease, opacity 0.45s ease, visibility 0s;
-}
-
-.pf-web-card:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
-
+/* ── Web family: a card per site, one under the other. How the cards are laid
+   out and what they are made of is in css-overrides/paper.css. ── */
 .pf-web-card h3 {
   margin: 0 0 2px;
   font-size: 1.05em;
@@ -516,50 +414,31 @@
 .pf-web-card h3 a { text-decoration: none; }
 .pf-web-card h3 a:hover { text-decoration: underline; }
 
-/* What each site is built with, top-right of its card */
-.pf-web-langs {
-  float: right;
-  display: flex;
-  gap: 8px;
-  margin: 2px 0 6px 10px;
-}
-
-.pf-web-langs img {
-  height: 30px;
-  width: auto !important;
-  max-width: none !important;
-  border: 0 !important;
-  padding: 0 !important;
-  opacity: 0.95;
-  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 30%, transparent));
-}
-
-/* A card whose site has its own wordmark shows it in place of the name, at
-   the same size as the app wordmarks */
+/* A card whose site has its own wordmark shows it in place of the name */
 .pf-web-card h3 .pf-web-wm {
   display: block;
-  height: calc(81px / var(--shrink)) !important;   /* the size it is drawn for */
+  height: calc(54px / var(--shrink)) !important;   /* the size it is drawn for */
   width: auto !important;
   max-width: 100% !important;
-  /* wm_trim is px of blank under the art at 96px */
-  margin: 0 0 calc(4px - var(--wm-trim, 0) * 1px);
+  margin: 0;
   padding: 0 !important;
   border: 0 !important;
   border-radius: 0 !important;
 }
 
 /* A site's app icon sits left of its wordmark, as tall as the wordmark's ink */
+.pf-web-card h3.pf-web-has-icon { margin-bottom: 8px; }
 .pf-web-card h3.pf-web-has-icon a {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 
 .pf-web-card h3 .pf-web-icon {
   flex: none;
-  height: 72px !important;
-  width: 72px !important;
-  margin: 0 0 calc(4px - var(--wm-trim-icon, 0px)) !important;
+  height: 52px !important;
+  width: 52px !important;
+  margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
   border-radius: 0 !important;
@@ -569,12 +448,6 @@
 /* On a narrow card the wordmark shrinks to fit instead of squashing sideways */
 .pf-web-card h3 .pf-web-wm { object-fit: contain; object-position: left center; }
 .pf-web-card h3.pf-web-has-icon .pf-web-wm { min-width: 0; }
-
-@media (max-width: 560px) {
-  .pf-web-card h3 .pf-web-icon { height: 44px !important; width: 44px !important; }
-  .pf-web-card h3.pf-web-has-icon a { gap: 10px; }
-  .pf-web-card h3 .pf-web-wm { height: auto !important; margin-bottom: 0; }
-}
 
 /* A loose row of the header smileys above the name, each tilted like a
    taped scrap */
@@ -586,7 +459,7 @@
 }
 
 .pf-web-smileys img {
-  height: 64px;
+  height: 52px;
   width: auto !important;
   max-width: none !important;
   border: 0 !important;
@@ -600,39 +473,10 @@
 
 .pf-web-smileys img:nth-child(even) { transform: rotate(5deg); }
 
-/* Site directory under the description: one per line, no wrapped underlines */
-.pf-web-sites {
-  list-style: none;
-  margin: 0 0 10px;
-  padding: 0;
-  font-size: 0.88em;
-}
-
-.pf-web-sites li {
-  margin: 0;
-  line-height: 1.85;
-}
-
-.pf-web-sites a { white-space: nowrap; }
-
 .pf-web-origin {
   margin: 4px 0 10px;
   font-size: 0.86em;
 }
-
-/* The showcase lines: technologies as links, then where the site runs */
-.pf-web-tech {
-  margin: 10px 0 4px;
-  min-height: 30px;          /* as tall as the arrows beside it */
-  align-items: center;
-  padding-right: 92px;       /* the arrow pair's footprint */
-  font-size: 0.8em;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-}
-
-.pf-web-tech span { white-space: nowrap; }
 
 /* ── PowerShell flowchart: two modules on top, scripts hanging off
    KillerScripts. Connectors are plain elements and borders, no images. ── */
@@ -1102,7 +946,7 @@
 @media (max-width: 900px) {
   /* Content-sized tube. With the copy well auto-height, a fixed aspect ratio
      left no room in the plate's row and the SHOT collapsed to nothing. The
-     slides stack in one grid cell instead (same trick as .pf-web), so the
+     slides stack in one grid cell instead, so the
      tube grows to its tallest slide, and the shot block carries its own
      aspect so the absolutely-stacked shots always have real height. */
   .pf-screen { aspect-ratio: auto; display: grid; }
@@ -1130,13 +974,6 @@
 
 /* ── Respect the setting: no glitch, no roll, instant channel change ── */
 @media (prefers-reduced-motion: reduce) {
-  /* Web slideshow parks: cards unstack into a plain list, all visible, and
-     the static burst and tuning arrows have nothing to do */
-  .pf-web { display: block; }
-  .pf-web-card { position: relative; }
-  .pf-web-tech { padding-right: 0; }
-  .pf-web-card { opacity: 1; visibility: visible; margin-bottom: 14px; }
-  .pf-web-static, .pf-web-arrow { display: none; }
   .pf-slide { transition: none; }
   .pf.is-switching .pf-glitch,
   .pf.is-switching .pf-screen { animation: none; }

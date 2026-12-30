@@ -244,7 +244,7 @@
     viewer = null;
     lightboxOpen = false;
     document.documentElement.classList.remove('lightbox-open');
-    startCycle();
+    if (appsVisible()) { startCycle(); }
   }
 
   function viewerKeys(e) {
@@ -314,8 +314,7 @@
   pf.addEventListener('click', function (e) {
     var img = e.target.closest ? e.target.closest('.pf-shot') : null;
     if (!img) { return; }
-    var slide = slides[cur];
-    var list = [].slice.call(slide.querySelectorAll('.pf-shot'));
+    var list = [].slice.call(img.closest('.pf-shots').querySelectorAll('.pf-shot'));
     openViewer(list, Math.max(0, list.indexOf(img)));
   });
 
@@ -528,55 +527,38 @@
     });
   }
 
-  // ---- Web family: card slideshow -----------------------------------------
+  // ---- Web family ---------------------------------------------------------
 
-  /* Same contract as everything else here: never move while the visitor is on
-     it. Pauses while the pointer rests anywhere on the card stack, and does
-     not run at all under reduced motion (the CSS unstacks the cards into a
-     plain list instead, so nothing is hidden). Every change - auto or arrow -
-     fires the CRT static burst, and the incoming card fades in under it.
-     Clicking an arrow hands the show over for good, like the terminal list. */
-  var WEB_MS = 12000;
-  var webCards = [].slice.call(pf.querySelectorAll('.pf-web-card'));
-  var webBox = pf.querySelector('.pf-web');
-  var webTimer = null;
-  var webIdx = 0;
-  var webManual = false;
-
-  function webShow(i) {
-    webIdx = (i + webCards.length) % webCards.length;
-    if (!reduce && webBox) {
-      webBox.classList.remove('is-tuning');
-      void webBox.offsetWidth;           // restart the static burst
-      webBox.classList.add('is-tuning');
+  /* The app sites: the picture and the address follow the tile under the pointer or the keyboard. A finger has no
+     pointer to rest, so its first tap shows the site and the second opens it. */
+  [].slice.call(pf.querySelectorAll('.pf-web-tiles')).forEach(function (nav) {
+    var card = nav.closest('.pf-web-card');
+    var tiles = [].slice.call(nav.children);
+    var pics = [].slice.call(card.querySelectorAll('.pf-shot'));
+    var names = [].slice.call(card.querySelectorAll('.pf-web-at a'));
+    var at = 0;
+    function show(n) {
+      if (n === at) { return; }
+      pics.forEach(still);
+      pics[at].classList.remove('is-on');
+      pics[n].classList.add('is-on');
+      trade(pics[at], pics[n], n > at ? 1 : -1);
+      tiles.forEach(function (t, i) { t.classList.toggle('is-on', i === n); names[i].hidden = i !== n; });
+      at = n;
     }
-    webCards.forEach(function (c, n) {
-      c.classList.toggle('is-on', n === webIdx);
-    });
-  }
-
-  function webStop() {
-    if (webTimer) { clearInterval(webTimer); webTimer = null; }
-  }
-
-  function webStart() {
-    webStop();
-    if (reduce || webManual || webCards.length < 2) { return; }
-    webTimer = setInterval(function () { webShow(webIdx + 1); }, WEB_MS);
-  }
-
-  if (webBox && webCards.length) {
-    webStart();
-    webBox.addEventListener('mouseenter', webStop);
-    webBox.addEventListener('mouseleave', webStart);
-    [].slice.call(webBox.querySelectorAll('.pf-web-arrow')).forEach(function (b) {
-      b.addEventListener('click', function () {
-        webManual = true;
-        webStop();
-        webShow(webIdx + (+b.dataset.dir));
+    tiles.forEach(function (t, n) {
+      var first = false;                        // a finger's first tap on this tile
+      t.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { show(n); } });
+      t.addEventListener('pointerdown', function (e) { first = e.pointerType !== 'mouse' && n !== at; });
+      t.addEventListener('focus', function () { if (!first) { show(n); } });
+      t.addEventListener('click', function (e) {
+        if (!first) { return; }
+        e.preventDefault();
+        first = false;
+        show(n);
       });
     });
-  }
+  });
 
   langBtns.forEach(function (b) {
     b.addEventListener('click', function () { showFam(b.dataset.fam); });

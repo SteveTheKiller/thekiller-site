@@ -268,8 +268,8 @@ sections:
         wordmark: killertools-name.png
         # The app icon beside the wordmark, from killer-tools-site public/app-icon-512.png
         icon: killertools.png
-        wm_trim: 24
-        langs: [vue]
+        # The site's picture, static/img/site-<shot>.webp
+        shot: killertools
         tagline: Free Browser Tools for IT Techs
         url: https://killertools.net
         repo: https://github.com/SteveTheKiller/killer-tools-site
@@ -289,24 +289,23 @@ sections:
         stats:
           - 28 languages
           - 13 themes
-        tech:
-          - { name: Vue 3, url: "https://vuejs.org" }
-          - { name: Vite, url: "https://vitejs.dev" }
-          - { name: TypeScript, url: "https://www.typescriptlang.org" }
-          - { name: naive-ui, url: "https://www.naiveui.com" }
-          - { name: GitHub Pages, url: "https://pages.github.com" }
+        tech:   # icon: assets/images/software/icon-<icon>.svg
+          - { name: Vue 3, icon: vue, url: "https://vuejs.org" }
+          - { name: Vite, icon: vite, url: "https://vitejs.dev" }
+          - { name: TypeScript, icon: typescript, url: "https://www.typescriptlang.org" }
+          - { name: naive-ui, icon: naiveui, url: "https://www.naiveui.com" }
+          - { name: GitHub Pages, icon: github, url: "https://pages.github.com" }
 
       - name: Killer App Websites
         tagline: One landing page per app
-        langs: [html5, css3]
-        sites:
-          - { name: killerpdf.net, url: "https://killerpdf.net" }
-          - { name: killershell.net, url: "https://killershell.net" }
-          - { name: killernotes.net, url: "https://killernotes.net" }
-          - { name: killerscan.net, url: "https://killerscan.net" }
-          - { name: killendar.net, url: "https://killendar.net" }
-          - { name: killershot.net, url: "https://killershot.net" }
-          - { name: killerbench.net, url: "https://killerbench.net" }
+        sites:   # slug: the name on the tile, and the picture static/img/site-<slug>.webp
+          - { name: killerpdf.net, slug: killerpdf, url: "https://killerpdf.net" }
+          - { name: killershell.net, slug: killershell, url: "https://killershell.net" }
+          - { name: killernotes.net, slug: killernotes, url: "https://killernotes.net" }
+          - { name: killerscan.net, slug: killerscan, url: "https://killerscan.net" }
+          - { name: killendar.net, slug: killendar, url: "https://killendar.net" }
+          - { name: killershot.net, slug: killershot, url: "https://killershot.net" }
+          - { name: killerbench.net, slug: killerbench, url: "https://killerbench.net" }
         stack: [HTML, CSS, JavaScript]
         blurb: >-
           Each app has its own site with a help page, a technical page, and an
@@ -317,13 +316,13 @@ sections:
           - 28 languages
           - 13 themes
         tech:
-          - { name: HTML5, url: "https://developer.mozilla.org/docs/Web/HTML" }
-          - { name: CSS, url: "https://developer.mozilla.org/docs/Web/CSS" }
-          - { name: JavaScript, url: "https://developer.mozilla.org/docs/Web/JavaScript" }
-          - { name: Cloudflare Pages, url: "https://pages.cloudflare.com" }
+          - { name: HTML5, icon: html5, url: "https://developer.mozilla.org/docs/Web/HTML" }
+          - { name: CSS, icon: css3, url: "https://developer.mozilla.org/docs/Web/CSS" }
+          - { name: JavaScript, icon: javascript, url: "https://developer.mozilla.org/docs/Web/JavaScript" }
+          - { name: Cloudflare Pages, icon: cloudflare, url: "https://pages.cloudflare.com" }
 
       - name: thekiller.net
-        langs: [hugo, markdown]
+        shot: thekiller
         tagline: This site
         url: https://thekiller.net
         stack: [Hugo, Markdown, Python, GitHub Actions, GitHub Pages]
@@ -333,11 +332,11 @@ sections:
           languages, themes, and size, and fetches fresh screenshots. GitHub
           Actions rebuilds the site on every push and every hour.
         tech:
-          - { name: Hugo, url: "https://gohugo.io" }
-          - { name: Markdown, url: "https://commonmark.org" }
-          - { name: Python, url: "https://www.python.org" }
-          - { name: GitHub Actions, url: "https://github.com/features/actions" }
-          - { name: GitHub Pages, url: "https://pages.github.com" }
+          - { name: Hugo, icon: hugo, url: "https://gohugo.io" }
+          - { name: Markdown, icon: markdown, url: "https://commonmark.org" }
+          - { name: Python, icon: python, url: "https://www.python.org" }
+          - { name: GitHub Actions, icon: actions, url: "https://github.com/features/actions" }
+          - { name: GitHub Pages, icon: github, url: "https://pages.github.com" }
         smileys:
           - smiley-01-slit-smile.svg
           - smiley-03-ransom-face.svg

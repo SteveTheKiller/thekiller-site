@@ -228,65 +228,52 @@
   </div>
 
   {{/* ─────────────── Family: Web ───────────────
-       Each card carries the icons of what it is actually built with -
-       killertools is Vue, the app sites are hand-written HTML/CSS, this site
-       is Hugo + markdown. Icon slugs come from each item's `langs` list. */}}
-  {{ $cardIcons := dict
-       "vue" (resources.Get "images/software/icon-vue.svg" | fingerprint)
-       "html5" (resources.Get "images/software/icon-html5.svg" | fingerprint)
-       "css3" (resources.Get "images/software/icon-css3.svg" | fingerprint)
-       "hugo" (resources.Get "images/software/icon-hugo.svg" | fingerprint)
-       "markdown" (resources.Get "images/software/icon-markdown.svg" | fingerprint) }}
-  {{ $langNames := dict "vue" "Vue.js" "html5" "HTML5" "css3" "CSS3" "hugo" "Hugo" "markdown" "Markdown" }}
+       Three paper cards, one under the other, with nothing hidden and nothing to pick. Each has a picture on one side and
+       the text on the other, and the sides change from card to card. The app websites share one card: a tile per site, and
+       the picture follows the tile. The pictures are static/img/site-*.webp, 1200 by 750. */}}
   <div class="pf-fam" data-fam="web" hidden>
     <section class="pf-web">
-      {{ range $i, $item := $webSec.items }}
-        <article class="pf-web-card{{ if eq $i 0 }} is-on{{ end }}">
-          {{ with .langs }}
-            <div class="pf-web-langs">
-              {{ range . }}
-                {{ $slug := . }}
-                {{ with index $cardIcons $slug }}
-                  <img src="{{ .RelPermalink }}"
-                       alt="{{ index $langNames $slug }}" title="{{ index $langNames $slug }}">
+      {{ range $item := $webSec.items }}
+        <article class="pf-web-card{{ if .sites }} pf-web-many{{ end }}">
+          <div class="pf-web-pic">
+            <div class="pf-shots">
+              {{ with .shot }}<img class="pf-shot is-on" src="/img/site-{{ . }}.webp" alt="{{ $item.name }}" loading="lazy" decoding="async">{{ end }}
+              {{ range $n, $s := .sites }}<img class="pf-shot{{ if eq $n 0 }} is-on{{ end }}" src="/img/site-{{ .slug }}.webp" alt="{{ .name }}" loading="lazy" decoding="async">{{ end }}
+            </div>
+            {{ with .sites }}
+              <nav class="pf-web-tiles" aria-label="{{ $item.name }}">
+                {{ range $n, $s := . }}
+                  <a class="pf-web-tile{{ if eq $n 0 }} is-on{{ end }}" href="{{ .url }}" aria-label="{{ .name }}"><img src="{{ partial "wordmark.html" (dict "slug" .slug "unit" 88 "base" 15 "rows" 23 "edge" .6) }}" alt=""></a>
                 {{ end }}
-              {{ end }}
-            </div>
-          {{ end }}
-          {{ with .smileys }}
-            <div class="pf-web-smileys" aria-hidden="true">
-              {{ range . }}<img src="{{ printf "/img/smileys/%s" . | absURL }}" alt="">{{ end }}
-            </div>
-          {{ end }}
-          <h3{{ with $item.icon }} class="pf-web-has-icon"{{ end }}>{{ with .url }}<a href="{{ . }}">{{ end }}{{ with $item.icon }}<img class="pf-web-icon" src="{{ printf "/img/icons/%s" . | absURL }}" alt="">{{ end }}{{ with $item.wordmark }}{{ $wm := resources.Get (printf "images/software/%s" .) }}{{ $one := $wm.Resize "x81 Lanczos" }}<img class="pf-web-wm" src="{{ $one.RelPermalink }}" srcset="{{ $one.RelPermalink }} 1x, {{ ($wm.Resize "x101 Lanczos").RelPermalink }} 1.25x, {{ ($wm.Resize "x122 Lanczos").RelPermalink }} 1.5x, {{ ($wm.Resize "x162 Lanczos").RelPermalink }} 2x, {{ ($wm.Resize "x243 Lanczos").RelPermalink }} 3x" alt="{{ $item.name }}"{{ with $item.wm_trim }} style="--wm-trim: {{ . }}"{{ end }}>{{ else }}{{ .name }}{{ end }}{{ with .url }}</a>{{ end }}</h3>
-          <p class="pf-tag">{{ partial "tail-tag.html" .tagline }}</p>
-          <p class="pf-blurb">{{ partial "tail.html" .blurb }}</p>
-          {{ with .origin }}
-            <p class="pf-web-origin">
-              Forked from <a href="{{ .project_url }}">{{ .project }}</a> by
-              <a href="{{ .author_url }}">{{ .author }}</a>, {{ partial "tail.html" .contribution }}
-            </p>
-          {{ end }}
-          {{/* Site list sits UNDER the description, one per line, so it reads
-               as a directory rather than a wrapped run of underlines */}}
-          {{ with .sites }}
-            <ul class="pf-web-sites">
-              {{ range . }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}
-            </ul>
-          {{ end }}
-          {{ with .stats }}<p class="pf-stats">{{ delimit . ", " }}</p>{{ end }}
-          {{/* The showcase part: what it is built with and where it runs */}}
-          {{ with .tech }}
-            <p class="pf-web-tech">
-              {{ range . }}<span>{{ with .pre }}{{ . }} {{ end }}<a href="{{ .url }}">{{ .name }}</a></span>{{ end }}
-            </p>
-          {{ end }}
+              </nav>
+              <p class="pf-links pf-web-at">{{ range $n, $s := . }}<a href="{{ .url }}"{{ if ne $n 0 }} hidden{{ end }}>{{ .name }}</a>{{ end }}</p>
+            {{ end }}
+          </div>
+          <div class="pf-web-text">
+            {{ with .smileys }}
+              <div class="pf-web-smileys" aria-hidden="true">
+                {{ range . }}<img src="{{ printf "/img/smileys/%s" . | absURL }}" alt="">{{ end }}
+              </div>
+            {{ end }}
+            <h3{{ with $item.icon }} class="pf-web-has-icon"{{ end }}>{{ with .url }}<a href="{{ . }}">{{ end }}{{ with $item.icon }}<img class="pf-web-icon" src="{{ printf "/img/icons/%s" . | absURL }}" alt="">{{ end }}{{ with $item.wordmark }}{{ $wm := resources.Get (printf "images/software/%s" .) }}{{ $one := $wm.Resize "x54 Lanczos" }}<img class="pf-web-wm" src="{{ $one.RelPermalink }}" srcset="{{ $one.RelPermalink }} 1x, {{ ($wm.Resize "x68 Lanczos").RelPermalink }} 1.25x, {{ ($wm.Resize "x81 Lanczos").RelPermalink }} 1.5x, {{ ($wm.Resize "x108 Lanczos").RelPermalink }} 2x, {{ ($wm.Resize "x162 Lanczos").RelPermalink }} 3x" alt="{{ $item.name }}">{{ else }}{{ .name }}{{ end }}{{ with .url }}</a>{{ end }}</h3>
+            <p class="pf-tag">{{ partial "tail-tag.html" .tagline }}</p>
+            <p class="pf-blurb">{{ partial "tail.html" .blurb }}</p>
+            {{ with .origin }}
+              <p class="pf-web-origin">
+                Forked from <a href="{{ .project_url }}">{{ .project }}</a> by
+                <a href="{{ .author_url }}">{{ .author }}</a>, {{ partial "tail.html" .contribution }}
+              </p>
+            {{ end }}
+            {{ with .stats }}<p class="pf-stats">{{ delimit . ", " }}</p>{{ end }}
+          </div>
+          <div class="pf-built">
+            {{ range .tech }}
+              {{ $img := resources.Get (printf "images/software/icon-%s.svg" .icon) | fingerprint }}
+              <a href="{{ .url }}"><img src="{{ $img.RelPermalink }}" alt=""><span>{{ .name }}</span></a>
+            {{ end }}
+          </div>
         </article>
       {{ end }}
-      {{/* CRT static burst that covers the card swap, and manual tuning arrows */}}
-      <div class="pf-web-static" aria-hidden="true"></div>
-      <button type="button" class="pf-web-arrow" data-dir="-1" aria-label="Previous">&#x2039;</button>
-      <button type="button" class="pf-web-arrow" data-dir="1" aria-label="Next">&#x203A;</button>
     </section>
   </div>
 
@@ -305,9 +292,7 @@
     .pf-shot { position: relative !important; opacity: 1 !important; }
     .pf-shot[data-src] { display: none !important; }
     .pf-dots, .pf-hint, .pf-langbar { display: none !important; }
-    .pf-web { display: block !important; }
-    .pf-web-card { position: relative !important; opacity: 1 !important; visibility: visible !important; margin-bottom: 14px !important; }
-    .pf-web-static, .pf-web-arrow { display: none !important; }
+    .pf-web-many .pf-shot:not(.is-on) { display: none !important; }
   </style>
 </noscript>
 {{ end }}

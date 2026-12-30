@@ -182,12 +182,12 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 /* Part of the picture itself, so it slides and fades with it. The box leaves room for it below */
 .pf-shot { inset: 10px 14px 20px; width: calc(100% - 28px); height: calc(100% - 30px); filter: drop-shadow(0 6px 7px rgba(0, 0, 0, .9)); }
 .pf-colophon a, .pf-links a { color: var(--bone) !important; }
-.pf-tag, .pf-feats, .pf-why, .pf-ver, .pf-stats, .pf-os, .pf-colophon li, .pf-colophon p, .pf-flow-exp, .pf-flow-blurb, .pf-ps-pick, .pf-ps-cap, .pf-web-arrow, .pf-colophon a, .pf-colophon div { opacity: 1; }
+.pf-tag, .pf-feats, .pf-why, .pf-ver, .pf-stats, .pf-os, .pf-colophon li, .pf-colophon p, .pf-flow-exp, .pf-flow-blurb, .pf-ps-pick, .pf-ps-cap, .pf-colophon a, .pf-colophon div { opacity: 1; }
 
 /* ---- Footer, and the app list above: scraps torn from the same paper, with a tear that fits their size. The coffee's scrap turns red under the mouse ---- */
 .footer .footer__inner, .coffee-pill { position: relative; isolation: isolate; background: none; border: 0; border-radius: 0; box-shadow: none; color: var(--bone); padding: 10px 20px; }
 .footer .footer__inner::before, .coffee-pill::before, .coffee-pill::after, .pf-dot::before, .pf-dot.is-on::after,
-.pf-ps-pick::before, .pf-ps-pick.is-on::after, .pf-web-arrow::before, .pf-flow-mod::before, .pf-ps-term::before, .pf-web-card::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+.pf-ps-pick::before, .pf-ps-pick.is-on::after, .pf-web-tile.is-on::after, .pf-web-tile::before, .pf-flow-mod::before, .pf-ps-term::before, .pf-web-card::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   zoom: calc(1 / var(--shrink)); border: 1px solid transparent; border-image: url("/img/paper-scrap.webp") 44 / calc(22px * var(--shrink)) / calc(12px * var(--shrink)) round;
   padding: calc(5px * var(--shrink) - 1px); background: #161616 url("/img/paper-grain.webp") 0 0 / calc(256px * var(--shrink)); background-clip: content-box; }
 .footer .footer__inner::before { transform: scaleX(-1); }   /* so the two don't have the same tear */
@@ -198,18 +198,18 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .footer .copyright, .footer__gh { opacity: 1; }
 
 /* ---- Software, the scripts and the web: the same scraps and tape as the app list. The modules, the terminal and the sites
-   lie on taped scraps, the scripts and the arrows are scraps to click ---- */
-.pf-ps-pick, .pf-web-arrow { isolation: isolate; border: 0; border-radius: 0; background: none; color: var(--bone); transition: transform .15s ease; }
+   lie on taped scraps, the scripts and the site tiles are scraps to click ---- */
+.pf-ps-pick, .pf-web-tile { isolation: isolate; border: 0; border-radius: 0; background: none; color: var(--bone); transition: transform .15s ease; }
 .pf-ps-pick { position: relative; height: calc(34px / var(--shrink)); padding: 0; text-align: center; }
-.pf-ps-pick::before, .pf-web-arrow::before { filter: brightness(1.45); transition: filter .15s ease; }
-.pf-ps-pick:nth-child(4n + 2)::before, .pf-web-arrow[data-dir="1"]::before { transform: scaleX(-1); }
+.pf-ps-pick::before, .pf-web-tile::before { filter: brightness(1.45); transition: filter .15s ease; }
+.pf-ps-pick:nth-child(4n + 2)::before, .pf-web-tile:nth-child(even)::before { transform: scaleX(-1); }
 .pf-ps-pick:nth-child(4n + 3)::before { transform: scaleY(-1); }
 .pf-ps-pick:nth-child(4n)::before { transform: scale(-1); }
-.pf-ps-pick:hover::before, .pf-ps-pick:focus-visible::before, .pf-web-arrow:hover::before, .pf-web-arrow:focus-visible::before { filter: brightness(2.6); }
-.pf-ps-pick:hover, .pf-ps-pick:focus-visible, .pf-web-arrow:hover, .pf-web-arrow:focus-visible { transform: translateY(-2px); }
-.pf-ps-pick:active, .pf-web-arrow:active { transform: none; }
+.pf-ps-pick:hover::before, .pf-ps-pick:focus-visible::before, .pf-web-tile:hover::before, .pf-web-tile:focus-visible::before { filter: brightness(2.6); }
+.pf-ps-pick:hover, .pf-ps-pick:focus-visible, .pf-web-tile:hover, .pf-web-tile:focus-visible { transform: translateY(-2px); }
+.pf-ps-pick:active, .pf-web-tile:active { transform: none; }
 .pf-ps-pick.is-on { background: none; }
-.pf-ps-pick.is-on::after { inset: -4px -5px; z-index: -2; border-image-source: url("/img/paper-scrap-bone.webp"); background-color: var(--bone); background-image: none; }
+.pf-ps-pick.is-on::after, .pf-web-tile.is-on::after { inset: -4px -5px; z-index: -2; border-image-source: url("/img/paper-scrap-bone.webp"); background-color: var(--bone); background-image: none; }
 .pf-ps-list { gap: calc(8px / var(--shrink)); }
 .pf-ps-bench { gap: 16px; }
 
@@ -238,13 +238,24 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .pf-ps-term .pf-ps-cap { border-bottom-color: rgba(237, 232, 223, .22); }
 .pf-ps-term .pf-ps-cap .pf-ps-caplinks { display: inline-flex; border: 0; padding: 0; margin: 0; gap: 14px; }
 .pf-ps-caplinks a, .pf-ps-caplinks a:hover { border: 0; border-radius: 0; padding: 0; background: none; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; }
-.pf-web-static { border-radius: 0; }
-.pf-web-arrow { display: grid; place-items: center; padding: 0 0 5px; }
-@media (prefers-reduced-motion: reduce) {
-  .pf-web-card + .pf-web-card { margin-top: 30px; }   /* all of them show, so the tape needs its room */
-  .pf-web-arrow { display: none; }
-}
-.pf-web-langs img { filter: none; }
+/* Every site shows, one card under the other. What it is built with stands wherever the card has room: under the picture, or
+   under the text where the seven tiles already are under the picture. The tiles stand three, two and two to a row */
+.pf-web { display: grid; gap: 32px; padding-top: 6px; }
+.pf-web-card { position: relative; display: grid; grid-template: "pic text" auto "built text" 1fr / 1fr 1fr; gap: 6px 22px; }   /* the KillerTools name just fits beside its icon */
+.pf-web-card:nth-child(even) { grid-template: "text pic" auto "built pic" 1fr / 1fr 1.4fr; }   /* the tiles need the width */
+.pf-web-pic { grid-area: pic; min-width: 0; }
+.pf-web-text { grid-area: text; min-width: 0; }
+.pf-web-card > .pf-built { grid-area: built; align-content: start; align-self: start; margin: 4px 0 0; gap: 9px 20px; font-size: .8em; }
+.pf-web-card > .pf-built a { opacity: 1; color: var(--bone) !important; }
+.pf-web .pf-shots { aspect-ratio: 16 / 10; overflow: visible; margin-bottom: 16px; }
+.pf-web .pf-shot { inset: 0; width: 100%; height: 100%; }
+.pf-web-tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 9px 8px; margin: 2px 0 12px; }
+.pf-web-tile { position: relative; grid-column: span 4; height: calc(32px / var(--shrink)); display: grid; place-items: center; }
+.pf-web-tile:nth-child(n + 4) { grid-column: span 6; }
+.pf-web-tile img { height: calc(23px / var(--shrink)) !important; width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; }
+.pf-web-at { text-align: center; }
+.pf-web-at a { margin: 0; }
+.pf-web-at a[hidden] { display: none; }
 
 @media (max-width: 900px) {
   .pf-stage { grid-template-columns: minmax(0, 1fr); }
@@ -273,5 +284,6 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
   .pf-ico { height: 23px !important; }
   .pf-ps-bench { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .pf-ps-pick { height: 44px; }
-  .pf-web-card { padding: 26px 18px 20px; }
+  .pf-web-card, .pf-web-card:nth-child(even) { grid-template: "pic" auto "text" auto "built" auto / minmax(0, 1fr); padding: 26px 18px 20px; }
+  .pf-web-tile { height: 44px; }
 }
