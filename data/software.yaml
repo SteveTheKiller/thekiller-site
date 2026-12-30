@@ -265,10 +265,11 @@ sections:
     items:
 
       - name: killertools.net
-        # A picture, because its paint has eight colors. The letters stand on row 265 of 398, as in the app names
-        wordmark: killertools-name.png
+        # A picture, because its paint has eight colors. The same file as in the sidebar of killertools.net,
+        # public/brand/killertools-wordmark-stacked-dark.png
+        wordmark: killertools-name-stacked.png
         # The app icon beside the wordmark, from killer-tools-site public/app-icon-512.png
-        icon: killertools.png
+        icon: killertools-icon.png
         # The site's picture, static/img/site-<shot>.webp
         shot: killertools
         tagline: Free Browser Tools for IT Techs

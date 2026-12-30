@@ -412,40 +412,43 @@
 .pf-web-card h3 a { text-decoration: none; }
 .pf-web-card h3 a:hover { text-decoration: underline; }
 
-/* A card whose site has its own wordmark shows it in place of the name */
-.pf-web-card h3 .pf-web-wm {
-  display: block;
-  height: calc(54px / var(--shrink)) !important;   /* the size it is drawn for */
-  width: auto !important;
-  max-width: 100% !important;
-  margin: 0;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
+/* A card whose site has its own name and icon shows them in place of the words: the name in two lines, and the icon in
+   front of its left end, taller than the name. It is the pair from the sidebar of killertools.net, 1.2 times as large.
+   --w is the width of the name and everything else follows it, so on a narrow card the pair gets smaller as one */
+.pf-web-card h3.pf-web-has-icon {
+  container-type: inline-size;
+  margin-bottom: calc(10px / var(--shrink));
 }
-
-/* A site's app icon sits left of its wordmark, as tall as the wordmark's ink */
-.pf-web-card h3.pf-web-has-icon { margin-bottom: 8px; }
 .pf-web-card h3.pf-web-has-icon a {
+  --w: min(calc(180px / var(--shrink)), 72cqi);   /* 180 real pixels, the size the pictures are drawn for */
   display: flex;
   align-items: center;
-  gap: 10px;
+  width: max-content;
 }
 
+.pf-web-card h3 .pf-web-wm,
 .pf-web-card h3 .pf-web-icon {
+  display: block;
   flex: none;
-  height: 52px !important;
-  width: 52px !important;
-  margin: 0 !important;
+  height: auto !important;
+  max-width: none !important;
   padding: 0 !important;
   border: 0 !important;
-  border-radius: 0 !important;
-  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55));
 }
 
-/* On a narrow card the wordmark shrinks to fit instead of squashing sideways */
-.pf-web-card h3 .pf-web-wm { object-fit: contain; object-position: left center; }
-.pf-web-card h3.pf-web-has-icon .pf-web-wm { min-width: 0; }
+.pf-web-card h3 .pf-web-wm {
+  width: var(--w) !important;
+  margin: 0 !important;
+}
+
+/* The picture has an empty edge, so the left margin puts the icon itself in line with the text under it */
+.pf-web-card h3 .pf-web-icon {
+  position: relative;
+  z-index: 1;
+  width: calc(var(--w) * .511) !important;
+  margin: 0 calc(var(--w) * -.113) 0 calc(var(--w) * -.018) !important;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55));
+}
 
 /* A loose row of the header smileys above the name, each tilted like a
    taped scrap */
