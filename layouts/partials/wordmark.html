@@ -1,38 +1,34 @@
-{{- /* An app's name, drawn for one size on the page, so it is as sharp there as it can be. Made from the wordmark file,
-       whose own edges are too thin to see below 150 pixels of height.
+{{- /* An app's name, drawn for one size on the page, so it is as sharp there as it can be. Made from the wordmark file.
          slug  the app
          unit  how many of the wordmark's units one real pixel holds. A larger number is a smaller name
          base  the row of pixels the letters stand on, counted from the top
          rows  the height in real pixels. The page must show it at exactly this height, divided by --shrink
-         edge  width of the light and the dark edge in real pixels
-         lit   true for the version under the pointer: only the colored half, lighter. Same letters, same place,
-               same edges
-       The colored half has a light edge at the top left and a dark one at the bottom right, and no blur anywhere. The
-       lighter colors are the ones on my subreddit's app list. In the wordmark files the baseline is at y 1240, the
-       first group with a scale is the white half, and the last one is the colored half. */ -}}
-{{- $lighter := dict "killerpdf" "#4eec84" "killerscan" "#fbba67" "killernotes" "#dc94ff" "killershell" "#84cdfb"
-      "killendar" "#f87571" "killershot" "#a2fff6" "killerbench" "#fff78c" "killermcp" "#ff95de" -}}
+         fit   the most real pixels it may be wide. A longer name is drawn smaller, whole, on the same row
+         lit   true for the version under the pointer: only the marker stroke, lighter, and the letters on it. The
+               rest of the name is left out, because this lies over the other picture
+       In the wordmark files the baseline is at y 1240 and the name starts at x 40. The stroke is the only path with a
+       color of its own, and the first group with a scale is the white half. The letters on the stroke are drawn with the
+       file's own light and dark edge. KillerNotes and The Killendar have light letters, so their stroke gets only a
+       little lighter. The other lighter colors are the ones on my subreddit's app list. */ -}}
+{{- $lighter := dict "killerpdf" "#4eec84" "killerscan" "#fbba67" "killernotes" "#c654ff" "killershell" "#84cdfb"
+      "killendar" "#e4736f" "killershot" "#a2fff6" "killerbench" "#fff78c" "killermcp" "#ff95de" -}}
 {{- $svg := readFile (printf "static/img/wordmarks/%s-brand-dark.svg" .slug) -}}
-{{- $groups := findRESubmatch `(?s)<g fill="(#[0-9a-fA-F]{6})"[^>]*(transform="[^"]*scale[^"]*")>(.*?)</g>` $svg -}}
-{{- $white := index $groups 0 -}}
-{{- $half := index (last 1 $groups) 0 -}}
-{{- $color := index $half 1 -}}
+{{- $stroke := findRESubmatch `<path fill="(#[0-9a-fA-F]{6})" d="([^"]+)"/>` $svg -}}
+{{- $white := findRE `(?s)<g fill="#[0-9a-fA-F]{6}"[^>]*transform="[^"]*scale[^"]*">.*?</g>` $svg -}}
+{{- $shapes := findRESubmatch `(?s)<defs>(.*?)</defs>` $svg -}}
+{{- $letters := findRESubmatch `(?s)(<g clip-path="url\(#c\)">.*</g>)\s*</g>\s*</svg>` $svg -}}
+{{- if or (ne (len $stroke) 1) (ne (len $white) 1) (ne (len $shapes) 1) (ne (len $letters) 1) -}}
+  {{- errorf "wordmark.html: %s-brand-dark.svg isn't a name on a marker stroke" .slug -}}
+{{- end -}}
+{{- $color := index $stroke 0 1 -}}
 {{- if .lit }}{{ $color = index $lighter .slug }}{{ end -}}
 {{- if not $color }}{{ errorf "wordmark.html: no color for %q" .slug }}{{ end -}}
-{{- $light := "#" -}}
-{{- $dark := "#" -}}
-{{- range slice 1 3 5 -}}
-  {{- $v := int (printf "0x%s" (substr $color . 2)) -}}
-  {{- $light = printf "%s%02x" $light (int (add $v (mul (sub 255 $v) .85))) -}}
-  {{- $dark = printf "%s%02x" $dark (int (mul $v .25)) -}}
-{{- end -}}
-{{- $unit := float .unit -}}
-{{- $ink := sub (int (index (index (findRESubmatch `viewBox="0 0 (\d+)` $svg 1) 0) 1)) 93 -}}
-{{- $cols := add (int (math.Ceil (div $ink $unit))) 3 -}}
-{{- $e := mul .edge $unit -}}
-{{- $bone := printf `<g fill="#fff" %s>%s</g>` (index $white 2) (index $white 3) -}}
-{{- if .lit }}{{ $bone = "" }}{{ end -}}
-{{- $out := printf `<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="%g %g %g %g"><defs><g id="w" %s>%s</g></defs><g transform="translate(0,1240) scale(1,-1)">%s<use href="#w" transform="translate(%g,%g)" fill="%s"/><use href="#w" transform="translate(%g,%g)" fill="%s"/><use href="#w" fill="%s"/></g></svg>`
+{{- $ink := sub (int (index (index (findRESubmatch `viewBox="0 0 (\d+)` $svg 1) 0) 1)) 80 -}}
+{{- $unit := math.Max .unit (div (float $ink) (sub .fit 2)) -}}
+{{- $cols := add (int (math.Ceil (div $ink $unit))) 2 -}}
+{{- $clip := cond (.lit | default false) ` clip-path="url(#s)"` "" -}}
+{{- $up := `<g transform="translate(0,1240) scale(1,-1)">` -}}
+{{- $out := printf `<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="%g %g %g %g"><defs><path id="p" d="%s" transform="translate(-40,0)"/><clipPath id="s"><use href="#p"/></clipPath>%s</defs><use href="#p" fill="%s"/><g%s>%s%s</g></g>%s%s</g></svg>`
       $cols .rows (mul -1 $unit) (sub 1240 (mul .base $unit)) (mul $cols $unit) (mul .rows $unit)
-      (index $half 2) (trim (index $half 3) " \n\r") $bone $e (mul -1 $e) $dark (mul -1 $e) $e $light $color -}}
+      (index $stroke 0 2) (index $shapes 0 1) $color $clip $up (index $white 0) $up (index $letters 0 1) -}}
 {{- return (resources.FromString (printf "img/wordmarks/%s-%d%s.svg" .slug .rows (cond (.lit | default false) "-lit" "")) $out | fingerprint).RelPermalink -}}

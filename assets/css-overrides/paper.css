@@ -291,3 +291,4 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
   .pf-web-card, .pf-web-card:nth-child(even) { grid-template: "pic" auto "text" auto "built" auto / minmax(0, 1fr); padding: 26px 18px 20px; }
   .pf-web-tile { height: 44px; }
 }
+@media (max-width: 379px) { .pf-web-tile img { height: calc(20px / var(--shrink)) !important; } }   /* or the longest name runs over its tile's edge */

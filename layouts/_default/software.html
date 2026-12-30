@@ -90,7 +90,7 @@
             </div>
             <div class="pf-plate">
               {{/* Drawn for its 81 pixels here from the wordmark file, see the partial */}}
-              <img class="pf-wm" src="{{ partial "wordmark.html" (dict "slug" $app.slug "unit" 23 "base" 54 "rows" 81 "edge" 1.5) }}" alt="{{ $app.name }}"{{ with $app.wm_trim }} style="--wm-trim: {{ . }}"{{ end }}>
+              <img class="pf-wm" src="{{ partial "wordmark.html" (dict "slug" $app.slug "unit" 23 "base" 54 "rows" 81 "fit" 356) }}" alt="{{ $app.name }}"{{ with $app.wm_trim }} style="--wm-trim: {{ . }}"{{ end }}>
               <p class="pf-tag">{{ partial "tail-tag.html" $app.tagline }}</p>
               {{/* The version and a mark per system the release has a file for. The sync script reads both. */}}
               <p class="pf-rel">
@@ -138,8 +138,8 @@
             <img class="pf-ico" src="{{ $ico.RelPermalink }}" srcset="{{ ($ico.Resize "24x24 Lanczos").RelPermalink }} 1x, {{ ($ico.Resize "30x30 Lanczos").RelPermalink }} 1.25x, {{ ($ico.Resize "36x36 Lanczos").RelPermalink }} 1.5x, {{ $ico.RelPermalink }} 3x" alt="">
             {{/* Two sizes, for the list beside the tube and for the phone's two columns, each drawn for its own size.
                  The widths and --mark in paper.css belong together */}}
-            {{ $wide := dict "slug" $app.slug "unit" 54 "base" 24 "rows" 36 "edge" 1 }}
-            {{ $phone := dict "slug" $app.slug "unit" 78 "base" 17 "rows" 26 "edge" .7 }}
+            {{ $wide := dict "slug" $app.slug "unit" 54 "base" 24 "rows" 36 "fit" 167 }}
+            {{ $phone := dict "slug" $app.slug "unit" 78 "base" 17 "rows" 26 "fit" 116 }}
             <span class="pf-mark">
               {{- range slice false true -}}
                 <picture><source media="(max-width: 640px)" srcset="{{ partial "wordmark.html" (merge $phone (dict "lit" .)) }}"><img src="{{ partial "wordmark.html" (merge $wide (dict "lit" .)) }}" alt=""></picture>
@@ -243,7 +243,7 @@
             {{ with .sites }}
               <nav class="pf-web-tiles" aria-label="{{ $item.name }}">
                 {{ range $n, $s := . }}
-                  <a class="pf-web-tile{{ if eq $n 0 }} is-on{{ end }}" href="{{ .url }}" aria-label="{{ .name }}"><img src="{{ partial "wordmark.html" (dict "slug" .slug "unit" 88 "base" 15 "rows" 23 "edge" .6) }}" alt=""></a>
+                  <a class="pf-web-tile{{ if eq $n 0 }} is-on{{ end }}" href="{{ .url }}" aria-label="{{ .name }}"><img src="{{ partial "wordmark.html" (dict "slug" .slug "unit" 88 "base" 15 "rows" 23 "fit" (cond (lt $n 3) 93 126)) }}" alt=""></a>
                 {{ end }}
               </nav>
               <p class="pf-links pf-web-at">{{ range $n, $s := . }}<a href="{{ .url }}"{{ if ne $n 0 }} hidden{{ end }}>{{ .name }}</a>{{ end }}</p>
