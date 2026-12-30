@@ -264,7 +264,8 @@ sections:
     items:
 
       - name: killertools.net
-        wordmark: killertools-brand-dark.svg
+        # A picture, because its paint has eight colors. The letters stand on row 265 of 398, as in the app names
+        wordmark: killertools-name.png
         # The app icon beside the wordmark, from killer-tools-site public/app-icon-512.png
         icon: killertools.png
         wm_trim: 24
