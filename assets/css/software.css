@@ -673,15 +673,12 @@
 .pf-ps-screen {
   flex: 1 1 auto;
   /* FIXED height: the scrollback holds a varying number of wrapped lines, so
-     an auto height resized the window on every printed entry. Locked, with
-     justify-content:flex-end + overflow:hidden, older lines clip off the top
-     like a real console instead of growing the frame. */
+     an auto height resized the window on every printed entry. The text starts
+     at the top, and software.js takes out the oldest entries, whole, when the
+     next one has no room. */
   height: 360px;
   padding: 4px 14px 12px;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
 }
 
 .pf-ps-screen p {

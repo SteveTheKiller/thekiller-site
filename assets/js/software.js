@@ -342,7 +342,8 @@
   /* ---- PowerShell terminal showcase ----
      Types each script name at a prompt and prints its title + description,
      both taken verbatim from the killer-scripts repo (via the page's JSON
-     island). Appends like a real session, keeps a short scrollback. */
+     island). Appends like a real session and keeps as many whole entries as
+     the window has room for. */
   var psScreen = document.querySelector('.js-ps-screen');
   var psData = [];
   try {
@@ -364,14 +365,29 @@
   /* Every line is painted in ITS OWN script's color and keeps it in the
      scrollback, so a window holding DEFEND, FACTS and AMORT shows cyan, green
      and amber together - the terminal reads like the scripts actually do. */
-  function psLine(cls, text, hex) {
+  function psEntry() {
+    var entry = document.createElement('div');
+    psScreen.appendChild(entry);
+    return entry;
+  }
+
+  /* The oldest entries leave, each one whole, until the rest fit. The newest always stays. */
+  function psFit() {
+    if (!psScreen.clientHeight) { return; }     // its tab is hidden, so nothing has a height
+    var end = psScreen.getBoundingClientRect().bottom;
+    while (psScreen.children.length > 1 && psScreen.lastChild.getBoundingClientRect().bottom > end) {
+      psScreen.removeChild(psScreen.firstChild);
+    }
+  }
+
+  function psLine(entry, cls, text, hex) {
     var p = document.createElement('p');
     p.className = cls;
     // The last three words stay together, as in layouts/partials/tail.html
     p.textContent = text.replace(/\S+ \S+ \S+$/, function (end) { return end.replace(/ /g, '\u00a0').replace(/-/g, '-\u2060'); });
     if (hex) { p.style.color = hex; }
-    psScreen.appendChild(p);
-    while (psScreen.children.length > 9) { psScreen.removeChild(psScreen.firstChild); }
+    entry.appendChild(p);
+    psFit();
     return p;
   }
 
@@ -383,7 +399,7 @@
        so the window filled with partial duplicates of the same script. */
     if (psScreen) {
       [].slice.call(psScreen.querySelectorAll('.pf-ps-live')).forEach(function (el) {
-        el.remove();
+        el.parentNode.remove();
       });
     }
   }
@@ -415,7 +431,7 @@
      DASH cycling through the script's four console colors (BorderCol, ArtCol,
      AccentCol, DimCol) and each SPACE left in the dim color. Rebuilt here
      character for character. */
-  function psRule(cols) {
+  function psRule(entry, cols) {
     var wrap = document.createElement('p');
     wrap.className = 'pf-ps-rule';
     var dim = PS_ACCENTS[cols[3]] || PS_ACCENTS.darkgray;
@@ -435,8 +451,7 @@
       }
       wrap.appendChild(span);
     }
-    psScreen.appendChild(wrap);
-    while (psScreen.children.length > 11) { psScreen.removeChild(psScreen.firstChild); }
+    entry.appendChild(wrap);
     return wrap;
   }
 
@@ -469,16 +484,17 @@
        never be consistent: most of the scripts use Yellow, so only a few would
        ever look different. The per-script identity lives in the RULE instead,
        where they all differ because the four-color cycle differs. */
+    var entry = psEntry();
     if (reduce) {
-      psLine('pf-ps-cmd', 'PS> ' + s.name);
-      if (s.rule) { psRule(s.rule); }
-      psLine('pf-ps-out pf-ps-title', s.title);
-      psLine('pf-ps-out', s.desc);
+      psLine(entry, 'pf-ps-cmd', 'PS> ' + s.name);
+      if (s.rule) { psRule(entry, s.rule); }
+      psLine(entry, 'pf-ps-out pf-ps-title', s.title);
+      psLine(entry, 'pf-ps-out', s.desc);
       psShown = i;
       return;
     }
 
-    var cmd = psLine('pf-ps-cmd pf-ps-live', 'PS> ');
+    var cmd = psLine(entry, 'pf-ps-cmd pf-ps-live', 'PS> ');
     var c = 0;
     function typeCh() {
       if (c < s.name.length) {
@@ -488,9 +504,9 @@
         psTimers.push(setTimeout(function () {
           cmd.classList.remove('pf-ps-live');   // not before, or an interruption leaves a name with nothing under it
           psShown = i;
-          if (s.rule) { psRule(s.rule); }
-          psLine('pf-ps-out pf-ps-title', s.title);
-          psLine('pf-ps-out', s.desc);
+          if (s.rule) { psRule(entry, s.rule); }
+          psLine(entry, 'pf-ps-out pf-ps-title', s.title);
+          psLine(entry, 'pf-ps-out', s.desc);
           if (advance && !psManual) {
             psIdx = (i + 1) % psData.length;
             psTimers.push(setTimeout(function () { psShow(psIdx, true); }, 2600));
@@ -513,6 +529,11 @@
 
   /* Reading is reading: hold the tour while the pointer rests on the bench */
   if (psScreen) {
+    /* A narrower window or the real font wraps the lines differently, and an entry printed while the tab was hidden
+       had no height yet */
+    new ResizeObserver(psFit).observe(psScreen);
+    if (document.fonts) { document.fonts.ready.then(psFit); }
+
     var psBox = psScreen.closest('.pf-ps-bench') || psScreen.closest('.pf-ps-demo');
     psBox.addEventListener('mouseenter', function () { if (!psManual) { psStop(); } });   // a chosen script types to its end
     psBox.addEventListener('mouseleave', function () {
