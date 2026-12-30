@@ -9,8 +9,7 @@ static/img/paper-torn.webp   the ragged edge with its shadow, a frame around not
 static/img/paper-grain.webp  the black of the paper, a tile that fills the frame.
 static/img/paper-scrap.webp  the same edge with a smaller tear, for the labels in the footer.
 static/img/paper-scrap-red.webp  the same scrap in red, for the coffee label under the mouse.
-static/img/paper-scrap-bone.webp the same scrap in white, behind the script and the app site on show.
-static/img/paper-scrap-on.webp   the same scrap with a wider light edge, for the app on show.
+static/img/paper-scrap-on.webp   the same scrap with a wider light edge, for the app, script and site on show.
 
 Twice the size it is shown at, for sharp screens. Run by hand after a change here. Needs numpy and Pillow.
 """
@@ -30,7 +29,7 @@ SHEET = dict(shadow=20, band=24, side=560, blur=5, drop=4,
              tear=(3.2, (9, 1.3), (31, 1.3), (97, .9), (283, .45)), core=(2.1, (7, 1.3), (23, 1.5), (83, 1.0), (307, .5)))
 SCRAP = dict(shadow=12, band=10, side=240, blur=3, drop=2,
              tear=(1.9, (5, .7), (19, .8), (53, .6), (140, .3)), core=(1.7, (5, .7), (15, .9), (47, .7), (130, .3)))
-GROW = 6                     # the app on show: this much more of the lighter strip, all of it outward. paper.css has the same number
+GROW = 6                     # the one on show: this much more of the lighter strip, all of it outward. paper.css has the same number
 
 
 def ragged(period: int, waves: tuple[tuple[int, float], ...]) -> np.ndarray:
@@ -97,9 +96,7 @@ if __name__ == "__main__":
     random.bit_generator.state = before      # the same tear again
     frame(SCRAP, (232, 80, 95), (250, 205, 205)).save(OUT / "paper-scrap-red.webp", quality=82, alpha_quality=90, method=6)
     random.bit_generator.state = before
-    frame(SCRAP, (237, 232, 223), (255, 253, 248)).save(OUT / "paper-scrap-bone.webp", quality=82, alpha_quality=90, method=6)
-    random.bit_generator.state = before
     frame(SCRAP, grow=GROW).save(OUT / "paper-scrap-on.webp", quality=82, alpha_quality=90, method=6)
-    for name in ("paper-torn.webp", "paper-grain.webp", "paper-scrap.webp", "paper-scrap-red.webp", "paper-scrap-bone.webp", "paper-scrap-on.webp"):
+    for name in ("paper-torn.webp", "paper-grain.webp", "paper-scrap.webp", "paper-scrap-red.webp", "paper-scrap-on.webp"):
         with Image.open(OUT / name) as picture:
             print(name, picture.size, f"{(OUT / name).stat().st_size / 1024:.0f} KB")
