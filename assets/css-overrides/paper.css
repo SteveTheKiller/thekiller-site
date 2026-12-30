@@ -6,7 +6,6 @@
   --red: #E8505F; --magenta: #D663B4; --blue: #7384E6; --orange: #EE7B22; --teal: #2BAAA5; --yellow: #EED500; --green: #8FB04A;
   --background: var(--ground); --foreground: var(--bone); --accent: var(--bone);
   --tape: linear-gradient(rgba(228, 220, 189, .86) 50%, rgba(214, 204, 166, .82) 50%);
-  --scrap: #161616 url("/img/paper-grain.webp") 0 0; --scrap-lit: brightness(1.45);   /* the charcoal of the scraps to click and of the address on a site's picture */
   --u: 1.42px;   /* one pixel of the name's drawing */
 }
 /* Sharp letters: a browser draws anything with both a shadow filter and a tilt as a flat picture and then turns the picture, which blurs it.
@@ -194,7 +193,7 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .footer .footer__inner::before, .coffee-pill::before, .coffee-pill::after, .pf-dot::before,
 .pf-ps-pick::before, .pf-web-tile::before, .pf-flow-mod::before, .pf-ps-term::before, .pf-web-card::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   zoom: calc(1 / var(--shrink)); border: 1px solid transparent; border-image: url("/img/paper-scrap.webp") 44 / calc(22px * var(--shrink)) / calc(12px * var(--shrink)) round;
-  padding: calc(5px * var(--shrink) - 1px); background: var(--scrap) / calc(256px * var(--shrink)); background-clip: content-box; }
+  padding: calc(5px * var(--shrink) - 1px); background: #161616 url("/img/paper-grain.webp") 0 0 / calc(256px * var(--shrink)); background-clip: content-box; }
 .footer .footer__inner::before { transform: scaleX(-1); }   /* so the two don't have the same tear */
 .coffee-pill::after { border-image-source: url("/img/paper-scrap-red.webp"); background-color: var(--red); background-image: none; opacity: 0; transition: opacity .15s ease; }
 .coffee-pill:hover, .coffee-pill:focus-visible { background: none; box-shadow: none; color: var(--ink); }
@@ -206,7 +205,7 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
    lie on taped scraps, the scripts and the site tiles are scraps to click ---- */
 .pf-ps-pick, .pf-web-tile { isolation: isolate; border: 0; border-radius: 0; background: none; color: var(--bone); transition: transform .15s ease; }
 .pf-ps-pick { position: relative; height: calc(34px / var(--shrink)); padding: 0; text-align: center; }
-.pf-ps-pick::before, .pf-web-tile::before { filter: var(--scrap-lit); transition: filter .15s ease; }
+.pf-ps-pick::before, .pf-web-tile::before { filter: brightness(1.45); transition: filter .15s ease; }
 .pf-ps-pick:nth-child(4n + 2)::before, .pf-web-tile:nth-child(even)::before { transform: scaleX(-1); }
 .pf-ps-pick:nth-child(4n + 3)::before { transform: scaleY(-1); }
 .pf-ps-pick:nth-child(4n)::before { transform: scale(-1); }
@@ -263,16 +262,6 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .pf-web-tile { position: relative; grid-column: span 4; height: calc(32px / var(--shrink)); display: grid; place-items: center; }
 .pf-web-tile:nth-child(n + 4) { grid-column: span 6; }
 .pf-web-tile img { height: calc(23px / var(--shrink)) !important; width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; }
-/* The address lies on the picture as a label of the tiles' charcoal paper, on a bone one that shows as a thin edge and keeps it apart from
-   a dark site. Around the paper is enough empty link for a finger. The rest of the picture still opens it full size */
-.pf-web-at { position: absolute; z-index: 3; left: 0; bottom: 0; margin: 0 !important; }
-.content .pf-web-at a { position: relative; isolation: isolate; display: block; margin: 0; padding: 12px 28px; color: var(--bone) !important; font-size: calc(15px / var(--shrink)); line-height: calc(30px / var(--shrink)); white-space: nowrap; text-decoration: none; }
-.pf-web-at a::before, .pf-web-at a::after { content: ""; position: absolute; inset: 12px; z-index: -1; background: var(--bone); rotate: -.7deg; clip-path: polygon(0 5%, 100% 0, calc(100% - 6px) 100%, 6px 95%); }
-.pf-web-at a::after { inset: 13.5px 14px; background: var(--scrap) / 256px; filter: var(--scrap-lit); transition: filter .15s ease; }
-.pf-web-at a:hover::after { filter: brightness(3.8); }
-.pf-web-at a:focus-visible { outline-offset: -10px; }
-.pf-web-at a:focus-visible::before { inset: 4px; background: var(--ink); rotate: none; clip-path: none; }   /* black behind the ring */
-.content .pf-web-at a[hidden] { display: none; }
 
 @media (max-width: 900px) {
   .pf-stage { grid-template-columns: minmax(0, 1fr); }

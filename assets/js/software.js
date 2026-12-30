@@ -568,13 +568,12 @@
 
   // ---- Web family ---------------------------------------------------------
 
-  /* The app sites: the picture and the address follow the tile under the pointer or the keyboard. A finger has no
+  /* The app sites: the picture follows the tile under the pointer or the keyboard. A finger has no
      pointer to rest, so its first tap shows the site and the second opens it. */
   [].slice.call(pf.querySelectorAll('.pf-web-tiles')).forEach(function (nav) {
     var card = nav.closest('.pf-web-card');
     var tiles = [].slice.call(nav.children);
     var pics = [].slice.call(card.querySelectorAll('.pf-shot'));
-    var names = [].slice.call(card.querySelectorAll('.pf-web-at a'));
     var at = 0;
     function show(n) {
       if (n === at) { return; }
@@ -582,7 +581,7 @@
       pics[at].classList.remove('is-on');
       pics[n].classList.add('is-on');
       trade(pics[at], pics[n], n > at ? 1 : -1);
-      tiles.forEach(function (t, i) { t.classList.toggle('is-on', i === n); names[i].hidden = i !== n; });
+      tiles.forEach(function (t, i) { t.classList.toggle('is-on', i === n); });
       at = n;
     }
     tiles.forEach(function (t, n) {
