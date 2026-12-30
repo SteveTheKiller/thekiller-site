@@ -22,7 +22,6 @@
   display: flex;
   flex-direction: column;
   border: 1px solid var(--pf-edge);
-  border-radius: 12px;
   padding: 8px;
   background:
     linear-gradient(180deg,
@@ -38,7 +37,6 @@
 .pf-screen {
   position: relative;
   overflow: hidden;
-  border-radius: 8px;
   background: #050505;
   /* Stacked layout. Tall enough that the SHOT dominates: the details block is
      content-sized (~300px), so a shorter tube left the screenshot smaller than
@@ -496,7 +494,6 @@
 
 .pf-flow-mod {
   border: 1px solid var(--pf-edge);
-  border-radius: 8px;
   background: #050505;
   /* Horizontal padding trimmed so the nowrap install command fits one row */
   padding: 14px 10px;
@@ -523,7 +520,6 @@
 .pf-flow-install {
   display: block;
   border: 1px solid var(--pf-edge);
-  border-radius: 5px;
   padding: 5px 6px;
   /* Tracks the CARD width (cqi), so between full desktop and the 640px stack
      point the one-line command shrinks with its card instead of clipping at
@@ -574,7 +570,6 @@
   text-align: left;
   background: transparent;
   border: 1px solid var(--pf-edge);
-  border-radius: 5px;
   padding: 5px 10px;
   font: inherit;
   font-size: 0.8em;
@@ -608,7 +603,6 @@
 
 .pf-ps-caplinks a {
   border: 1px solid color-mix(in srgb, var(--ps-accent) 35%, transparent);
-  border-radius: 4px;
   padding: 1px 8px;
   text-decoration: none;
   transition: border-color 0.2s ease, background 0.2s ease;
@@ -731,7 +725,6 @@
 .pf-ps-term {
   --ps-accent: var(--accent);
   border: 1px solid color-mix(in srgb, var(--ps-accent) 30%, transparent);
-  border-radius: 8px;
   background: #050505;
   padding: 0 0 14px;
   overflow: hidden;

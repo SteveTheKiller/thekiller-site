@@ -61,7 +61,7 @@ body:not(.photos) .content::after { content: ""; position: absolute; top: -16px;
 .header .logo .s2 { font-size: calc(22 * var(--u)); padding: calc(8 * var(--u)) calc(10 * var(--u)) calc(4 * var(--u)); }
 .header .logo .s3 { font-size: calc(26 * var(--u)); padding: calc(8 * var(--u)) calc(14 * var(--u)); }
 .header .logo .taped, .header .logo .taped:hover, .header .logo .smi-scrap, .taped-nav-item:hover { filter: none; }
-.header .logo .taped::after, .taped-nav-item:hover::after { content: ""; position: absolute; inset: 6px 5% 5px; z-index: -1; border-radius: 4px; box-shadow: 0 6px 12px 2px rgba(0, 0, 0, .6); }
+.header .logo .taped::after, .taped-nav-item:hover::after { content: ""; position: absolute; inset: 6px 5% 5px; z-index: -1; box-shadow: 0 6px 12px 2px rgba(0, 0, 0, .6); }
 .header .logo .logo-words { flex-wrap: nowrap; }
 .header .logo .w-s2 { transform: rotate(6deg) translate(calc(-8 * var(--u)), calc(-4 * var(--u))); z-index: 3; }
 .header .logo .w-s3 { transform: rotate(-4deg) translate(calc(-15 * var(--u)), calc(7 * var(--u))); }
@@ -120,6 +120,8 @@ body.blog .content .post-meta { opacity: .92; }
 body.blog .content .post-tags a { border-bottom: 0; }
 body.blog .content :not(pre) > code { background: rgba(255, 255, 255, .1); color: var(--bone); border: 0; }
 body.blog .content blockquote { border-left-color: var(--red); background: rgba(255, 255, 255, .07); }
+/* No round corners on this site, and the theme rounds the keyboard keys */
+kbd { border-radius: 0; }
 body.blog .content table th { background: rgba(0, 0, 0, .3); }
 body.blog .content table tr:nth-child(odd) td { background: rgba(255, 255, 255, .05); }
 body.blog .content table tr:nth-child(even) td { background: rgba(255, 255, 255, .08); }

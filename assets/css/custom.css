@@ -332,7 +332,6 @@ body.blog .content :not(pre) > code {
   background: rgba(74, 14, 18, 0.55);
   color: #d9c96f;
   padding: 1px 6px;
-  border-radius: 3px;
   border: 1px solid rgba(217, 201, 111, 0.25);
   font-size: 0.92em;
 }
@@ -344,7 +343,6 @@ body.blog .content blockquote {
   padding: 10px 16px;
   margin: 1em 0;
   color: #EDE6D3;
-  border-radius: 0 4px 4px 0;
 }
 
 /* Table - green header row, alternating row wash, colored borders */
@@ -411,7 +409,6 @@ body.blog .content .tags a:hover {
 .footer .footer__inner {
   background: rgba(10, 10, 10, 0.45);
   padding: 6px 14px;
-  border-radius: 20px;
   border: 1px solid rgba(232, 223, 200, 0.18);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.06);
 }
@@ -524,7 +521,6 @@ body.home .index-content .social-links a { color: #EDE8DF; }
   text-decoration: none;
   background: #3a3a3a;
   border: 1px solid #555555;
-  border-radius: 6px;
   box-shadow: 0 5px 16px rgba(0, 0, 0, 0.6); /* App.xaml PaneShadow: BlurRadius 16, ShadowDepth 5, PaneShadowOpacity 0.6 */
 }
 .coffee-pill svg { width: 18px; height: 18px; flex: none; }
