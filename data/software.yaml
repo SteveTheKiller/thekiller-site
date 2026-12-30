@@ -431,7 +431,7 @@ sections:
         title: "Outlook Repair & Configuration Assistant"
         desc: "Resets New and Classic Outlook for one or all user profiles, keeping OST files as backups."
       - name: PEEK
-        rule: [blue, yellow, cyan, gray]
+        rule: [yellow, blue, magenta, cyan, gray]
         accent: cyan
         term: cyan
         title: "Patch & Event Examination Kit"
