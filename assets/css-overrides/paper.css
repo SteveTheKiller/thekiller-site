@@ -290,4 +290,9 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
   .pf-web-card, .pf-web-card:nth-child(even) { grid-template: "pic" auto "text" auto "built" auto / minmax(0, 1fr); padding: 26px 18px 20px; }
   .pf-web-tile { height: 44px; }
 }
-@media (max-width: 379px) { .pf-web-tile img { height: calc(20px / var(--shrink)) !important; } }   /* or the longest name runs over its tile's edge */
+/* On a phone the two longest names, KillerShell and KillerNotes, are a little smaller, so they stay clear of the torn edge */
+@media (max-width: 420px) { .pf-web-tile:is(:nth-child(2), :nth-child(3)) img { height: calc(20px / var(--shrink)) !important; } }
+@media (max-width: 379px) {
+  .pf-web-tile img { height: calc(20px / var(--shrink)) !important; }
+  .pf-web-tile:is(:nth-child(2), :nth-child(3)) img { height: calc(18px / var(--shrink)) !important; }
+}
