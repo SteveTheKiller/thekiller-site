@@ -287,7 +287,7 @@ sections:
           contribution: >-
             then expanded with my own Windows, networking, and domain tools.
         stats:
-          - 28 languages
+          - 30 languages
           - 13 themes
         tech:   # icon: assets/images/software/icon-<icon>.svg
           - { name: Vue 3, icon: vue, url: "https://vuejs.org" }
