@@ -12,8 +12,9 @@ sections:
     label: Apps
     blurb: >-
       Eight free apps, all of them GPLv3. Every one runs on Windows. KillerPDF,
-      KillerNotes, KillerScan, The Killendar, KillerShot, and KillerMCP also run
-      on Linux, and KillerPDF, KillerNotes, and The Killendar run on Android.
+      KillerNotes, KillerScan, The Killendar, KillerShot, KillerBench, and
+      KillerMCP also run on Linux, and KillerPDF, KillerNotes, and The Killendar
+      run on Android.
     # wm_trim: px of empty space under each wordmark's ink at 96px tall,
     # measured from the art. Remeasure when the wordmarks are regenerated.
     items:
@@ -198,7 +199,7 @@ sections:
       - name: KillerBench
         slug: killerbench
         wm_trim: 21
-        tagline: Free Diagnosis and Repair Workbench for Windows
+        tagline: Free Diagnosis and Repair Workbench for Windows and Linux
         version: 1.2.1
         released: 2026-12-19
         url: https://killerbench.net
@@ -207,9 +208,9 @@ sections:
         stack: [C#, WPF, .NET 10, KillerBench.Engine]
         built: [csharp, net10, gimp, gplv3]
         blurb: >-
-          Diagnostic and repair workbench for Windows. It finds the cause of
-          computer problems, shows the evidence behind every result, makes only
-          the repairs you approve, and verifies that they worked.
+          Diagnostic and repair workbench for Windows and Linux. It finds the
+          cause of computer problems, shows the evidence behind every result,
+          makes only the repairs you approve, and verifies that they worked.
         features:
           - Full scan that changes nothing
           - Windows Update repairs
