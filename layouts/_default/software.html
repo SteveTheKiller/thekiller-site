@@ -232,7 +232,7 @@
   {{/* ─────────────── Family: Web ───────────────
        Three paper cards, one under the other, with nothing hidden and nothing to pick. Each has a picture on one side and
        the text on the other, and the sides change from card to card. The app websites share one card: a tile per site, and
-       the picture follows the tile. The pictures are static/img/site-*.webp, 1200 by 750. */}}
+       the picture and the address on it follow the tile. The pictures are static/img/site-*.webp, 1200 by 750. */}}
   <div class="pf-fam" data-fam="web" hidden>
     <section class="pf-web">
       {{ range $item := $webSec.items }}
@@ -241,6 +241,7 @@
             <div class="pf-shots">
               {{ with .shot }}<img class="pf-shot is-on" src="/img/site-{{ . }}.webp" alt="{{ $item.name }}" loading="lazy" decoding="async">{{ end }}
               {{ range $n, $s := .sites }}<img class="pf-shot{{ if eq $n 0 }} is-on{{ end }}" src="/img/site-{{ .slug }}.webp" alt="{{ .name }}" loading="lazy" decoding="async">{{ end }}
+              {{ with .sites }}<p class="pf-web-at">{{ range $n, $s := . }}<a href="{{ .url }}"{{ if ne $n 0 }} hidden{{ end }}>{{ .name }}</a>{{ end }}</p>{{ end }}
             </div>
             {{ with .sites }}
               <nav class="pf-web-tiles" aria-label="{{ $item.name }}">
@@ -248,7 +249,6 @@
                   <a class="pf-web-tile{{ if eq $n 0 }} is-on{{ end }}" href="{{ .url }}" aria-label="{{ .name }}"><img src="{{ partial "wordmark.html" (dict "slug" .slug "unit" 88 "base" 15 "rows" 23 "fit" (cond (lt $n 3) 93 126)) }}" alt=""></a>
                 {{ end }}
               </nav>
-              <p class="pf-links pf-web-at">{{ range $n, $s := . }}<a href="{{ .url }}"{{ if ne $n 0 }} hidden{{ end }}>{{ .name }}</a>{{ end }}</p>
             {{ end }}
           </div>
           <div class="pf-web-text">

@@ -262,9 +262,15 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .pf-web-tile { position: relative; grid-column: span 4; height: calc(32px / var(--shrink)); display: grid; place-items: center; }
 .pf-web-tile:nth-child(n + 4) { grid-column: span 6; }
 .pf-web-tile img { height: calc(23px / var(--shrink)) !important; width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; }
-.pf-web-at { text-align: center; }
-.pf-web-at a { margin: 0; }
-.pf-web-at a[hidden] { display: none; }
+/* The address lies on the picture as a paper label, so it reads on a light site and on a dark one. Around the paper is
+   enough empty link for a finger. The rest of the picture still opens it full size */
+.pf-web-at { position: absolute; z-index: 3; left: 0; bottom: 0; margin: 0 !important; }
+.content .pf-web-at a { position: relative; isolation: isolate; display: block; margin: 12px; padding: 0 16px; color: var(--ink) !important; font-size: calc(15px / var(--shrink)); line-height: calc(30px / var(--shrink)); white-space: nowrap; text-decoration: none; }
+.pf-web-at a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--bone); rotate: -.7deg; clip-path: polygon(0 5%, 100% 0, calc(100% - 6px) 100%, 6px 95%); transition: background-color .15s ease; }
+.pf-web-at a:hover::before { background: #fff; }
+.pf-web-at a::after { content: ""; position: absolute; inset: -12px; }
+.pf-web-at a:focus-visible { outline-offset: 2px; box-shadow: 0 0 0 8px var(--ink); }
+.content .pf-web-at a[hidden] { display: none; }
 
 @media (max-width: 900px) {
   .pf-stage { grid-template-columns: minmax(0, 1fr); }
