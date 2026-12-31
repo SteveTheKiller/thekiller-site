@@ -438,15 +438,16 @@
 
 .pf-web-card h3 .pf-web-wm {
   width: var(--w) !important;
-  margin: 0 !important;
+  margin: 0 0 calc(var(--w) * -.0323) !important;   /* the drip under the paint doesn't count when the name is centered */
 }
 
-/* The picture has an empty edge, so the left margin puts the icon itself in line with the text under it */
+/* The picture has an empty edge, so the left margin puts the icon itself in line with the text under it. The right one
+   lays the icon over the name by 12 percent of the name's width */
 .pf-web-card h3 .pf-web-icon {
   position: relative;
   z-index: 1;
   width: calc(var(--w) * .511) !important;
-  margin: 0 calc(var(--w) * -.113) 0 calc(var(--w) * -.018) !important;
+  margin: 0 calc(var(--w) * -.153) 0 calc(var(--w) * -.018) !important;
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55));
 }
 
