@@ -146,11 +146,15 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 /* Three equal pieces from the text's left edge to the app list's right edge. The paper is torn, the row is level */
 .pf-langbar { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; border: 0 !important; margin: 0 0 22px !important; padding: 0 !important; }
 .pf-lang { position: relative; isolation: isolate; width: auto !important; height: 44px; border: 0 !important; padding: 0 !important; opacity: 1 !important; color: var(--ink) !important; background: none !important; box-shadow: none !important; --paper: var(--orange); --cut: polygon(0 5%, 22% 0, 48% 4%, 74% 0, 100% 3%, 99.2% 48%, 100% 97%, 71% 100%, 46% 96%, 20% 100%, .6% 96%, 1% 52%); }
-.pf-lang::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--paper); clip-path: var(--cut); }
+/* Raised, like a button in my apps: the paper behind is white at the top and the left and black at the bottom and the right, and the same
+   cut lies on it one real pixel smaller. The torn scraps have the same light in their pictures */
+.pf-lang::before, .pf-lang::after { content: ""; display: block; position: absolute; inset: 0; z-index: -1; width: auto; height: auto; background: var(--paper); clip-path: var(--cut); }
+.pf-lang::before { --light: linear-gradient(rgba(255, 255, 255, .7) 0 0); --dark: linear-gradient(rgba(0, 0, 0, .4) 0 0);
+  background: var(--light) 0 0 / calc(100% - 4px) 50% no-repeat, var(--light) 0 100% / 4px 50% no-repeat, var(--dark) 100% 0 / 4px 50% no-repeat, var(--dark) 100% 100% / calc(100% - 4px) 50% no-repeat, var(--paper); }
+.pf-lang::after { inset: calc(1px / var(--shrink)); }
 .pf-lang:nth-child(2) { --paper: var(--teal); --cut: polygon(.8% 0, 30% 4%, 58% 0, 81% 5%, 99.4% 0, 100% 40%, 99% 100%, 77% 95%, 52% 100%, 27% 96%, 0 100%, .9% 61%); }
 .pf-lang:nth-child(3) { --paper: var(--yellow); --cut: polygon(0 3%, 26% 0, 53% 5%, 79% 1%, 100% 0, 99.2% 57%, 100% 100%, 69% 96%, 41% 100%, 17% 95%, 0 98%, .9% 44%); }
 .pf-lang[aria-pressed="true"] { --paper: var(--bone); }
-.pf-lang::after { display: none !important; }
 .pf-lang img { filter: brightness(0) !important; border: 0 !important; opacity: 1 !important; }
 .pf-lang span { color: var(--ink) !important; opacity: 1 !important; }
 .pf-stage { grid-template-columns: minmax(0, 1fr) calc(212px / var(--shrink)); gap: 20px; }
@@ -158,14 +162,15 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 /* Each app is a scrap of the footer's paper, a little lighter so it stands off the sheet. The rows turn the same tear four ways */
 .pf-dot { position: relative; isolation: isolate; height: calc(42px / var(--shrink)); padding: 0 0 0 calc(9px / var(--shrink)) !important; border: 0 !important; opacity: 1 !important; display: flex !important; align-items: center; justify-content: flex-start; gap: calc(7px / var(--shrink)); background: none !important; }
 .pf-dot::before { filter: brightness(1.45); }
-.pf-dot:nth-child(4n + 2)::before { transform: scaleX(-1); }
-.pf-dot:nth-child(4n + 3)::before { transform: scaleY(-1); }
-.pf-dot:nth-child(4n)::before { transform: scale(-1); }
+/* A scrap that is turned over has its own picture, or its light would come from the wrong side */
+.pf-dot:nth-child(4n + 2)::before { transform: scaleX(-1); --scrap: url("/img/paper-scrap-x.webp"); }
+.pf-dot:nth-child(4n + 3)::before { transform: scaleY(-1); --scrap: url("/img/paper-scrap-y.webp"); }
+.pf-dot:nth-child(4n)::before { transform: scale(-1); --scrap: url("/img/paper-scrap-xy.webp"); }
 /* Everything that can be clicked here lifts like the coffee label in the footer, and its paper goes lighter */
 .pf-dot, .pf-lang { transition: transform .15s ease; }
-.pf-dot::before, .pf-lang::before { transition: filter .15s ease; }
+.pf-dot::before, .pf-lang::before, .pf-lang::after { transition: filter .15s ease; }
 .pf-dot:hover::before, .pf-dot:focus-visible::before { filter: brightness(2.6); }
-.pf-lang:hover::before, .pf-lang:focus-visible::before { filter: brightness(1.14); }
+.pf-lang:hover::before, .pf-lang:focus-visible::before, .pf-lang:hover::after, .pf-lang:focus-visible::after { filter: brightness(1.14); }
 .pf-dot:hover, .pf-dot:focus-visible, .pf-lang:hover, .pf-lang:focus-visible { transform: translateY(-2px); }
 .pf-dot:active, .pf-lang:active { transform: none; }
 .pf-dot img { display: block; width: auto !important; max-width: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; }
@@ -194,9 +199,9 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .footer .footer__inner, .coffee-pill { position: relative; isolation: isolate; background: none; border: 0; border-radius: 0; box-shadow: none; color: var(--bone); padding: 10px 20px; }
 .footer .footer__inner::before, .coffee-pill::before, .coffee-pill::after, .pf-dot::before,
 .pf-ps-pick::before, .pf-web-tile::before, .pf-flow-mod::before, .pf-ps-term::before, .pf-web-card::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  zoom: calc(1 / var(--shrink)); border: 1px solid transparent; border-image: url("/img/paper-scrap.webp") 44 / calc(22px * var(--shrink)) / calc(12px * var(--shrink)) round;
+  zoom: calc(1 / var(--shrink)); border: 1px solid transparent; border-image: var(--scrap, url("/img/paper-scrap.webp")) 44 / calc(22px * var(--shrink)) / calc(12px * var(--shrink)) round;
   padding: calc(5px * var(--shrink) - 1px); background: #161616 url("/img/paper-grain.webp") 0 0 / calc(256px * var(--shrink)); background-clip: content-box; }
-.footer .footer__inner::before { transform: scaleX(-1); }   /* so the two don't have the same tear */
+.footer .footer__inner::before { transform: scaleX(-1); --scrap: url("/img/paper-scrap-x.webp"); }   /* so the two don't have the same tear */
 .coffee-pill::after { border-image-source: url("/img/paper-scrap-red.webp"); background-color: var(--red); background-image: none; opacity: 0; transition: opacity .15s ease; }
 .coffee-pill:hover, .coffee-pill:focus-visible { background: none; box-shadow: none; color: var(--ink); }
 .coffee-pill:hover::after, .coffee-pill:focus-visible::after { opacity: 1; }
@@ -208,9 +213,9 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .pf-ps-pick, .pf-web-tile { isolation: isolate; border: 0; border-radius: 0; background: none; color: var(--bone); transition: transform .15s ease; }
 .pf-ps-pick { position: relative; height: calc(34px / var(--shrink)); padding: 0; text-align: center; }
 .pf-ps-pick::before, .pf-web-tile::before { filter: brightness(1.45); transition: filter .15s ease; }
-.pf-ps-pick:nth-child(4n + 2)::before, .pf-web-tile:nth-child(even)::before { transform: scaleX(-1); }
-.pf-ps-pick:nth-child(4n + 3)::before { transform: scaleY(-1); }
-.pf-ps-pick:nth-child(4n)::before { transform: scale(-1); }
+.pf-ps-pick:nth-child(4n + 2)::before, .pf-web-tile:nth-child(even)::before { transform: scaleX(-1); --scrap: url("/img/paper-scrap-x.webp"); }
+.pf-ps-pick:nth-child(4n + 3)::before { transform: scaleY(-1); --scrap: url("/img/paper-scrap-y.webp"); }
+.pf-ps-pick:nth-child(4n)::before { transform: scale(-1); --scrap: url("/img/paper-scrap-xy.webp"); }
 .pf-ps-pick:hover::before, .pf-ps-pick:focus-visible::before, .pf-web-tile:hover::before, .pf-web-tile:focus-visible::before { filter: brightness(2.6); }
 .pf-ps-pick:hover, .pf-ps-pick:focus-visible, .pf-web-tile:hover, .pf-web-tile:focus-visible { transform: translateY(-2px); }
 .pf-ps-pick:active, .pf-web-tile:active { transform: none; }
@@ -230,8 +235,8 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .pf-web-card { padding: 26px 24px 20px; }
 .pf-ps-term { overflow: visible; padding: 8px 0 14px; }
 .pf-flow-mod::before, .pf-web-card::before, .pf-ps-term::before { filter: brightness(1.45); }
-.pf-flow-mod:nth-child(2)::before, .pf-web-card:nth-child(2)::before { transform: scaleX(-1); }
-.pf-ps-term::before { transform: scale(-1); }
+.pf-flow-mod:nth-child(2)::before, .pf-web-card:nth-child(2)::before { transform: scaleX(-1); --scrap: url("/img/paper-scrap-x.webp"); }
+.pf-ps-term::before { transform: scale(-1); --scrap: url("/img/paper-scrap-xy.webp"); }
 .pf-flow-mod::after, .pf-web-card::after, .pf-ps-term::after { content: ""; position: absolute; left: calc(50% - 42px); top: -11px; width: 84px; height: 21px; background: var(--tape); rotate: -3deg; pointer-events: none; }
 .pf-flow-mod:nth-child(2)::after, .pf-web-card:nth-child(2)::after { rotate: 4deg; left: calc(50% - 60px); }
 .pf-ps-term::after { rotate: 2deg; left: calc(50% - 20px); }
