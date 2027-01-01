@@ -18,8 +18,8 @@
       "killershot" 2333 "killerbench" 2340 "killermcp" 2325 -}}
 {{- if .whole -}}
   {{- $file = printf "assets/images/software/%s-whole.svg" .slug -}}
-  {{- $line = dict "killerpdf" 2517 "killerscan" 2516 "killernotes" 2516 "killershell" 2517 "killendar" 2516
-        "killershot" 2492 "killerbench" 2350 "killermcp" 2516 -}}
+  {{- $line = dict "killerpdf" 2515 "killerscan" 2515 "killernotes" 2516 "killershell" 2515 "killendar" 2515
+        "killershot" 2484 "killerbench" 2349 "killermcp" 2515 -}}
 {{- end -}}
 {{- $line = index $line .slug -}}
 {{- $svg := readFile $file -}}
