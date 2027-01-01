@@ -15,13 +15,10 @@ sections:
       KillerNotes, KillerScan, The Killendar, KillerShot, KillerBench, and
       KillerMCP also run on Linux, and KillerPDF, KillerNotes, and The Killendar
       run on Android.
-    # wm_trim: px of empty space under each wordmark's ink at 96px tall,
-    # measured from the art. Remeasure when the wordmarks are regenerated.
     items:
 
       - name: KillerPDF
         slug: killerpdf
-        wm_trim: 2
         tagline: Free Open-Source PDF Editor for Windows, Linux, and Android
         version: 2.0.1
         released: 2026-12-21
@@ -54,7 +51,6 @@ sections:
 
       - name: KillerScan
         slug: killerscan
-        wm_trim: 21
         tagline: Free Network Scanner for Field Techs on Windows and Linux
         version: 2.0.1
         released: 2026-12-22
@@ -83,7 +79,6 @@ sections:
 
       - name: KillerNotes
         slug: killernotes
-        wm_trim: 7
         tagline: Free Encrypted Notes for Windows, Linux, and Android
         version: 2.0.1
         released: 2026-12-21
@@ -112,7 +107,6 @@ sections:
 
       - name: KillerShell
         slug: killershell
-        wm_trim: 21
         tagline: Free Open-Source Windows Shell for Power Users and Admins
         version: 1.8.2
         released: 2026-12-23
@@ -141,7 +135,6 @@ sections:
 
       - name: The Killendar
         slug: killendar
-        wm_trim: 20
         tagline: Free Encrypted Calendar for Windows, Linux, and Android
         version: 2.0.1
         released: 2026-12-22
@@ -170,7 +163,6 @@ sections:
 
       - name: KillerShot
         slug: killershot
-        wm_trim: 21
         tagline: Encrypted Screenshot Album and Virtual Camera for Windows and Linux
         version: 2.0.1
         released: 2026-12-23
@@ -198,7 +190,6 @@ sections:
 
       - name: KillerBench
         slug: killerbench
-        wm_trim: 21
         tagline: Free Diagnosis and Repair Workbench for Windows and Linux
         version: 1.2.1
         released: 2026-12-19
@@ -227,7 +218,6 @@ sections:
 
       - name: KillerMCP
         slug: killermcp
-        wm_trim: 21
         shots: 1
         screenshot_files: ["01.png"]
         screenshot_base: https://raw.githubusercontent.com/SteveTheKiller/KillerMCP/main/docs/screenshots
@@ -265,11 +255,8 @@ sections:
     items:
 
       - name: killertools.net
-        # A picture, because its paint has eight colors. The same file as in the sidebar of killertools.net,
-        # public/brand/killertools-wordmark-stacked-dark.png
+        # The icon and the name as one piece, from Branding. A PNG, because its paint is a picture
         wordmark: killertools-name-stacked.png
-        # The app icon beside the wordmark, from killer-tools-site public/app-icon-512.png
-        icon: killertools-icon.png
         # The site's picture, static/img/site-<shot>.webp
         shot: killertools
         tagline: Free Browser Tools for IT Techs

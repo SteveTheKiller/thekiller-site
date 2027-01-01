@@ -1,34 +1,47 @@
-{{- /* An app's name, drawn for one size on the page, so it is as sharp there as it can be. Made from the wordmark file.
+{{- /* An app's name for one place on the page, made from its file. Returns its address and its height in real pixels.
          slug  the app
-         unit  how many of the wordmark's units one real pixel holds. A larger number is a smaller name
+         whole true for the icon and the name as one piece, or else the name alone
+         unit  how many of the file's units one real pixel holds. A larger number is a smaller name
          base  the row of pixels the letters stand on, counted from the top
-         rows  the height in real pixels. The page must show it at exactly this height, divided by --shrink
+         rows  the height in real pixels, for names that stand in a row. Without it the picture ends where the file ends
          fit   the most real pixels it may be wide. A longer name is drawn smaller, whole, on the same row
-         lit   true for the version under the pointer: only the marker stroke, lighter, and the letters on it. The
-               rest of the name is left out, because this lies over the other picture
-       In the wordmark files the baseline is at y 1240 and the name starts at x 40. The stroke is the only path with a
-       color of its own, and the first group with a scale is the white half. The letters on the stroke are drawn with the
-       file's own light and dark edge. KillerNotes and The Killendar have light letters, so their stroke gets only a
-       little lighter. The other lighter colors are the ones on my subreddit's app list. */ -}}
+         lit   true for the version under the pointer: the marker stroke is lighter, and the border and its shadow are
+               left out, because this lies over the other picture
+       The names are static/img/wordmarks/<slug>-brand-dark.svg, the whole pieces assets/images/software/<slug>-whole.svg.
+       They all have one scale, so the same unit gives the same size of letters. $line is the row the letters stand on in
+       each file, from Branding's list, and it has to be updated with the files. The lighter colors are the ones on my
+       subreddit's app list. KillerNotes and The Killendar get only a little lighter. */ -}}
 {{- $lighter := dict "killerpdf" "#4eec84" "killerscan" "#fbba67" "killernotes" "#c654ff" "killershell" "#84cdfb"
       "killendar" "#e4736f" "killershot" "#a2fff6" "killerbench" "#fff78c" "killermcp" "#ff95de" -}}
-{{- $svg := readFile (printf "static/img/wordmarks/%s-brand-dark.svg" .slug) -}}
-{{- $stroke := findRESubmatch `<path fill="(#[0-9a-fA-F]{6})" d="([^"]+)"/>` $svg -}}
-{{- $white := findRE `(?s)<g fill="#[0-9a-fA-F]{6}"[^>]*transform="[^"]*scale[^"]*">.*?</g>` $svg -}}
-{{- $shapes := findRESubmatch `(?s)<defs>(.*?)</defs>` $svg -}}
-{{- $letters := findRESubmatch `(?s)(<g clip-path="url\(#c\)">.*</g>)\s*</g>\s*</svg>` $svg -}}
-{{- if or (ne (len $stroke) 1) (ne (len $white) 1) (ne (len $shapes) 1) (ne (len $letters) 1) -}}
-  {{- errorf "wordmark.html: %s-brand-dark.svg isn't a name on a marker stroke" .slug -}}
+{{- $file := printf "static/img/wordmarks/%s-brand-dark.svg" .slug -}}
+{{- $line := dict "killerpdf" 2177 "killerscan" 2186 "killernotes" 2187 "killershell" 2200 "killendar" 2338
+      "killershot" 2333 "killerbench" 2340 "killermcp" 2325 -}}
+{{- if .whole -}}
+  {{- $file = printf "assets/images/software/%s-whole.svg" .slug -}}
+  {{- $line = dict "killerpdf" 2517 "killerscan" 2516 "killernotes" 2516 "killershell" 2517 "killendar" 2516
+        "killershot" 2492 "killerbench" 2350 "killermcp" 2516 -}}
 {{- end -}}
-{{- $color := index $stroke 0 1 -}}
-{{- if .lit }}{{ $color = index $lighter .slug }}{{ end -}}
-{{- if not $color }}{{ errorf "wordmark.html: no color for %q" .slug }}{{ end -}}
-{{- $ink := sub (int (index (index (findRESubmatch `viewBox="0 0 (\d+)` $svg 1) 0) 1)) 80 -}}
-{{- $unit := math.Max .unit (div (float $ink) (sub .fit 2)) -}}
-{{- $cols := add (int (math.Ceil (div $ink $unit))) 2 -}}
-{{- $clip := cond (.lit | default false) ` clip-path="url(#s)"` "" -}}
-{{- $up := `<g transform="translate(0,1240) scale(1,-1)">` -}}
-{{- $out := printf `<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="%g %g %g %g"><defs><path id="p" d="%s" transform="translate(-40,0)"/><clipPath id="s"><use href="#p"/></clipPath>%s</defs><use href="#p" fill="%s"/><g%s>%s%s</g></g>%s%s</g></svg>`
-      $cols .rows (mul -1 $unit) (sub 1240 (mul .base $unit)) (mul $cols $unit) (mul .rows $unit)
-      (index $stroke 0 2) (index $shapes 0 1) $color $clip $up (index $white 0) $up (index $letters 0 1) -}}
-{{- return (resources.FromString (printf "img/wordmarks/%s-%d%s.svg" .slug .rows (cond (.lit | default false) "-lit" "")) $out | fingerprint).RelPermalink -}}
+{{- $line = index $line .slug -}}
+{{- $svg := readFile $file -}}
+{{- $box := findRESubmatch `<svg [^>]*viewBox="0 0 (\d+) (\d+)"[^>]*>` $svg 1 -}}
+{{- $border := findRE `<path id="border"[^>]*/>` $svg -}}
+{{- $stroke := findRE `<path id="stroke" fill="#[0-9a-fA-F]{6}"` $svg -}}
+{{- if or (not $line) (ne (len $box) 1) (ne (len $border) 1) (ne (len $stroke) 1) -}}
+  {{- errorf "wordmark.html: %s isn't a name with one border and one stroke" $file -}}
+{{- end -}}
+{{- $wide := float (index $box 0 1) -}}
+{{- $high := float (index $box 0 2) -}}
+{{- $unit := math.Max .unit (div $wide .fit) -}}
+{{- $cols := int (math.Ceil (div $wide $unit)) -}}
+{{- $rows := .rows | default (int (math.Ceil (add .base (div (sub $high $line) $unit)))) -}}
+{{- if .lit -}}
+  {{- $color := index $lighter .slug -}}
+  {{- if not $color }}{{ errorf "wordmark.html: no color for %q" .slug }}{{ end -}}
+  {{- $svg = replace $svg (index $border 0) "" -}}
+  {{- $svg = replace $svg (index $stroke 0) (printf `<path id="stroke" fill="%s"` $color) -}}
+{{- end -}}
+{{- $head := printf `<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 %g %g %g">`
+      $cols $rows (sub $line (mul .base $unit)) (mul $cols $unit) (mul $rows $unit) -}}
+{{- $out := replace $svg (index $box 0 0) $head -}}
+{{- $name := printf "img/wordmarks/%s%s-%d%s.svg" .slug (cond (.whole | default false) "-whole" "") $rows (cond (.lit | default false) "-lit" "") -}}
+{{- return dict "url" (resources.FromString $name $out | fingerprint).RelPermalink "rows" $rows -}}

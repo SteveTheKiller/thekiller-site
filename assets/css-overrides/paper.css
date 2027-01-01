@@ -154,9 +154,9 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .pf-lang img { filter: brightness(0) !important; border: 0 !important; opacity: 1 !important; }
 .pf-lang span { color: var(--ink) !important; opacity: 1 !important; }
 .pf-stage { grid-template-columns: minmax(0, 1fr) calc(212px / var(--shrink)); gap: 20px; }
-.pf-dots { gap: calc(8px / var(--shrink)) !important; --mark: 36px; }   /* --mark: the height the names are drawn for, in real pixels */
+.pf-dots { gap: calc(8px / var(--shrink)) !important; --mark: 43px; }   /* --mark: the height the names are drawn for, in real pixels */
 /* Each app is a scrap of the footer's paper, a little lighter so it stands off the sheet. The rows turn the same tear four ways */
-.pf-dot { position: relative; isolation: isolate; height: calc(42px / var(--shrink)); padding: 0 0 0 calc(9px / var(--shrink)) !important; border: 0 !important; opacity: 1 !important; display: flex !important; align-items: center; justify-content: flex-start; gap: calc(7px / var(--shrink)); background: none !important; }
+.pf-dot { position: relative; isolation: isolate; height: calc(42px / var(--shrink)); padding: 0 0 0 calc(9px / var(--shrink)) !important; border: 0 !important; opacity: 1 !important; display: flex !important; align-items: center; justify-content: flex-start; background: none !important; }
 .pf-dot::before { filter: brightness(1.45); }
 .pf-dot:nth-child(4n + 2)::before { transform: scaleX(-1); }
 .pf-dot:nth-child(4n + 3)::before { transform: scaleY(-1); }
@@ -169,8 +169,7 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .pf-dot:hover, .pf-dot:focus-visible, .pf-lang:hover, .pf-lang:focus-visible { transform: translateY(-2px); }
 .pf-dot:active, .pf-lang:active { transform: none; }
 .pf-dot img { display: block; width: auto !important; max-width: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; }
-.pf-ico { flex: none; height: calc(24px / var(--shrink)) !important; }   /* exactly 24 real pixels, the size its picture is cut to, so it stays sharp */
-.pf-mark { position: relative; flex: none; top: calc(2px / var(--shrink)); }
+.pf-mark { position: relative; flex: none; top: calc(3px / var(--shrink)); }   /* the pictures have room for the longest drip under the name */
 .pf-mark picture { display: block; }
 .pf-mark img { height: calc(var(--mark) / var(--shrink)) !important; }
 /* Pointed at, or reached with the keyboard: the name's color gets lighter, which is the second picture */
@@ -240,8 +239,8 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 
 /* Their names: black letters on white paper, like a post's title */
 .pf-flow-mod h3 { margin: 0 0 10px; }
-.pf-flow-mod h3 a, .pf-web-card h3:not(.pf-web-has-icon) { display: table; position: relative; isolation: isolate; margin: 0 0 12px -6px; padding: 7px 20px 6px; color: var(--ink) !important; font-size: 1.22rem; line-height: 1.3; }
-.pf-flow-mod h3 a::before, .pf-web-card h3:not(.pf-web-has-icon)::before { display: block; content: ""; position: absolute; inset: 0; width: auto; height: auto; z-index: -1; background: var(--bone); border: 0; box-shadow: none; transform: none; rotate: -.7deg; clip-path: polygon(0 5%, 100% 0, calc(100% - 9px) 100%, 9px 95%); }
+.pf-flow-mod h3 a, .pf-web-card h3:not(.pf-web-has-mark) { display: table; position: relative; isolation: isolate; margin: 0 0 12px -6px; padding: 7px 20px 6px; color: var(--ink) !important; font-size: 1.22rem; line-height: 1.3; }
+.pf-flow-mod h3 a::before, .pf-web-card h3:not(.pf-web-has-mark)::before { display: block; content: ""; position: absolute; inset: 0; width: auto; height: auto; z-index: -1; background: var(--bone); border: 0; box-shadow: none; transform: none; rotate: -.7deg; clip-path: polygon(0 5%, 100% 0, calc(100% - 9px) 100%, 9px 95%); }
 .content .pf-flow-mod h3 a, .content .pf-web-card h3 a { color: inherit; text-decoration: none; }
 
 /* The commands stay code: a flat dark strip in the paper */
@@ -252,7 +251,7 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 /* Every site shows, one card under the other. What it is built with stands wherever the card has room: under the picture, or
    under the text where the seven tiles already are under the picture. The tiles stand three, two and two to a row */
 .pf-web { display: grid; gap: 32px; padding-top: 6px; }
-.pf-web-card { position: relative; display: grid; grid-template: "pic text" auto "built text" 1fr / 1fr 1fr; gap: 6px 22px; }   /* the KillerTools name just fits beside its icon */
+.pf-web-card { position: relative; display: grid; grid-template: "pic text" auto "built text" 1fr / 1fr 1fr; gap: 6px 22px; }   /* the KillerTools name just fits */
 .pf-web-card:nth-child(even) { grid-template: "text pic" auto "built pic" 1fr / 1fr 1.4fr; }   /* the tiles need the width */
 .pf-web-pic { grid-area: pic; min-width: 0; }
 .pf-web-text { grid-area: text; min-width: 0; }
@@ -263,7 +262,7 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
 .pf-web-tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 9px 8px; margin: 2px 0 12px; }
 .pf-web-tile { position: relative; grid-column: span 4; height: calc(32px / var(--shrink)); display: grid; place-items: center; }
 .pf-web-tile:nth-child(n + 4) { grid-column: span 6; }
-.pf-web-tile img { height: calc(23px / var(--shrink)) !important; width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; }
+.pf-web-tile img { position: relative; top: calc(2px / var(--shrink)); height: calc(28px / var(--shrink)) !important; width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; }
 
 @media (max-width: 900px) {
   .pf-stage { grid-template-columns: minmax(0, 1fr); }
@@ -287,18 +286,18 @@ body.home .index-content > p:first-child::after { content: ""; position: absolut
   .gallery-grid { grid-template-columns: 1fr; gap: 38px; padding: 12px 2px; }
   .pf-lang { height: 48px; }
   .pf-rel { gap: 16px; }
-  .pf-dots { --mark: 26px; }
-  .pf-dot { padding: 0 0 0 calc(6px / var(--shrink)) !important; gap: calc(5px / var(--shrink)); }
-  .pf-ico { height: 23px !important; }
+  .pf-dots { --mark: min(35px, calc((50 * var(--vw) * var(--shrink) - 45px) * .235)); }   /* smaller under 390 wide, so The Killendar fits its tile */
+  .pf-dot { padding: 0 0 0 calc(7px / var(--shrink)) !important; }
   .pf-ps-bench { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .pf-ps-pick { height: 44px; }
   .pf-web-card, .pf-web-card:nth-child(even) { grid-template: "pic" auto "text" auto "built" auto / minmax(0, 1fr); padding: 26px 18px 20px; }
   .pf-web-tile { height: 44px; }
 }
-/* On a phone the two longest names, KillerShell and KillerNotes, are a little smaller, so they stay clear of the torn edge */
-@media (max-width: 420px) { .pf-web-tile:is(:nth-child(2), :nth-child(3)) img { height: calc(20px / var(--shrink)) !important; } }
+/* Where the tiles are narrow the two longest names, KillerShell and KillerNotes, are a little smaller, so they stay clear of the torn edge */
+@media (max-width: 420px), (min-width: 641px) and (max-width: 800px) { .pf-web-tile:is(:nth-child(2), :nth-child(3)) img { height: calc(24px / var(--shrink)) !important; } }
 @media (max-width: 379px) {
   .pf-ps-pick img { height: calc(24px / var(--shrink)) !important; }
-  .pf-web-tile img { height: calc(20px / var(--shrink)) !important; }
-  .pf-web-tile:is(:nth-child(2), :nth-child(3)) img { height: calc(18px / var(--shrink)) !important; }
+  .pf-web-tile img { height: calc(24px / var(--shrink)) !important; }
+  .pf-web-tile:is(:nth-child(2), :nth-child(3)) img { height: calc(21px / var(--shrink)) !important; }
 }
+@media (max-width: 345px) { .pf-web-tile:nth-child(-n + 3) img { height: calc(19px / var(--shrink)) !important; } }
